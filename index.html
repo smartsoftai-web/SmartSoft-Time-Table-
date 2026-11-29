@@ -178,6 +178,96 @@
         .card-subj { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; display: block; z-index: 2; text-align: center;}
         .card span { font-weight: 600; font-size: 9px; color: #1f2937; display: block; margin-top: 2px; border-top: none; padding-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; z-index: 2; text-align: center;}
 
+        /* Summary Timetable Compact Matrix Styling */
+        table.summary-table {
+            width: max-content;
+            min-width: 100%;
+            height: auto !important;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+            table-layout: auto !important;
+            background: #ffffff;
+        }
+        table.summary-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            padding: 4px 3px;
+            font-size: 10.5px;
+            border: 1px solid #6b7280;
+            white-space: nowrap;
+        }
+        table.summary-table thead tr:nth-child(2) th {
+            top: 24px;
+            z-index: 5;
+            font-size: 10px;
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+        table.summary-table thead th.sum-name-col {
+            position: sticky;
+            left: 0;
+            top: 0;
+            z-index: 8 !important;
+            width: 140px !important;
+            min-width: 140px !important;
+            max-width: 175px !important;
+            background: linear-gradient(to bottom, #d1d5db, #9ca3af) !important;
+            text-align: left;
+            padding: 5px 8px !important;
+        }
+        table.summary-table tbody tr { height: auto !important; }
+        table.summary-table tbody td {
+            border: 1px solid #cbd5e1;
+            padding: 3px 2px;
+            font-size: 10px;
+            min-width: 36px;
+            max-width: 68px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-radius: 0;
+        }
+        table.summary-table tbody td.sum-name-cell {
+            position: sticky;
+            left: 0;
+            z-index: 4;
+            width: 140px !important;
+            min-width: 140px !important;
+            max-width: 175px !important;
+            background: #f8fafc !important;
+            font-weight: bold;
+            color: #1e3a8a;
+            text-align: left;
+            padding: 4px 8px !important;
+            border-right: 2px solid #475569 !important;
+            box-shadow: 2px 0 4px rgba(0,0,0,0.08);
+        }
+        table.summary-table tbody tr:nth-child(even) td.sum-name-cell {
+            background: #f1f5f9 !important;
+        }
+        table.summary-table td.sum-day-end, table.summary-table th.sum-day-end {
+            border-right: 2px solid #334155 !important;
+        }
+        table.summary-table td.sum-total-cell {
+            background: #eff6ff !important;
+            color: #1d4ed8;
+            font-weight: bold;
+            min-width: 44px;
+            border-left: 2px solid #334155 !important;
+        }
+        table.summary-table td.sum-free-cell {
+            background: #ffffff;
+            color: #cbd5e1;
+        }
+        table.summary-table td.sum-day-cell {
+            min-width: 90px;
+            max-width: 130px;
+            white-space: normal;
+            line-height: 1.15;
+            padding: 4px 3px;
+        }
+
         .footer { text-align: center; font-size: 12px; font-weight: bold; color: #4b5563; padding-top: 10px; margin-top: 10px; border-top: 1px solid #e5e7eb; }
 
         /* Modals */
@@ -427,6 +517,51 @@
             .layout-4 .print-footer { font-size: 7px; margin-top: 2px; padding-top: 1px; }
             .print-footer span { color: #059669 !important; }
 
+            /* Summary Print Table (fits all 5 days cleanly on A4 landscape) */
+            .layout-summary {
+                display: block;
+                height: auto !important;
+            }
+            .layout-summary .timetable-box {
+                height: auto !important;
+                break-inside: auto;
+                page-break-inside: auto;
+            }
+            .layout-summary h2.school-title { font-size: 15px; color: #000; margin: 0 0 1px 0; text-align: center; }
+            .layout-summary .print-term-info { text-align: center; font-weight: bold; font-size: 10px; margin-bottom: 2px; color: #000; }
+            .layout-summary h3.main-title { font-size: 12px; color: #000; margin: 0 0 4px 0; text-align: center; }
+            .layout-summary table { width: 100% !important; min-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; height: auto !important; }
+            .layout-summary th, .layout-summary td {
+                border: 1px solid #000 !important;
+                padding: 1.5px 1px !important;
+                font-size: 7px !important;
+                color: #000 !important;
+                position: static !important;
+                overflow: hidden !important;
+                white-space: nowrap !important;
+                text-overflow: ellipsis !important;
+            }
+            .layout-summary th.sum-name-col, .layout-summary td.sum-name-cell {
+                width: 85px !important;
+                min-width: 85px !important;
+                max-width: 85px !important;
+                text-align: left !important;
+                padding: 1.5px 3px !important;
+                font-size: 7.5px !important;
+                font-weight: bold !important;
+                background: #f3f4f6 !important;
+                border-right: 1.5px solid #000 !important;
+            }
+            .layout-summary th.sum-day-end, .layout-summary td.sum-day-end {
+                border-right: 1.5px solid #000 !important;
+            }
+            .layout-summary td.sum-total-cell, .layout-summary th.sum-total-col {
+                width: 24px !important;
+                font-weight: bold !important;
+                background: #e5e7eb !important;
+                border-left: 1.5px solid #000 !important;
+            }
+
             .relief-card { background-color: #fef2f2 !important; border: none !important; }
             .relief-text { color: #000 !important; font-weight: bold; }
             .btn-wa { display: none !important; }
@@ -656,6 +791,8 @@
             <button class="btn-primary" style="background: linear-gradient(to bottom, #3b82f6, #2563eb); border-color:#1d4ed8;" onclick="triggerPrint('all_master')" data-i18n="btn_prt_m">🏫 සම්පූර්ණ ප්‍රධාන කාලසටහන (Master View)</button>
             <button class="btn-primary" style="background: linear-gradient(to bottom, #10b981, #059669); border-color:#047857;" onclick="triggerPrint('classes')" data-i18n="btn_prt_c">📚 සියලුම පන්ති කාලසටහන්</button>
             <button class="btn-primary" style="background: linear-gradient(to bottom, #f59e0b, #d97706); border-color:#b45309;" onclick="triggerPrint('teachers')" data-i18n="btn_prt_t">🧑‍🏫 සියලුම ගුරුවරුන්ගේ කාලසටහන්</button>
+            <button class="btn-primary" style="background: linear-gradient(to bottom, #0d9488, #0f766e); border-color:#115e59;" onclick="triggerPrint('summary_teachers')" data-i18n="btn_prt_sum_t">📊 ගුරු සාරාංශ කාලසටහන (Teacher Summary)</button>
+            <button class="btn-primary" style="background: linear-gradient(to bottom, #6366f1, #4f46e5); border-color:#4338ca;" onclick="triggerPrint('summary_classes')" data-i18n="btn_prt_sum_c">📊 පන්ති සාරාංශ කාලසටහන (Class Summary)</button>
             <div style="margin-top:10px; padding:8px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:4px; font-size:11px; color:#1e40af; line-height:1.4;" data-i18n="prt_tip">💡 මුද්‍රණ කවුළුව විවෘත වූ පසු Printer / Destination තුළින් ඔබගේ මුද්‍රණ යන්ත්‍රය හෝ <b>Save as PDF</b> තෝරාගත හැක. (වර්ණ ලබාගැනීමට Background graphics සක්‍රීය කරන්න.)</div>
         </div>
     </div>
@@ -757,14 +894,44 @@
             <fieldset>
                 <legend data-i18n="basic_data">👨‍🏫 මූලික දත්ත එක් කරන්න</legend>
                 <div class="form-grid">
-                    <label data-i18n="lbl_grd">ශ්‍රේණිය:</label><input type="text" id="inClass" data-i18n-ph="grd_ph" placeholder="උදා: 6, 7-A" onkeydown="if(event.key==='Enter') addMasterClassMain()">
+                    <label data-i18n="lbl_grd">ශ්‍රේණිය:</label>
+                    <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
+                        <div style="display:flex; gap:4px; width:100%;">
+                            <select id="inGradeSelect" onchange="toggleCustomClassInput()" style="flex:1.2; font-weight:bold; color:#1e40af;">
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="custom" data-i18n="opt_custom">✏️ වෙනත්...</option>
+                            </select>
+                            <select id="inSectionSelect" style="flex:1; font-weight:bold; color:#047857;">
+                                <option value="" data-i18n="opt_sec_none">- (තනි)</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="G">G</option>
+                            </select>
+                        </div>
+                        <input type="text" id="inClass" data-i18n-ph="grd_ph" placeholder="උදා: 12-කලා, 13-විද්‍යා" style="display:none;" onkeydown="if(event.key==='Enter') addMasterClassMain()">
+                    </div>
                     <label></label><button class="btn-small" onclick="addMasterClassMain()" data-i18n="btn_add_cls">+ ශ්‍රේණිය එක් කරන්න</button>
                 </div>
                 <div class="rules-list" id="basicClassesList" style="max-height: 95px; margin-bottom: 8px;"></div>
 
                 <hr style="border: 0; border-top: 1px dashed #d1d5db; margin: 10px 0;">
                 <div class="form-grid">
-                    <label data-i18n="lbl_sub">විෂයය (තනි):</label><input type="text" id="inSubject" data-i18n-ph="sub_ph" placeholder="උදා: ගණිතය" onkeydown="if(event.key==='Enter') addMasterSubject()">
+                    <label data-i18n="lbl_sub">විෂයය:</label>
+                    <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
+                        <select id="inSubjectSelect" onchange="toggleCustomSubjectInput()" style="font-weight:bold; color:#1e40af;"></select>
+                        <input type="text" id="inSubject" data-i18n-ph="sub_ph" placeholder="උදා: ගණිතය" style="display:none;" onkeydown="if(event.key==='Enter') addMasterSubject()">
+                    </div>
                     <label></label><button class="btn-small" onclick="addMasterSubject()" data-i18n="btn_add_sub">+ විෂයය එක් කරන්න</button>
                 </div>
                 <div class="rules-list" id="basicSubjectsList" style="max-height: 95px; margin-bottom: 8px;"></div>
@@ -890,10 +1057,16 @@
                     <label><input type="radio" name="viewMode" value="teacher_wise" onchange="changeViewMode()"> <span data-i18n="v_tea">🧑‍🏫 ගුරුවරයා අනුව</span></label>
                     <label><input type="radio" name="viewMode" value="day_master" onchange="changeViewMode()"> <span data-i18n="v_day">🏫 දවස අනුව</span></label>
                     <label><input type="radio" name="viewMode" value="all_master" onchange="changeViewMode()"> <span data-i18n="v_all">🌐 සම්පූර්ණ (Master)</span></label>
+                    <label><input type="radio" name="viewMode" value="summary_tt" onchange="changeViewMode()"> <span data-i18n="v_sum">📊 සාරාංශ (Summary)</span></label>
                 </div>
 
-                <div id="filterControls" style="display: flex; justify-content: center; gap: 10px;">
+                <div id="filterControls" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
                     <select id="classSelector" onchange="selectClass(this.value)" style="display: block; padding: 4px 12px; width: auto; font-weight: bold; border: 2px solid #3b82f6; color: #1e40af;"></select>
+                    <select id="summaryTypeSelector" onchange="selectSummaryType(this.value)" style="display: none; padding: 4px 12px; width: auto; font-weight: bold; border: 2px solid #0d9488; color: #0f766e;">
+                        <option value="teacher_all" data-i18n="sum_tea_all">🧑‍🏫 ගුරු සාරාංශ කාලසටහන (සතියේ දින 5ම)</option>
+                        <option value="class_all" data-i18n="sum_cls_all">📚 පන්ති සාරාංශ කාලසටහන (සතියේ දින 5ම)</option>
+                        <option value="teacher_day" data-i18n="sum_tea_day">📅 දවස අනුව ගුරු සාරාංශය</option>
+                    </select>
                     <select id="daySelector" onchange="selectDay(this.value)" style="display: none; padding: 4px 12px; width: auto; font-weight: bold; border: 2px solid #3b82f6; color: #1e40af;"></select>
                     <select id="teacherSelector" onchange="selectTeacher(this.value)" style="display: none; padding: 4px 12px; width: auto; font-weight: bold; border: 2px solid #3b82f6; color: #1e40af;"></select>
                 </div>
@@ -933,13 +1106,13 @@
         // --- I18N Language Dictionary ---
         const langDict = {
             si: {
-                appTitle: "School Timetable V2.0", sch_details: "🏢 පාසලේ විස්තර", sch_name_ph: "පාසලේ නම මෙහි ඇතුළත් කරන්න", yr_ph: "වර්ෂය (උදා: 2027)", trm_def: "-- වාරය --", t1: "1 වන වාරය", t2: "2 වන වාරය", t3: "3 වන වාරය", main_settings: "⚙️ ප්‍රධාන සැකසුම් (Settings)", int_time: "විවේක කාලය:", aft_4: "කාලච්ඡේද 4 කට පසුව", aft_5: "කාලච්ඡේද 5 කට පසුව", btn_gen: "⚡ ස්වයංක්‍රීයව කාලසටහන සකසන්න", btn_att: "📅 ගුරු පැමිණීම (Attendance)", btn_rel: "👨‍🏫 සහන කාලච්ඡේද (Relief)", btn_ct: "👑 පන්තිභාර ගුරුවරුන්", btn_sum: "📊 කාලච්ඡේද සාරාංශය (Workload)", btn_prt: "🖨️ මුද්‍රණය කිරීම (Print)", btn_data: "⚙️ ඇතුළත් කළ දත්ත / Backup", basic_data: "👨‍🏫 මූලික දත්ත එක් කරන්න", grd_ph: "උදා: 6, 7-A", sub_ph: "උදා: ගණිතය", tea_ph: "උදා: නිමල්", hon_mr: "මහතා", hon_mrs: "මහත්මිය", lbl_grd: "ශ්‍රේණිය:", lbl_sub: "විෂයය:", lbl_tea: "ගුරුවරයා:", lbl_is_ct: "පන්තිභාරද?", btn_add_cls: "+ ශ්‍රේණිය එක් කරන්න", btn_add_sub: "+ විෂයය එක් කරන්න", btn_add_tea: "+ ගුරුවරයා එක් කරන්න", teach_const: "🛑 ගුරු නිදහස්/අවහිර කාල සීමාවන්", lbl_day: "දවස:", lbl_per: "කාලච්ඡේදය:", all_day: "සම්පූර්ණ දිනයම නිදහස්", p1: "1 වැනි කාලච්ඡේදය", p2: "2 වැනි කාලච්ඡේදය", p3: "3 වැනි කාලච්ඡේදය", p4: "4 වැනි කාලච්ඡේදය", p5: "5 වැනි කාලච්ඡේදය", p6: "6 වැනි කාලච්ඡේදය", p7: "7 වැනි කාලච්ඡේදය", p8: "8 වැනි කාලච්ඡේදය", btn_add_const: "+ නිදහස් කාලය යොදන්න", teach_rules: "⚙️ ඉගැන්වීම් නීති සැකසීම", lbl_type: "වර්ගය:", type_core: "සාමාන්‍ය විෂයය", type_basket: "කාණ්ඩ විෂයය (Basket)", lbl_pcount: "කාලච්ඡේද ගණන:", btn_add_rule: "+ නීතිය එක් කරන්න", btn_add_to_b: "+ කාණ්ඩයට එක් කරන්න", btn_add_b_rule: "+ කාණ්ඩ නීතිය එක් කරන්න", added_rules: "සකසන ලද නීති ලැයිස්තුව", def_sch: "ඔබේ පාසලේ නම", tt_title: "පාසල් කාලසටහන", v_tea: "🧑‍🏫 ගුරුවරයා අනුව", v_cls: "📚 පන්තිය අනුව", v_day: "🏫 දවස අනුව", v_all: "🌐 සම්පූර්ණ (Master)", mon: "සඳුදා", tue: "අඟහරුවාදා", wed: "බදාදා", thu: "බ්‍රහස්පතින්දා", fri: "සිකුරාදා", int_txt: "විවේක කාලය (Interval)", att_txt: "නාමලේඛන ලකුණු කිරීම", emp_txt: "- හිස් -", per_txt: "කාලච්ඡේද", grd_txt: "ශ්‍රේණිය", period_short: "කා:", yr_txt: "වර්ෂය", cls_tt: "ශ්‍රේණියේ කාලසටහන", tea_tt: "- ගුරු කාලසටහන", sel_classes: "-- පන්ති තෝරන්න --", sel_default: "-- තෝරන්න --", all_day_short: "සම්පූර්ණ දිනයම", lbl_double: "යුගල කාලච්ඡේද (Double)", mod_att_t: "📅 ගුරු පැමිණීම", mod_att_d: "අද දින නොපැමිණි ගුරුවරුන් ලකුණු කරන්න. මෙය සහන ලබාදීමේදී ප්‍රයෝජනවත් වේ.", mod_ct_t: "👑 පන්තිභාර ගුරුවරුන්", mod_ct_d: "ගුරුවරුන් මාරුවී යාමේදී හෝ පන්තිභාරකම් වෙනස් වීමේදී, පහත ලැයිස්තුවෙන් නව ගුරුවරයා තෝරන්න.", mod_sum_t: "📊 කාලච්ඡේද සාරාංශය", mod_sum_d: "ගුරුවරුන්ගේ සහ පන්තිවල සතියේ මුළු කාලච්ඡේද ප්‍රමාණය මෙහි දැක්වේ.", mod_sum_tea: "🧑‍🏫 ගුරු කාලච්ඡේද ප්‍රමාණය", mod_sum_cls: "📚 පන්ති කාලච්ඡේද ප්‍රමාණය", mod_rel_t: "👨‍🏫 සහන කාලච්ඡේද (Relief)", mod_rel_warn: "⚠️ සහන අවශ්‍ය පන්ති (නොපැමිණි ගුරුවරුන්ගේ)", mod_rel_man: "අතින් සහන යෙදීම (Manual Assignment):", mod_rel_stat: "දත්ත පරීක්ෂා කරමින්...", btn_add_rel: "+ සහනය එක් කරන්න", mod_rel_list: "ලබා දී ඇති සහන ලැයිස්තුව", btn_prt_rel: "🖨️ සහන ලැයිස්තුව මුද්‍රණය / PDF", mod_prt_t: "🖨️ මුද්‍රණ මෙනුව", mod_prt_leg: "පිටු සැකසුම (Print Layout)", mod_prt_1: "1ක් පෙන්වන්න (A4)", mod_prt_2: "2ක් පෙන්වන්න", mod_prt_4: "4ක් පෙන්වන්න", mod_prt_desc: "මුද්‍රණය කිරීමට අවශ්‍ය කාලසටහන් වර්ගය තෝරන්න:", btn_prt_m: "🏫 සම්පූර්ණ ප්‍රධාන කාලසටහන (Master View)", btn_prt_c: "📚 සියලුම පන්ති කාලසටහන්", btn_prt_t: "🧑‍🏫 සියලුම ගුරුවරුන්ගේ කාලසටහන්", mod_dat_t: "⚙️ දත්ත කළමනාකරණය", btn_backup: "💾 දත්ත Save කරන්න (Backup)", btn_restore: "📂 දත්ත Restore කරන්න", btn_clear: "⚠️ සියලුම දත්ත මකා දමන්න", success_msg: "කාලසටහන සාර්ථකව<br>සැකසී අවසන්!", load_msg: "පද්ධතිය සකසමින් පවතී. කරුණාකර රැඳී සිටින්න.", err_rule: "කරුණාකර පළමුව නීති ඇතුළත් කරන්න!", err_fill: "කරුණාකර සියලුම දත්ත තෝරන්න!", alert_no_data: "දත්ත නොමැත", excel_desc: "බොහෝ දත්ත තිබේ නම් පහත Excel ක්‍රමය භාවිතා කරන්න.", btn_excel_up: "📊 Excel හරහා දත්ත ඇතුළත් කරන්න", btn_excel_down: "📥 Excel Template එක", load_msg_title: "කාලසටහන සැකසෙමින් පවතී...", load_msg_sub: "කරුණාකර රැඳී සිටින්න.", tt_pattern: "කාලසටහන් රටාව:", pat_std: "සාමාන්‍ය (දිනකට කාලච්ඡේද 8)", pat_mus: "මුස්ලිම් පාසල් (සඳුදා-බ්‍රහස්පතින්දා 9, සිකුරාදා 6 - අවසාන 3 Block)", unassigned_title: "ගැටීම් / ඉවත ගිය කාඩ්පත්", unassigned_hint: "කාඩ්පතක් ක්ලික් කර කොළ පැහැති කොටුවකට දමන්න", att_time: "නාමලේඛන වේලාව", p9: "9 වැනි කාලච්ඡේදය", btn_time_set: "⏰ කාලච්ඡේද වේලාවන් සකසන්න", mod_time_t: "⏰ කාලච්ඡේද වේලාවන්", btn_save_time: "💾 වෙනස්කම් Save කරන්න", lbl_join_sub: "විෂයයන් Join:", sel_subs: "-- විෂයයන් තෝරන්න --", btn_join_sub: "+ විෂයයන් Join කරන්න", msg_sel_2_sub: "කරුණාකර විෂයයන් 2ක් හෝ වැඩි ගණනක් තෝරන්න.", msg_join_succ: "විෂයයන් සාර්ථකව Join කරන ලදී!", msg_join_ext: "මෙම විෂය සංයෝජනය දැනටමත් පවතී!", alert_lock_success: "කාලසටහන සාර්ථකව Lock කරන ලදී. දැන් අතින් වෙනස්කම් සිදු කළ නොහැක.", alert_unlock_success: "කාලසටහන Unlock කරන ලදී. දැන් ඔබට කාඩ්පත් අතින් වෙනස් කළ හැක.", alert_locked_warn: "කාලසටහන Lock කර ඇත. කරුණාකර එය Unlock කරන්න.", alert_drag_fail: "ගුරුවරයා එම කාලච්ඡේදයේ වෙනත් පන්තියක කාර්යබහුල බැවින් හෝ අවහිර කර ඇති බැවින් මෙලෙස මාරු කළ නොහැක!", msg_backup_succ: "Backup එක සාර්ථකව Save කරන ලදී!", msg_save_err: "Save කිරීමේදී දෝෂයක් මතු විය!", msg_invalid_backup: "මෙය වලංගු Backup ගොනුවක් නොවේ!", msg_err_read: "ගොනුව කියවීමේදී දෝෂයක් මතු විය!", msg_excel_err: "SheetJS library නිවැරදිව load වී නොමැත.", msg_imp_succ: "සාර්ථකව දත්ත ඇතුළත් කරන ලදී!", msg_imp_fail: "දත්ත කිසිවක් ඇතුළත් නොවිණි.", prompt_edit: "නව අගය ඇතුළත් කරන්න", conf_del: "මෙය මකා දැමීමට අවශ්‍යද?", title_locked: "🔒 අගුළු දමා ඇත", title_unlocked: "🔓 විවෘත කර ඇත", title_warn: "⚠️ අනතුරු ඇඟවීමයි", btn_ok: "හරි", btn_cancel: "අවලංගු කරන්න", btn_yes: "ඔව්", btn_no: "නැත", btn_lock: "🔒 කාලසටහන Lock කරන්න", btn_unlock: "🔓 කාලසටහන Unlock කරන්න", alert_swap_fail: "නීති උල්ලංඝනය වන බැවින් මෙතැනට මාරු කළ නොහැක! (ගුරු අවහිරතාවක් හෝ විෂය දින 5ට බෙදීමේ ගැටලුවක්)", btn_all_overview: "📋 සියලුම විස්තර (ගුරු / පන්ති / විෂය)", mod_all_t: "📋 සියලුම ඉගැන්වීම් විස්තර (සංස්කරණය කළ හැක)", mod_edit_rule_t: "✏️ ඉගැන්වීම් නීතිය සංස්කරණය", mod_all_d: "ගුරුවරුන්, පන්ති, විෂයයන් සහ කාලච්ඡේද ගණන සියල්ල මෙහි එකට දැක්වේ. ඕනෑම පේළියක් Edit (✏️) කර වෙනස් කළ හැක.", ph_search_all: "🔍 ගුරුවරයා, පන්තිය හෝ විෂය සොයන්න...", col_action: "ක්‍රියාව", lbl_subj_short: "විෂය:", prt_tip: "💡 මුද්‍රණ කවුළුව විවෘත වූ පසු Printer / Destination තුළින් ඔබගේ මුද්‍රණ යන්ත්‍රය හෝ <b>Save as PDF</b> තෝරාගත හැක. (වර්ණ ලබාගැනීමට Background graphics සක්‍රීය කරන්න.)" 
+                appTitle: "School Timetable V2.0", sch_details: "🏢 පාසලේ විස්තර", sch_name_ph: "පාසලේ නම මෙහි ඇතුළත් කරන්න", yr_ph: "වර්ෂය (උදා: 2027)", trm_def: "-- වාරය --", t1: "1 වන වාරය", t2: "2 වන වාරය", t3: "3 වන වාරය", main_settings: "⚙️ ප්‍රධාන සැකසුම් (Settings)", int_time: "විවේක කාලය:", aft_4: "කාලච්ඡේද 4 කට පසුව", aft_5: "කාලච්ඡේද 5 කට පසුව", btn_gen: "⚡ ස්වයංක්‍රීයව කාලසටහන සකසන්න", btn_att: "📅 ගුරු පැමිණීම (Attendance)", btn_rel: "👨‍🏫 සහන කාලච්ඡේද (Relief)", btn_ct: "👑 පන්තිභාර ගුරුවරුන්", btn_sum: "📊 කාලච්ඡේද සාරාංශය (Workload)", btn_prt: "🖨️ මුද්‍රණය කිරීම (Print)", btn_data: "⚙️ ඇතුළත් කළ දත්ත / Backup", basic_data: "👨‍🏫 මූලික දත්ත එක් කරන්න", grd_ph: "උදා: 6, 7-A", sub_ph: "උදා: ගණිතය", tea_ph: "උදා: නිමල්", hon_mr: "මහතා", hon_mrs: "මහත්මිය", lbl_grd: "ශ්‍රේණිය:", lbl_sub: "විෂයය:", lbl_tea: "ගුරුවරයා:", lbl_is_ct: "පන්තිභාරද?", btn_add_cls: "+ ශ්‍රේණිය එක් කරන්න", btn_add_sub: "+ විෂයය එක් කරන්න", btn_add_tea: "+ ගුරුවරයා එක් කරන්න", teach_const: "🛑 ගුරු නිදහස්/අවහිර කාල සීමාවන්", lbl_day: "දවස:", lbl_per: "කාලච්ඡේදය:", all_day: "සම්පූර්ණ දිනයම නිදහස්", p1: "1 වැනි කාලච්ඡේදය", p2: "2 වැනි කාලච්ඡේදය", p3: "3 වැනි කාලච්ඡේදය", p4: "4 වැනි කාලච්ඡේදය", p5: "5 වැනි කාලච්ඡේදය", p6: "6 වැනි කාලච්ඡේදය", p7: "7 වැනි කාලච්ඡේදය", p8: "8 වැනි කාලච්ඡේදය", btn_add_const: "+ නිදහස් කාලය යොදන්න", teach_rules: "⚙️ ඉගැන්වීම් නීති සැකසීම", lbl_type: "වර්ගය:", type_core: "සාමාන්‍ය විෂයය", type_basket: "කාණ්ඩ විෂයය (Basket)", lbl_pcount: "කාලච්ඡේද ගණන:", btn_add_rule: "+ නීතිය එක් කරන්න", btn_add_to_b: "+ කාණ්ඩයට එක් කරන්න", btn_add_b_rule: "+ කාණ්ඩ නීතිය එක් කරන්න", added_rules: "සකසන ලද නීති ලැයිස්තුව", def_sch: "ඔබේ පාසලේ නම", tt_title: "පාසල් කාලසටහන", v_tea: "🧑‍🏫 ගුරුවරයා අනුව", v_cls: "📚 පන්තිය අනුව", v_day: "🏫 දවස අනුව", v_all: "🌐 සම්පූර්ණ (Master)", v_sum: "📊 සාරාංශ (Summary)", sum_tea_all: "🧑‍🏫 ගුරු සාරාංශ කාලසටහන (සතියේ දින 5ම)", sum_cls_all: "📚 පන්ති සාරාංශ කාලසටහන (සතියේ දින 5ම)", sum_tea_day: "📅 දවස අනුව ගුරු සාරාංශය", lbl_total: "මුළු", btn_prt_sum_t: "📊 ගුරු සාරාංශ කාලසටහන (Teacher Summary)", btn_prt_sum_c: "📊 පන්ති සාරාංශ කාලසටහන (Class Summary)", mon: "සඳුදා", tue: "අඟහරුවාදා", wed: "බදාදා", thu: "බ්‍රහස්පතින්දා", fri: "සිකුරාදා", int_txt: "විවේක කාලය (Interval)", att_txt: "නාමලේඛන ලකුණු කිරීම", emp_txt: "- හිස් -", per_txt: "කාලච්ඡේද", grd_txt: "ශ්‍රේණිය", period_short: "කා:", yr_txt: "වර්ෂය", cls_tt: "ශ්‍රේණියේ කාලසටහන", tea_tt: "- ගුරු කාලසටහන", sel_classes: "-- පන්ති තෝරන්න --", sel_default: "-- තෝරන්න --", opt_custom: "✏️ වෙනත්...", opt_sec_none: "- (තනි)", opt_custom_sub: "✏️ වෙනත් විෂයයක් ඇතුළත් කරන්න...", all_day_short: "සම්පූර්ණ දිනයම", lbl_double: "යුගල කාලච්ඡේද (Double)", mod_att_t: "📅 ගුරු පැමිණීම", mod_att_d: "අද දින නොපැමිණි ගුරුවරුන් ලකුණු කරන්න. මෙය සහන ලබාදීමේදී ප්‍රයෝජනවත් වේ.", mod_ct_t: "👑 පන්තිභාර ගුරුවරුන්", mod_ct_d: "ගුරුවරුන් මාරුවී යාමේදී හෝ පන්තිභාරකම් වෙනස් වීමේදී, පහත ලැයිස්තුවෙන් නව ගුරුවරයා තෝරන්න.", mod_sum_t: "📊 කාලච්ඡේද සාරාංශය", mod_sum_d: "ගුරුවරුන්ගේ සහ පන්තිවල සතියේ මුළු කාලච්ඡේද ප්‍රමාණය මෙහි දැක්වේ.", mod_sum_tea: "🧑‍🏫 ගුරු කාලච්ඡේද ප්‍රමාණය", mod_sum_cls: "📚 පන්ති කාලච්ඡේද ප්‍රමාණය", mod_rel_t: "👨‍🏫 සහන කාලච්ඡේද (Relief)", mod_rel_warn: "⚠️ සහන අවශ්‍ය පන්ති (නොපැමිණි ගුරුවරුන්ගේ)", mod_rel_man: "අතින් සහන යෙදීම (Manual Assignment):", mod_rel_stat: "දත්ත පරීක්ෂා කරමින්...", btn_add_rel: "+ සහනය එක් කරන්න", mod_rel_list: "ලබා දී ඇති සහන ලැයිස්තුව", btn_prt_rel: "🖨️ සහන ලැයිස්තුව මුද්‍රණය / PDF", mod_prt_t: "🖨️ මුද්‍රණ මෙනුව", mod_prt_leg: "පිටු සැකසුම (Print Layout)", mod_prt_1: "1ක් පෙන්වන්න (A4)", mod_prt_2: "2ක් පෙන්වන්න", mod_prt_4: "4ක් පෙන්වන්න", mod_prt_desc: "මුද්‍රණය කිරීමට අවශ්‍ය කාලසටහන් වර්ගය තෝරන්න:", btn_prt_m: "🏫 සම්පූර්ණ ප්‍රධාන කාලසටහන (Master View)", btn_prt_c: "📚 සියලුම පන්ති කාලසටහන්", btn_prt_t: "🧑‍🏫 සියලුම ගුරුවරුන්ගේ කාලසටහන්", mod_dat_t: "⚙️ දත්ත කළමනාකරණය", btn_backup: "💾 දත්ත Save කරන්න (Backup)", btn_restore: "📂 දත්ත Restore කරන්න", btn_clear: "⚠️ සියලුම දත්ත මකා දමන්න", success_msg: "කාලසටහන සාර්ථකව<br>සැකසී අවසන්!", load_msg: "පද්ධතිය සකසමින් පවතී. කරුණාකර රැඳී සිටින්න.", err_rule: "කරුණාකර පළමුව නීති ඇතුළත් කරන්න!", err_fill: "කරුණාකර සියලුම දත්ත තෝරන්න!", alert_no_data: "දත්ත නොමැත", excel_desc: "බොහෝ දත්ත තිබේ නම් පහත Excel ක්‍රමය භාවිතා කරන්න.", btn_excel_up: "📊 Excel හරහා දත්ත ඇතුළත් කරන්න", btn_excel_down: "📥 Excel Template එක", load_msg_title: "කාලසටහන සැකසෙමින් පවතී...", load_msg_sub: "කරුණාකර රැඳී සිටින්න.", tt_pattern: "කාලසටහන් රටාව:", pat_std: "සාමාන්‍ය (දිනකට කාලච්ඡේද 8)", pat_mus: "මුස්ලිම් පාසල් (සඳුදා-බ්‍රහස්පතින්දා 9, සිකුරාදා 6 - අවසාන 3 Block)", unassigned_title: "ගැටීම් / ඉවත ගිය කාඩ්පත්", unassigned_hint: "කාඩ්පතක් ක්ලික් කර කොළ පැහැති කොටුවකට දමන්න", att_time: "නාමලේඛන වේලාව", p9: "9 වැනි කාලච්ඡේදය", btn_time_set: "⏰ කාලච්ඡේද වේලාවන් සකසන්න", mod_time_t: "⏰ කාලච්ඡේද වේලාවන්", btn_save_time: "💾 වෙනස්කම් Save කරන්න", lbl_join_sub: "විෂයයන් Join:", sel_subs: "-- විෂයයන් තෝරන්න --", btn_join_sub: "+ විෂයයන් Join කරන්න", msg_sel_2_sub: "කරුණාකර විෂයයන් 2ක් හෝ වැඩි ගණනක් තෝරන්න.", msg_join_succ: "විෂයයන් සාර්ථකව Join කරන ලදී!", msg_join_ext: "මෙම විෂය සංයෝජනය දැනටමත් පවතී!", alert_lock_success: "කාලසටහන සාර්ථකව Lock කරන ලදී. දැන් අතින් වෙනස්කම් සිදු කළ නොහැක.", alert_unlock_success: "කාලසටහන Unlock කරන ලදී. දැන් ඔබට කාඩ්පත් අතින් වෙනස් කළ හැක.", alert_locked_warn: "කාලසටහන Lock කර ඇත. කරුණාකර එය Unlock කරන්න.", alert_drag_fail: "ගුරුවරයා එම කාලච්ඡේදයේ වෙනත් පන්තියක කාර්යබහුල බැවින් හෝ අවහිර කර ඇති බැවින් මෙලෙස මාරු කළ නොහැක!", msg_backup_succ: "Backup එක සාර්ථකව Save කරන ලදී!", msg_save_err: "Save කිරීමේදී දෝෂයක් මතු විය!", msg_invalid_backup: "මෙය වලංගු Backup ගොනුවක් නොවේ!", msg_err_read: "ගොනුව කියවීමේදී දෝෂයක් මතු විය!", msg_excel_err: "SheetJS library නිවැරදිව load වී නොමැත.", msg_imp_succ: "සාර්ථකව දත්ත ඇතුළත් කරන ලදී!", msg_imp_fail: "දත්ත කිසිවක් ඇතුළත් නොවිණි.", prompt_edit: "නව අගය ඇතුළත් කරන්න", conf_del: "මෙය මකා දැමීමට අවශ්‍යද?", title_locked: "🔒 අගුළු දමා ඇත", title_unlocked: "🔓 විවෘත කර ඇත", title_warn: "⚠️ අනතුරු ඇඟවීමයි", btn_ok: "හරි", btn_cancel: "අවලංගු කරන්න", btn_yes: "ඔව්", btn_no: "නැත", btn_lock: "🔒 කාලසටහන Lock කරන්න", btn_unlock: "🔓 කාලසටහන Unlock කරන්න", alert_swap_fail: "නීති උල්ලංඝනය වන බැවින් මෙතැනට මාරු කළ නොහැක! (ගුරු අවහිරතාවක් හෝ විෂය දින 5ට බෙදීමේ ගැටලුවක්)", btn_all_overview: "📋 සියලුම විස්තර (ගුරු / පන්ති / විෂය)", mod_all_t: "📋 සියලුම ඉගැන්වීම් විස්තර (සංස්කරණය කළ හැක)", mod_edit_rule_t: "✏️ ඉගැන්වීම් නීතිය සංස්කරණය", mod_all_d: "ගුරුවරුන්, පන්ති, විෂයයන් සහ කාලච්ඡේද ගණන සියල්ල මෙහි එකට දැක්වේ. ඕනෑම පේළියක් Edit (✏️) කර වෙනස් කළ හැක.", ph_search_all: "🔍 ගුරුවරයා, පන්තිය හෝ විෂය සොයන්න...", col_action: "ක්‍රියාව", lbl_subj_short: "විෂය:", prt_tip: "💡 මුද්‍රණ කවුළුව විවෘත වූ පසු Printer / Destination තුළින් ඔබගේ මුද්‍රණ යන්ත්‍රය හෝ <b>Save as PDF</b> තෝරාගත හැක. (වර්ණ ලබාගැනීමට Background graphics සක්‍රීය කරන්න.)" 
             },
             en: {
-                appTitle: "School Timetable V2.0", sch_details: "🏢 School Details", sch_name_ph: "Enter School Name Here", yr_ph: "Year (e.g. 2027)", trm_def: "-- Term --", t1: "Term 1", t2: "Term 2", t3: "Term 3", main_settings: "⚙️ Main Settings", int_time: "Interval After:", aft_4: "4 Periods", aft_5: "5 Periods", btn_gen: "⚡ Auto Generate Timetable", btn_att: "📅 Teacher Attendance", btn_rel: "👨‍🏫 Relief Assignment", btn_ct: "👑 Class Teachers", btn_sum: "📊 Workload Summary", btn_prt: "🖨️ Print Timetables", btn_data: "⚙️ Manage Data / Backup", basic_data: "👨‍🏫 Add Basic Data", grd_ph: "e.g., 6, 7-A", sub_ph: "e.g., Mathematics", tea_ph: "e.g., Nimal", hon_mr: "Mr.", hon_mrs: "Mrs./Ms.", lbl_grd: "Grade:", lbl_sub: "Subject:", lbl_tea: "Teacher:", lbl_is_ct: "Class Teacher?", btn_add_cls: "+ Add Grade", btn_add_sub: "+ Add Subject", btn_add_tea: "+ Add Teacher", teach_const: "🛑 Teacher Constraints", lbl_day: "Day:", lbl_per: "Period:", all_day: "Free All Day", p1: "Period 1", p2: "Period 2", p3: "Period 3", p4: "Period 4", p5: "Period 5", p6: "Period 6", p7: "Period 7", p8: "Period 8", btn_add_const: "+ Add Constraint", teach_rules: "⚙️ Teaching Rules", lbl_type: "Type:", type_core: "Core Subject", type_basket: "Basket Subject", lbl_pcount: "Periods Count:", btn_add_rule: "+ Add Rule", btn_add_to_b: "+ Add to Basket", btn_add_b_rule: "+ Add Basket Rule", added_rules: "Added Rules List", def_sch: "Your School Name", tt_title: "School Timetable", v_tea: "🧑‍🏫 By Teacher", v_cls: "📚 By Class", v_day: "🏫 By Day", v_all: "🌐 Master View", mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", int_txt: "Interval", att_txt: "Registration", emp_txt: "- Empty -", per_txt: "Periods", grd_txt: "Grade", period_short: "P", yr_txt: "Year", cls_tt: "Timetable", tea_tt: "- Timetable", sel_classes: "-- Select Classes --", sel_default: "-- Select --", all_day_short: "Full Day", lbl_double: "Double Periods", mod_att_t: "📅 Teacher Attendance", mod_att_d: "Mark absent teachers today. Useful for assigning reliefs.", mod_ct_t: "👑 Class Teachers", mod_ct_d: "Assign or change class teachers easily from the list below.", mod_sum_t: "📊 Workload Summary", mod_sum_d: "Total period count for teachers and classes.", mod_sum_tea: "🧑‍🏫 Teacher Periods", mod_sum_cls: "📚 Class Periods", mod_rel_t: "👨‍🏫 Relief Assignment", mod_rel_warn: "⚠️ Relief Required (Absent Teachers)", mod_rel_man: "Manual Relief Assignment:", mod_rel_stat: "Checking data...", btn_add_rel: "+ Assign Relief", mod_rel_list: "Assigned Relief List", btn_prt_rel: "🖨️ Print Relief List / PDF", mod_prt_t: "🖨️ Print Menu", mod_prt_leg: "Print Layout", mod_prt_1: "Show 1 per page (A4)", mod_prt_2: "Show 2 per page", mod_prt_4: "Show 4 per page", mod_prt_desc: "Select the type of timetable to print:", btn_prt_m: "🏫 Full Master Timetable", btn_prt_c: "📚 All Class Timetables", btn_prt_t: "🧑‍🏫 All Teacher Timetables", mod_dat_t: "⚙️ Data Management", btn_backup: "💾 Backup Data", btn_restore: "📂 Restore Data", btn_clear: "⚠️ Clear All Data", success_msg: "Timetable Generated<br>Successfully!", load_msg: "Processing system. Please wait.", err_rule: "Please add rules first!", err_fill: "Please fill all details!", alert_no_data: "No Data", excel_desc: "For bulk data, use the Excel method below.", btn_excel_up: "📊 Upload Data via Excel", btn_excel_down: "📥 Download Excel Template", load_msg_title: "Generating Timetable...", load_msg_sub: "Please wait while we process.", tt_pattern: "Timetable Pattern:", pat_std: "Standard (8 periods/day)", pat_mus: "Muslim Schools (Mon-Thu 9, Fri 6 - Last 3 Blocked)", unassigned_title: "Conflicting / Unassigned Cards", unassigned_hint: "Click a card, then click a highlighted green slot to place it", att_time: "Registration Time", p9: "Period 9", btn_time_set: "⏰ Set Period Times", mod_time_t: "⏰ Period Times", btn_save_time: "💾 Save Changes", lbl_join_sub: "Join Subjects:", sel_subs: "-- Select Subjects --", btn_join_sub: "+ Join Subjects", msg_sel_2_sub: "Please select 2 or more subjects.", msg_join_succ: "Subjects joined successfully!", msg_join_ext: "This subject combination already exists!", alert_lock_success: "Timetable successfully locked. Manual changes are disabled.", alert_unlock_success: "Timetable unlocked. You can now drag and drop cards.", alert_locked_warn: "Timetable is locked. Please unlock it first.", alert_drag_fail: "Cannot swap! The teacher is busy in another class or blocked during this period.", msg_backup_succ: "Backup saved successfully!", msg_save_err: "Error occurred while saving!", msg_invalid_backup: "Invalid Backup file!", msg_err_read: "Error reading file!", msg_excel_err: "SheetJS library is not loaded properly.", msg_imp_succ: "Data imported successfully!", msg_imp_fail: "No valid data found to import.", prompt_edit: "Enter new value for", conf_del: "Are you sure you want to delete", title_locked: "🔒 Locked", title_unlocked: "🔓 Unlocked", title_warn: "⚠️ Warning", btn_ok: "OK", btn_cancel: "Cancel", btn_yes: "Yes", btn_no: "No", btn_lock: "🔒 Lock Timetable", btn_unlock: "🔓 Unlock Timetable", alert_swap_fail: "Cannot move here due to rule violation! (Teacher conflict or 5-day subject spread rule)", btn_all_overview: "📋 All Details (Teacher / Class / Subject)", mod_all_t: "📋 All Teaching Assignments (Editable)", mod_edit_rule_t: "✏️ Edit Teaching Rule", mod_all_d: "View all teachers, classes, subjects, and period counts together. Click Edit (✏️) on any row to modify.", ph_search_all: "🔍 Search teacher, class, or subject...", col_action: "Action", lbl_subj_short: "Subject:", prt_tip: "💡 In the print dialog, choose your installed <b>Printer</b> or <b>Save as PDF</b> under Destination. (Enable Background graphics for colors.)" 
+                appTitle: "School Timetable V2.0", sch_details: "🏢 School Details", sch_name_ph: "Enter School Name Here", yr_ph: "Year (e.g. 2027)", trm_def: "-- Term --", t1: "Term 1", t2: "Term 2", t3: "Term 3", main_settings: "⚙️ Main Settings", int_time: "Interval After:", aft_4: "4 Periods", aft_5: "5 Periods", btn_gen: "⚡ Auto Generate Timetable", btn_att: "📅 Teacher Attendance", btn_rel: "👨‍🏫 Relief Assignment", btn_ct: "👑 Class Teachers", btn_sum: "📊 Workload Summary", btn_prt: "🖨️ Print Timetables", btn_data: "⚙️ Manage Data / Backup", basic_data: "👨‍🏫 Add Basic Data", grd_ph: "e.g., 6, 7-A", sub_ph: "e.g., Mathematics", tea_ph: "e.g., Nimal", hon_mr: "Mr.", hon_mrs: "Mrs./Ms.", lbl_grd: "Grade:", lbl_sub: "Subject:", lbl_tea: "Teacher:", lbl_is_ct: "Class Teacher?", btn_add_cls: "+ Add Grade", btn_add_sub: "+ Add Subject", btn_add_tea: "+ Add Teacher", teach_const: "🛑 Teacher Constraints", lbl_day: "Day:", lbl_per: "Period:", all_day: "Free All Day", p1: "Period 1", p2: "Period 2", p3: "Period 3", p4: "Period 4", p5: "Period 5", p6: "Period 6", p7: "Period 7", p8: "Period 8", btn_add_const: "+ Add Constraint", teach_rules: "⚙️ Teaching Rules", lbl_type: "Type:", type_core: "Core Subject", type_basket: "Basket Subject", lbl_pcount: "Periods Count:", btn_add_rule: "+ Add Rule", btn_add_to_b: "+ Add to Basket", btn_add_b_rule: "+ Add Basket Rule", added_rules: "Added Rules List", def_sch: "Your School Name", tt_title: "School Timetable", v_tea: "🧑‍🏫 By Teacher", v_cls: "📚 By Class", v_day: "🏫 By Day", v_all: "🌐 Master View", v_sum: "📊 Summary", sum_tea_all: "🧑‍🏫 Teacher Summary Timetable (All 5 Days)", sum_cls_all: "📚 Class Summary Timetable (All 5 Days)", sum_tea_day: "📅 Teacher Summary by Day", lbl_total: "Total", btn_prt_sum_t: "📊 Teacher Summary Timetable (All 5 Days)", btn_prt_sum_c: "📊 Class Summary Timetable (All 5 Days)", mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", int_txt: "Interval", att_txt: "Registration", emp_txt: "- Empty -", per_txt: "Periods", grd_txt: "Grade", period_short: "P", yr_txt: "Year", cls_tt: "Timetable", tea_tt: "- Timetable", sel_classes: "-- Select Classes --", sel_default: "-- Select --", opt_custom: "✏️ Custom...", opt_sec_none: "- (Single)", opt_custom_sub: "✏️ Enter Custom Subject...", all_day_short: "Full Day", lbl_double: "Double Periods", mod_att_t: "📅 Teacher Attendance", mod_att_d: "Mark absent teachers today. Useful for assigning reliefs.", mod_ct_t: "👑 Class Teachers", mod_ct_d: "Assign or change class teachers easily from the list below.", mod_sum_t: "📊 Workload Summary", mod_sum_d: "Total period count for teachers and classes.", mod_sum_tea: "🧑‍🏫 Teacher Periods", mod_sum_cls: "📚 Class Periods", mod_rel_t: "👨‍🏫 Relief Assignment", mod_rel_warn: "⚠️ Relief Required (Absent Teachers)", mod_rel_man: "Manual Relief Assignment:", mod_rel_stat: "Checking data...", btn_add_rel: "+ Assign Relief", mod_rel_list: "Assigned Relief List", btn_prt_rel: "🖨️ Print Relief List / PDF", mod_prt_t: "🖨️ Print Menu", mod_prt_leg: "Print Layout", mod_prt_1: "Show 1 per page (A4)", mod_prt_2: "Show 2 per page", mod_prt_4: "Show 4 per page", mod_prt_desc: "Select the type of timetable to print:", btn_prt_m: "🏫 Full Master Timetable", btn_prt_c: "📚 All Class Timetables", btn_prt_t: "🧑‍🏫 All Teacher Timetables", mod_dat_t: "⚙️ Data Management", btn_backup: "💾 Backup Data", btn_restore: "📂 Restore Data", btn_clear: "⚠️ Clear All Data", success_msg: "Timetable Generated<br>Successfully!", load_msg: "Processing system. Please wait.", err_rule: "Please add rules first!", err_fill: "Please fill all details!", alert_no_data: "No Data", excel_desc: "For bulk data, use the Excel method below.", btn_excel_up: "📊 Upload Data via Excel", btn_excel_down: "📥 Download Excel Template", load_msg_title: "Generating Timetable...", load_msg_sub: "Please wait while we process.", tt_pattern: "Timetable Pattern:", pat_std: "Standard (8 periods/day)", pat_mus: "Muslim Schools (Mon-Thu 9, Fri 6 - Last 3 Blocked)", unassigned_title: "Conflicting / Unassigned Cards", unassigned_hint: "Click a card, then click a highlighted green slot to place it", att_time: "Registration Time", p9: "Period 9", btn_time_set: "⏰ Set Period Times", mod_time_t: "⏰ Period Times", btn_save_time: "💾 Save Changes", lbl_join_sub: "Join Subjects:", sel_subs: "-- Select Subjects --", btn_join_sub: "+ Join Subjects", msg_sel_2_sub: "Please select 2 or more subjects.", msg_join_succ: "Subjects joined successfully!", msg_join_ext: "This subject combination already exists!", alert_lock_success: "Timetable successfully locked. Manual changes are disabled.", alert_unlock_success: "Timetable unlocked. You can now drag and drop cards.", alert_locked_warn: "Timetable is locked. Please unlock it first.", alert_drag_fail: "Cannot swap! The teacher is busy in another class or blocked during this period.", msg_backup_succ: "Backup saved successfully!", msg_save_err: "Error occurred while saving!", msg_invalid_backup: "Invalid Backup file!", msg_err_read: "Error reading file!", msg_excel_err: "SheetJS library is not loaded properly.", msg_imp_succ: "Data imported successfully!", msg_imp_fail: "No valid data found to import.", prompt_edit: "Enter new value for", conf_del: "Are you sure you want to delete", title_locked: "🔒 Locked", title_unlocked: "🔓 Unlocked", title_warn: "⚠️ Warning", btn_ok: "OK", btn_cancel: "Cancel", btn_yes: "Yes", btn_no: "No", btn_lock: "🔒 Lock Timetable", btn_unlock: "🔓 Unlock Timetable", alert_swap_fail: "Cannot move here due to rule violation! (Teacher conflict or 5-day subject spread rule)", btn_all_overview: "📋 All Details (Teacher / Class / Subject)", mod_all_t: "📋 All Teaching Assignments (Editable)", mod_edit_rule_t: "✏️ Edit Teaching Rule", mod_all_d: "View all teachers, classes, subjects, and period counts together. Click Edit (✏️) on any row to modify.", ph_search_all: "🔍 Search teacher, class, or subject...", col_action: "Action", lbl_subj_short: "Subject:", prt_tip: "💡 In the print dialog, choose your installed <b>Printer</b> or <b>Save as PDF</b> under Destination. (Enable Background graphics for colors.)" 
             },
             ta: {
-                appTitle: "School Timetable V2.0", sch_details: "🏢 பாடசாலை விவரங்கள்", sch_name_ph: "பாடசாலை பெயரை உள்ளிடவும்", yr_ph: "ஆண்டு (உ-ம்: 2027)", trm_def: "-- தவணை --", t1: "1ஆம் தவணை", t2: "2ஆம் தவணை", t3: "3ஆம் தவணை", main_settings: "⚙️ பிரதான அமைப்புகள்", int_time: "இடைவேளை:", aft_4: "4 பாடங்களுக்குப் பிறகு", aft_5: "5 பாடங்களுக்குப் பிறகு", btn_gen: "⚡ அட்டவணையை உருவாக்கு", btn_att: "📅 ஆசிரியர் வரவு", btn_rel: "👨‍🏫 மாற்று ஏற்பாடு (Relief)", btn_ct: "👑 வகுப்பு ஆசிரியர்கள்", btn_sum: "📊 பணிச்சுமை சுருக்கம்", btn_prt: "🖨️ அச்சிடு", btn_data: "⚙️ தரவு நிர்வகிப்பு / காப்பு", basic_data: "👨‍🏫 அடிப்படை தரவு", grd_ph: "உ-ம்: 6, 7-A", sub_ph: "உ-ம்: கணிதம்", tea_ph: "உ-ம்: நிமல்", hon_mr: "திரு.", hon_mrs: "திருமதி.", lbl_grd: "தரம்:", lbl_sub: "பாடம்:", lbl_tea: "ஆசிரியர்:", lbl_is_ct: "வகுப்பு ஆசிரியரா?", btn_add_cls: "+ தரம் சேர்", btn_add_sub: "+ பாடம் சேர்", btn_add_tea: "+ ஆசிரியர் சேர்", teach_const: "🛑 ஆசிரியர் கட்டுப்பாடுகள்", lbl_day: "நாள்:", lbl_per: "பாடம்:", all_day: "முழு நாள் இலவசம்", p1: "பாடம் 1", p2: "பாடம் 2", p3: "பாடம் 3", p4: "பாடம் 4", p5: "பாடம் 5", p6: "பாடம் 6", p7: "பாடம் 7", p8: "பாடம் 8", btn_add_const: "+ கட்டுப்பாடு சேர்", teach_rules: "⚙️ கற்பித்தல் விதிகள்", lbl_type: "வகை:", type_core: "பிரதான பாடம்", type_basket: "தொகுதி பாடம்", lbl_pcount: "பாடங்களின் எண்ணிக்கை:", btn_add_rule: "+ விதி சேர்", btn_add_to_b: "+ தொகுதிக்கு சேர்", btn_add_b_rule: "+ தொகுதி விதி சேர்", added_rules: "சேர்க்கப்பட்ட விதிகள்", def_sch: "உங்கள் பாடசாலை பெயர்", tt_title: "நேர அட்டவணை", v_tea: "🧑‍🏫 ஆசிரியர் வாரியாக", v_cls: "📚 வகுப்பு வாரியாக", v_day: "🏫 நாள் வாரியாக", v_all: "🌐 பிரதான பார்வை", mon: "திங்கள்", tue: "செவ்வாய்", wed: "புதன்", thu: "வியாழன்", fri: "வெள்ளி", int_txt: "இடைவேளை", att_txt: "வருகை பதிவு", emp_txt: "- காலி -", per_txt: "பாடங்கள்", grd_txt: "தரம்", period_short: "பா:", yr_txt: "ஆண்டு", cls_tt: "நேர அட்டவணை", tea_tt: "- அட்டவணை", sel_classes: "-- வகுப்புகளைத் தேர்ந்தெடுக்கவும் --", sel_default: "-- தேர்ந்தெடுக்கவும் --", all_day_short: "முழு நாள்", lbl_double: "இரட்டைப் பாடங்கள் (Double)", mod_att_t: "📅 ஆசிரியர் வரவு", mod_att_d: "இன்று வராத ஆசிரியர்களைக் குறிக்கவும். மாற்று ஏற்பாட்டுக்கு இது உதவும்.", mod_ct_t: "👑 வகுப்பு ஆசிரியர்கள்", mod_ct_d: "வகுப்பு ஆசிரியர்களை மாற்ற அல்லது நியமிக்க கீழே உள்ள பட்டியலைப் பயன்படுத்தவும்.", mod_sum_t: "📊 பணிச்சுமை சுருக்கம்", mod_sum_d: "ஆசிரியர் மற்றும் வகுப்புகளுக்கான மொத்த பாடங்களின் எண்ணிக்கை.", mod_sum_tea: "🧑‍🏫 ஆசிரியர் பாடங்கள்", mod_sum_cls: "📚 வகுப்பு பாடங்கள்", mod_rel_t: "👨‍🏫 மாற்று ஏற்பாடு (Relief)", mod_rel_warn: "⚠️ மாற்று தேவைப்படும் வகுப்புகள்", mod_rel_man: "கையால் மாற்று ஏற்பாடு செய்தல்:", mod_rel_stat: "தரவை சரிபார்க்கிறது...", btn_add_rel: "+ மாற்று சேர்", mod_rel_list: "வழங்கப்பட்ட மாற்று பட்டியல்", btn_prt_rel: "🖨️ மாற்று பட்டியலை அச்சிடு / PDF", mod_prt_t: "🖨️ அச்சு மெனு", mod_prt_leg: "பக்க அமைப்பு (Print Layout)", mod_prt_1: "1 பக்கத்தில் காட்டவும்", mod_prt_2: "2 பக்கத்தில் காட்டவும்", mod_prt_4: "4 பக்கத்தில் காட்டவும்", mod_prt_desc: "அச்சிட வேண்டிய அட்டவணை வகையைத் தேர்ந்தெடுக்கவும்:", btn_prt_m: "🏫 பிரதான நேர அட்டவணை", btn_prt_c: "📚 அனைத்து வகுப்பு அட்டவணைகள்", btn_prt_t: "🧑‍🏫 அனைத்து ஆசிரியர் அட்டவணைகள்", mod_dat_t: "⚙️ தரவு நிர்வகிப்பு", btn_backup: "💾 தரவைச் சேமி (Backup)", btn_restore: "📂 தரவை மீட்டெடு (Restore)", btn_clear: "⚠️ அனைத்து தரவையும் அழி", success_msg: "நேர அட்டவணை வெற்றிகரமாக<br>உருவாக்கப்பட்டது!", load_msg: "முறைமை செயலாக்கப்படுகிறது. காத்திருக்கவும்.", err_rule: "தயவுசெய்து விதிகளை முதலில் சேர்க்கவும்!", err_fill: "அனைத்து தரவையும் உள்ளிடவும்!", alert_no_data: "தரவு இல்லை", excel_desc: "அதிக தரவுகள் இருந்தால், கீழே உள்ள Excel முறையைப் பயன்படுத்தவும்.", btn_excel_up: "📊 Excel மூலம் தரவை ஏற்றவும்", btn_excel_down: "📥 Excel Template", load_msg_title: "நேர அட்டவணை உருவாக்கப்படுகிறது...", load_msg_sub: "தயவுசெய்து காத்திருக்கவும்.", tt_pattern: "நேர அட்டவணை முறை:", pat_std: "சாதாரண (நாளொன்றுக்கு 8)", pat_mus: "முஸ்லிம் பாடசாலைகள் (திங்-வியா 9, வெள்ளி 6 - கடைசி 3 Block)", unassigned_title: "முரண்பட்ட / ஒதுக்கப்படாத அட்டைகள்", unassigned_hint: "அட்டையை கிளிக் செய்து பச்சை நிற இடத்தில் வைக்கவும்", att_time: "வருகை பதிவு நேரம்", p9: "பாடம் 9", btn_time_set: "⏰ பாட நேரங்களை அமைக்கவும்", mod_time_t: "⏰ பாட நேரங்கள்", btn_save_time: "💾 மாற்றங்களைச் சேமிக்க", lbl_join_sub: "பாடங்களை இணைக்க:", sel_subs: "-- பாடங்களைத் தேர்ந்தெடுக்கவும் --", btn_join_sub: "+ பாடங்களை இணைக்க", msg_sel_2_sub: "தயவுசெய்து 2 அல்லது அதற்கு மேற்பட்ட பாடங்களைத் தேர்ந்தெடுக்கவும்.", msg_join_succ: "பாடங்கள் வெற்றிகரமாக இணைக்கப்பட்டன!", msg_join_ext: "இந்த பாட சேர்க்கை ஏற்கனவே உள்ளது!", alert_lock_success: "நேர அட்டவணை பூட்டப்பட்டது. மாற்றங்கள் செய்ய முடியாது.", alert_unlock_success: "நேர அட்டவணை திறக்கப்பட்டது. நீங்கள் மாற்றலாம்.", alert_locked_warn: "நேர அட்டவணை பூட்டப்பட்டுள்ளது. தயவுசெய்து திறக்கவும்.", alert_drag_fail: "மாற்ற முடியாது! ஆசிரியர் வேறு வகுப்பில் உள்ளார் அல்லது தடை செய்யப்பட்டுள்ளார்.", msg_backup_succ: "காப்பு வெற்றிகரமாக சேமிக்கப்பட்டது!", msg_save_err: "சேமிப்பதில் பிழை!", msg_invalid_backup: "தவறான காப்பு கோப்பு!", msg_err_read: "கோப்பை படிப்பதில் பிழை!", msg_excel_err: "SheetJS சரியாக ஏற்றப்படவில்லை.", msg_imp_succ: "தரவு வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது!", msg_imp_fail: "இறக்குமதி செய்ய தரவு இல்லை.", prompt_edit: "புதிய மதிப்பை உள்ளிடவும்", conf_del: "இதை அழிக்க விரும்புகிறீர்களா", title_locked: "🔒 பூட்டப்பட்டது", title_unlocked: "🔓 திறக்கப்பட்டது", title_warn: "⚠️ எச்சரிக்கை", btn_ok: "சரி", btn_cancel: "ரத்துசெய்", btn_yes: "ஆம்", btn_no: "இல்லை", btn_lock: "🔒 அட்டவணையை பூட்டு", btn_unlock: "🔓 அட்டவணையை திற", alert_swap_fail: "விதி மீறல் காரணமாக இங்கு மாற்ற முடியாது! (ஆசிரியர் முரண்பாடு அல்லது 5-நாள் பாடம் பிரிப்பு விதி)", btn_all_overview: "📋 அனைத்து விவரங்கள் (ஆசிரியர் / வகுப்பு / பாடம்)", mod_all_t: "📋 அனைத்து கற்பித்தல் விவரங்கள் (திருத்தலாம்)", mod_edit_rule_t: "✏️ கற்பித்தல் விதியைத் திருத்துக", mod_all_d: "ஆசிரியர்கள், வகுப்புகள், பாடங்கள் மற்றும் பாட எண்ணிக்கையை ஒன்றாகப் பார்க்கலாம். திருத்த Edit (✏️) ஐ அழுத்தவும்.", ph_search_all: "🔍 ஆசிரியர், வகுப்பு அல்லது பாடத்தைத் தேடுங்கள்...", col_action: "செயல்", lbl_subj_short: "பாடம்:", prt_tip: "💡 அச்சு சாளரத்தில் உங்கள் <b>Printer</b> அல்லது <b>Save as PDF</b> ஐத் தேர்ந்தெடுக்கலாம். (வண்ணங்களுக்கு Background graphics ஐ இயக்கவும்.)" 
+                appTitle: "School Timetable V2.0", sch_details: "🏢 பாடசாலை விவரங்கள்", sch_name_ph: "பாடசாலை பெயரை உள்ளிடவும்", yr_ph: "ஆண்டு (உ-ம்: 2027)", trm_def: "-- தவணை --", t1: "1ஆம் தவணை", t2: "2ஆம் தவணை", t3: "3ஆம் தவணை", main_settings: "⚙️ பிரதான அமைப்புகள்", int_time: "இடைவேளை:", aft_4: "4 பாடங்களுக்குப் பிறகு", aft_5: "5 பாடங்களுக்குப் பிறகு", btn_gen: "⚡ அட்டவணையை உருவாக்கு", btn_att: "📅 ஆசிரியர் வரவு", btn_rel: "👨‍🏫 மாற்று ஏற்பாடு (Relief)", btn_ct: "👑 வகுப்பு ஆசிரியர்கள்", btn_sum: "📊 பணிச்சுமை சுருக்கம்", btn_prt: "🖨️ அச்சிடு", btn_data: "⚙️ தரவு நிர்வகிப்பு / காப்பு", basic_data: "👨‍🏫 அடிப்படை தரவு", grd_ph: "உ-ம்: 6, 7-A", sub_ph: "உ-ம்: கணிதம்", tea_ph: "உ-ம்: நிமல்", hon_mr: "திரு.", hon_mrs: "திருமதி.", lbl_grd: "தரம்:", lbl_sub: "பாடம்:", lbl_tea: "ஆசிரியர்:", lbl_is_ct: "வகுப்பு ஆசிரியரா?", btn_add_cls: "+ தரம் சேர்", btn_add_sub: "+ பாடம் சேர்", btn_add_tea: "+ ஆசிரியர் சேர்", teach_const: "🛑 ஆசிரியர் கட்டுப்பாடுகள்", lbl_day: "நாள்:", lbl_per: "பாடம்:", all_day: "முழு நாள் இலவசம்", p1: "பாடம் 1", p2: "பாடம் 2", p3: "பாடம் 3", p4: "பாடம் 4", p5: "பாடம் 5", p6: "பாடம் 6", p7: "பாடம் 7", p8: "பாடம் 8", btn_add_const: "+ கட்டுப்பாடு சேர்", teach_rules: "⚙️ கற்பித்தல் விதிகள்", lbl_type: "வகை:", type_core: "பிரதான பாடம்", type_basket: "தொகுதி பாடம்", lbl_pcount: "பாடங்களின் எண்ணிக்கை:", btn_add_rule: "+ விதி சேர்", btn_add_to_b: "+ தொகுதிக்கு சேர்", btn_add_b_rule: "+ தொகுதி விதி சேர்", added_rules: "சேர்க்கப்பட்ட விதிகள்", def_sch: "உங்கள் பாடசாலை பெயர்", tt_title: "நேர அட்டவணை", v_tea: "🧑‍🏫 ஆசிரியர் வாரியாக", v_cls: "📚 வகுப்பு வாரியாக", v_day: "🏫 நாள் வாரியாக", v_all: "🌐 பிரதான பார்வை", v_sum: "📊 சுருக்கம் (Summary)", sum_tea_all: "🧑‍🏫 ஆசிரியர் சுருக்க அட்டவணை (5 நாட்கள்)", sum_cls_all: "📚 வகுப்பு சுருக்க அட்டவணை (5 நாட்கள்)", sum_tea_day: "📅 நாள் வாரியான ஆசிரியர் சுருக்கம்", lbl_total: "மொத்தம்", btn_prt_sum_t: "📊 ஆசிரியர் சுருக்க அட்டவணை (Teacher Summary)", btn_prt_sum_c: "📊 வகுப்பு சுருக்க அட்டவணை (Class Summary)", mon: "திங்கள்", tue: "செவ்வாய்", wed: "புதன்", thu: "வியாழன்", fri: "வெள்ளி", int_txt: "இடைவேளை", att_txt: "வருகை பதிவு", emp_txt: "- காலி -", per_txt: "பாடங்கள்", grd_txt: "தரம்", period_short: "பா:", yr_txt: "ஆண்டு", cls_tt: "நேர அட்டவணை", tea_tt: "- அட்டவணை", sel_classes: "-- வகுப்புகளைத் தேர்ந்தெடுக்கவும் --", sel_default: "-- தேர்ந்தெடுக்கவும் --", opt_custom: "✏️ மற்றவை...", opt_sec_none: "- (தனி)", opt_custom_sub: "✏️ வேறு பாடத்தை உள்ளிடவும்...", all_day_short: "முழு நாள்", lbl_double: "இரட்டைப் பாடங்கள் (Double)", mod_att_t: "📅 ஆசிரியர் வரவு", mod_att_d: "இன்று வராத ஆசிரியர்களைக் குறிக்கவும். மாற்று ஏற்பாட்டுக்கு இது உதவும்.", mod_ct_t: "👑 வகுப்பு ஆசிரியர்கள்", mod_ct_d: "வகுப்பு ஆசிரியர்களை மாற்ற அல்லது நியமிக்க கீழே உள்ள பட்டியலைப் பயன்படுத்தவும்.", mod_sum_t: "📊 பணிச்சுமை சுருக்கம்", mod_sum_d: "ஆசிரியர் மற்றும் வகுப்புகளுக்கான மொத்த பாடங்களின் எண்ணிக்கை.", mod_sum_tea: "🧑‍🏫 ஆசிரியர் பாடங்கள்", mod_sum_cls: "📚 வகுப்பு பாடங்கள்", mod_rel_t: "👨‍🏫 மாற்று ஏற்பாடு (Relief)", mod_rel_warn: "⚠️ மாற்று தேவைப்படும் வகுப்புகள்", mod_rel_man: "கையால் மாற்று ஏற்பாடு செய்தல்:", mod_rel_stat: "தரவை சரிபார்க்கிறது...", btn_add_rel: "+ மாற்று சேர்", mod_rel_list: "வழங்கப்பட்ட மாற்று பட்டியல்", btn_prt_rel: "🖨️ மாற்று பட்டியலை அச்சிடு / PDF", mod_prt_t: "🖨️ அச்சு மெனு", mod_prt_leg: "பக்க அமைப்பு (Print Layout)", mod_prt_1: "1 பக்கத்தில் காட்டவும்", mod_prt_2: "2 பக்கத்தில் காட்டவும்", mod_prt_4: "4 பக்கத்தில் காட்டவும்", mod_prt_desc: "அச்சிட வேண்டிய அட்டவணை வகையைத் தேர்ந்தெடுக்கவும்:", btn_prt_m: "🏫 பிரதான நேர அட்டவணை", btn_prt_c: "📚 அனைத்து வகுப்பு அட்டவணைகள்", btn_prt_t: "🧑‍🏫 அனைத்து ஆசிரியர் அட்டவணைகள்", mod_dat_t: "⚙️ தரவு நிர்வகிப்பு", btn_backup: "💾 தரவைச் சேமி (Backup)", btn_restore: "📂 தரவை மீட்டெடு (Restore)", btn_clear: "⚠️ அனைத்து தரவையும் அழி", success_msg: "நேர அட்டவணை வெற்றிகரமாக<br>உருவாக்கப்பட்டது!", load_msg: "முறைமை செயலாக்கப்படுகிறது. காத்திருக்கவும்.", err_rule: "தயவுசெய்து விதிகளை முதலில் சேர்க்கவும்!", err_fill: "அனைத்து தரவையும் உள்ளிடவும்!", alert_no_data: "தரவு இல்லை", excel_desc: "அதிக தரவுகள் இருந்தால், கீழே உள்ள Excel முறையைப் பயன்படுத்தவும்.", btn_excel_up: "📊 Excel மூலம் தரவை ஏற்றவும்", btn_excel_down: "📥 Excel Template", load_msg_title: "நேர அட்டவணை உருவாக்கப்படுகிறது...", load_msg_sub: "தயவுசெய்து காத்திருக்கவும்.", tt_pattern: "நேர அட்டவணை முறை:", pat_std: "சாதாரண (நாளொன்றுக்கு 8)", pat_mus: "முஸ்லிம் பாடசாலைகள் (திங்-வியா 9, வெள்ளி 6 - கடைசி 3 Block)", unassigned_title: "முரண்பட்ட / ஒதுக்கப்படாத அட்டைகள்", unassigned_hint: "அட்டையை கிளிக் செய்து பச்சை நிற இடத்தில் வைக்கவும்", att_time: "வருகை பதிவு நேரம்", p9: "பாடம் 9", btn_time_set: "⏰ பாட நேரங்களை அமைக்கவும்", mod_time_t: "⏰ பாட நேரங்கள்", btn_save_time: "💾 மாற்றங்களைச் சேமிக்க", lbl_join_sub: "பாடங்களை இணைக்க:", sel_subs: "-- பாடங்களைத் தேர்ந்தெடுக்கவும் --", btn_join_sub: "+ பாடங்களை இணைக்க", msg_sel_2_sub: "தயவுசெய்து 2 அல்லது அதற்கு மேற்பட்ட பாடங்களைத் தேர்ந்தெடுக்கவும்.", msg_join_succ: "பாடங்கள் வெற்றிகரமாக இணைக்கப்பட்டன!", msg_join_ext: "இந்த பாட சேர்க்கை ஏற்கனவே உள்ளது!", alert_lock_success: "நேர அட்டவணை பூட்டப்பட்டது. மாற்றங்கள் செய்ய முடியாது.", alert_unlock_success: "நேர அட்டவணை திறக்கப்பட்டது. நீங்கள் மாற்றலாம்.", alert_locked_warn: "நேர அட்டவணை பூட்டப்பட்டுள்ளது. தயவுசெய்து திறக்கவும்.", alert_drag_fail: "மாற்ற முடியாது! ஆசிரியர் வேறு வகுப்பில் உள்ளார் அல்லது தடை செய்யப்பட்டுள்ளார்.", msg_backup_succ: "காப்பு வெற்றிகரமாக சேமிக்கப்பட்டது!", msg_save_err: "சேமிப்பதில் பிழை!", msg_invalid_backup: "தவறான காப்பு கோப்பு!", msg_err_read: "கோப்பை படிப்பதில் பிழை!", msg_excel_err: "SheetJS சரியாக ஏற்றப்படவில்லை.", msg_imp_succ: "தரவு வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது!", msg_imp_fail: "இறக்குமதி செய்ய தரவு இல்லை.", prompt_edit: "புதிய மதிப்பை உள்ளிடவும்", conf_del: "இதை அழிக்க விரும்புகிறீர்களா", title_locked: "🔒 பூட்டப்பட்டது", title_unlocked: "🔓 திறக்கப்பட்டது", title_warn: "⚠️ எச்சரிக்கை", btn_ok: "சரி", btn_cancel: "ரத்துசெய்", btn_yes: "ஆம்", btn_no: "இல்லை", btn_lock: "🔒 அட்டவணையை பூட்டு", btn_unlock: "🔓 அட்டவணையை திற", alert_swap_fail: "விதி மீறல் காரணமாக இங்கு மாற்ற முடியாது! (ஆசிரியர் முரண்பாடு அல்லது 5-நாள் பாடம் பிரிப்பு விதி)", btn_all_overview: "📋 அனைத்து விவரங்கள் (ஆசிரியர் / வகுப்பு / பாடம்)", mod_all_t: "📋 அனைத்து கற்பித்தல் விவரங்கள் (திருத்தலாம்)", mod_edit_rule_t: "✏️ கற்பித்தல் விதியைத் திருத்துக", mod_all_d: "ஆசிரியர்கள், வகுப்புகள், பாடங்கள் மற்றும் பாட எண்ணிக்கையை ஒன்றாகப் பார்க்கலாம். திருத்த Edit (✏️) ஐ அழுத்தவும்.", ph_search_all: "🔍 ஆசிரியர், வகுப்பு அல்லது பாடத்தைத் தேடுங்கள்...", col_action: "செயல்", lbl_subj_short: "பாடம்:", prt_tip: "💡 அச்சு சாளரத்தில் உங்கள் <b>Printer</b> அல்லது <b>Save as PDF</b> ஐத் தேர்ந்தெடுக்கலாம். (வண்ணங்களுக்கு Background graphics ஐ இயக்கவும்.)" 
             }
         };
 
@@ -2004,12 +2177,264 @@
 
         function toggleCTGrade() { document.getElementById('inTeacherClass').style.display = document.getElementById('isClassTeacher').checked ? 'block' : 'none'; }
 
+        const standardSubjectsCatalog = {
+            si: [
+                {
+                    group: "📘 6 - 9 සම්මත විෂයයන්",
+                    items: [
+                        "සිංහල", "දෙමළ", "ඉංග්‍රීසි", "ගණිතය", "විද්‍යාව", "ඉතිහාසය",
+                        "භූගෝල විද්‍යාව", "පුරවැසි අධ්‍යාපනය", "බුද්ධ ධර්මය", "ඉස්ලාම්",
+                        "කතෝලික ධර්මය", "ක්‍රිස්තියානි ධර්මය", "හින්දු ධර්මය",
+                        "සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය", "ප්‍රායෝගික හා තාක්ෂණික කුසලතා (PTS)",
+                        "තොරතුරු හා සන්නිවේදන තාක්ෂණය (ICT)", "දෙවන බස - දෙමළ",
+                        "දෙවන බස - සිංහල", "පුස්තකාලය"
+                    ]
+                },
+                {
+                    group: "🆕 6 ශ්‍රේණියේ නව විෂයයන්",
+                    items: [
+                        "ජීවිතය සඳහා තාක්ෂණය",
+                        "සමාජ අධ්‍යයනය",
+                        "ක්‍රීඩා සමාජ",
+                        "ව්‍යවසායකත්වය හා මූල්‍ය සාක්ෂරතාව",
+                        "වරණීය විෂයය"
+                    ]
+                },
+                {
+                    group: "🎨 සෞන්දර්ය විෂයයන්",
+                    items: [
+                        "සෞන්දර්ය", "චිත්‍ර", "පෙරදිග සංගීතය", "අපරදිග සංගීතය",
+                        "කර්ණාටක සංගීතය", "නැටුම් (පෙරදිග)", "භරත නාට්‍යම්", "නාට්‍ය හා රංග කලාව"
+                    ]
+                },
+                {
+                    group: "1️⃣ පළමු කාණ්ඩය (Basket 1)",
+                    items: [
+                        "පළමු කාණ්ඩය", "ව්‍යාපාර හා ගිණුම්කරණ අධ්‍යයනය",
+                        "ව්‍යවසායකත්ව අධ්‍යයනය", "පාලි", "සංස්කෘත", "ප්‍රංශ", "ජපන්", "හින්දි", "අරාබි"
+                    ]
+                },
+                {
+                    group: "2️⃣ දෙවන කාණ්ඩය (Basket 2)",
+                    items: [
+                        "දෙවන කාණ්ඩය", "සිංහල සාහිත්‍ය රසාස්වාදය",
+                        "ඉංග්‍රීසි සාහිත්‍ය රසාස්වාදය", "දෙමළ සාහිත්‍ය රසාස්වාදය", "අරාබි සාහිත්‍යය"
+                    ]
+                },
+                {
+                    group: "3️⃣ තෙවන කාණ්ඩය (Basket 3)",
+                    items: [
+                        "තෙවන කාණ්ඩය", "කෘෂි හා ආහාර තාක්ෂණවේදය", "ගෘහ ආර්ථික විද්‍යාව",
+                        "සන්නිවේදනය හා මාධ්‍ය අධ්‍යයනය", "නිර්මාණකරණය හා ඉදිකිරීම් තාක්ෂණවේදය",
+                        "නිර්මාණකරණය හා යාන්ත්‍රික තාක්ෂණවේදය",
+                        "නිර්මාණකරණය, විදුලිය හා ඉලෙක්ට්‍රොනික තාක්ෂණවේදය",
+                        "ජලජ ජීව සම්පත් තාක්ෂණවේදය", "ශිල්ප කලා"
+                    ]
+                },
+                {
+                    group: "🎓 උසස් පෙළ විෂයයන් (12 - 13)",
+                    items: [
+                        "සාමාන්‍ය ඉංග්‍රීසි", "සාමාන්‍ය තොරතුරු තාක්ෂණය (GIT)",
+                        "සංයුක්ත ගණිතය", "භෞතික විද්‍යාව", "රසායන විද්‍යාව", "ජීව විද්‍යාව",
+                        "ආර්ථික විද්‍යාව", "ගිණුම්කරණය", "ව්‍යාපාර අධ්‍යයනය", "දේශපාලන විද්‍යාව",
+                        "බෞද්ධ ශිෂ්ටාචාරය", "තර්ක ශාස්ත්‍රය", "ඉංජිනේරු තාක්ෂණවේදය",
+                        "ජෛව පද්ධති තාක්ෂණවේදය", "තාක්ෂණවේදය සඳහා විද්‍යාව"
+                    ]
+                }
+            ],
+            en: [
+                {
+                    group: "📘 Standard Subjects (Grades 6 - 9)",
+                    items: [
+                        "Sinhala", "Tamil", "English", "Mathematics", "Science", "History",
+                        "Geography", "Civic Education", "Buddhism", "Islam",
+                        "Catholicism", "Christianity", "Hinduism",
+                        "Health & Physical Education", "Practical & Technical Skills (PTS)",
+                        "ICT", "Second Language - Tamil", "Second Language - Sinhala", "Library"
+                    ]
+                },
+                {
+                    group: "🆕 New Grade 6 Subjects",
+                    items: [
+                        "Technology for Life",
+                        "Social Studies",
+                        "Sports Clubs",
+                        "Entrepreneurship & Financial Literacy",
+                        "Elective Subject"
+                    ]
+                },
+                {
+                    group: "🎨 Aesthetic Subjects",
+                    items: [
+                        "Aesthetic", "Art", "Oriental Music", "Western Music",
+                        "Carnatic Music", "Dancing", "Bharatha Natyam", "Drama & Theatre"
+                    ]
+                },
+                {
+                    group: "1️⃣ Basket 1 Subjects",
+                    items: [
+                        "Basket 1", "Business & Accounting Studies",
+                        "Entrepreneurship Studies", "Pali", "Sanskrit", "French", "Japanese", "Hindi", "Arabic"
+                    ]
+                },
+                {
+                    group: "2️⃣ Basket 2 Subjects",
+                    items: [
+                        "Basket 2", "Sinhala Literature",
+                        "English Literature", "Tamil Literature", "Arabic Literature"
+                    ]
+                },
+                {
+                    group: "3️⃣ Basket 3 Subjects",
+                    items: [
+                        "Basket 3", "Agriculture & Food Technology", "Home Economics",
+                        "Communication & Media Studies", "Design & Construction Technology",
+                        "Design & Mechanical Technology",
+                        "Design, Electrical & Electronic Technology",
+                        "Aquatic Bio-Resources Technology", "Arts & Crafts"
+                    ]
+                },
+                {
+                    group: "🎓 Advanced Level Subjects (12 - 13)",
+                    items: [
+                        "General English", "General Information Technology (GIT)",
+                        "Combined Mathematics", "Physics", "Chemistry", "Biology",
+                        "Economics", "Accounting", "Business Studies", "Political Science",
+                        "Buddhist Civilization", "Logic & Scientific Method",
+                        "Engineering Technology", "Bio-Systems Technology", "Science for Technology"
+                    ]
+                }
+            ],
+            ta: [
+                {
+                    group: "📘 தரம் 6 - 9 பொதுப் பாடங்கள்",
+                    items: [
+                        "தமிழ்", "சிங்களம்", "ஆங்கிலம்", "கணிதம்", "விஞ்ஞானம்", "வரலாறு",
+                        "புவியியல்", "குடியியல் கல்வி", "இஸ்லாம்", "இந்து சமயம்",
+                        "பௌத்த சமயம்", "கத்தோலிக்கம்", "கிறிஸ்தவம்",
+                        "சுகாதாரமும் உடற்கல்வியும்", "நடைமுறை மற்றும் தொழில்நுட்பத் திறன்கள் (PTS)",
+                        "தகவல் தொடர்பாடல் தொழில்நுட்பம் (ICT)", "இரண்டாம் மொழி - சிங்களம்",
+                        "இரண்டாம் மொழி - தமிழ்", "நூலகம்"
+                    ]
+                },
+                {
+                    group: "🆕 தரம் 6 புதிய பாடங்கள்",
+                    items: [
+                        "வாழ்க்கைக்கான தொழில்நுட்பம்",
+                        "சமூகக் கல்வி",
+                        "விளையாட்டுக் கழகங்கள்",
+                        "தொழில்முனைவோர் மற்றும் நிதி எழுத்தறிவு",
+                        "விருப்பப் பாடம்"
+                    ]
+                },
+                {
+                    group: "🎨 அழகியல் பாடங்கள்",
+                    items: [
+                        "அழகியல்", "சித்திரம்", "கர்நாடக சங்கீதம்", "கீழைத்தேய சங்கீதம்",
+                        "மேலைத்தேய சங்கீதம்", "பரதநாட்டியம்", "நடனம்", "நாடகமும் அரங்கியலும்"
+                    ]
+                },
+                {
+                    group: "1️⃣ முதலாம் தொகுதி (Basket 1)",
+                    items: [
+                        "முதலாம் தொகுதி", "வணிகமும் கணக்கீடும்",
+                        "தொழில்முனைவோர் கல்வி", "அரபு", "சமஸ்கிருதம்", "பிரெஞ்சு", "ஜப்பான்", "ஹிந்தி"
+                    ]
+                },
+                {
+                    group: "2️⃣ இரண்டாம் தொகுதி (Basket 2)",
+                    items: [
+                        "இரண்டாம் தொகுதி", "தமிழ் இலக்கியம்",
+                        "ஆங்கில இலக்கியம்", "சிங்கள இலக்கியம்", "அரபு இலக்கியம்"
+                    ]
+                },
+                {
+                    group: "3️⃣ மூன்றாம் தொகுதி (Basket 3)",
+                    items: [
+                        "மூன்றாம் தொகுதி", "விவசாயமும் உணவுத் தொழில்நுட்பமும்", "மனையியல்",
+                        "தொடர்பாடலும் ஊடகக் கற்கையும்", "வடிவமைப்பும் நிர்மாணத் தொழில்நுட்பமும்",
+                        "வடிவமைப்பும் இயந்திரவியல் தொழில்நுட்பமும்",
+                        "வடிவமைப்பு, மின் மற்றும் இலத்திரனியல் தொழில்நுட்பம்",
+                        "நீர்வாழ் உயிர்வளத் தொழில்நுட்பம்", "கைப்பணி"
+                    ]
+                },
+                {
+                    group: "🎓 உயர்தரப் பாடங்கள் (12 - 13)",
+                    items: [
+                        "பொது ஆங்கிலம்", "பொதுத் தகவல் தொழில்நுட்பம் (GIT)",
+                        "இணைந்த கணிதம்", "பௌதிகவியல்", "இரசாயனவியல்", "உயிரியல்",
+                        "பொருளியல்", "கணக்கீடு", "வணிகக் கல்வி", "அரசியல் விஞ்ஞானம்",
+                        "அளவையியலும் விஞ்ஞான முறையும்", "பொறியியல் தொழில்நுட்பவியல்",
+                        "உயிர் முறைமைகள் தொழில்நுட்பவியல்", "தொழில்நுட்பவியலுக்கான விஞ்ஞானம்"
+                    ]
+                }
+            ]
+        };
+
+        function populateStandardSubjectsDropdown() {
+            let sel = document.getElementById('inSubjectSelect');
+            if (!sel) return;
+            let prevVal = sel.value;
+            let catalog = standardSubjectsCatalog[currentLang] || standardSubjectsCatalog.si;
+            let html = `<option value="">-- ${t('lbl_sub').replace(':','')} --</option>`;
+            catalog.forEach(cat => {
+                html += `<optgroup label="${cat.group}">`;
+                cat.items.forEach(item => {
+                    html += `<option value="${item}">${item}</option>`;
+                });
+                html += `</optgroup>`;
+            });
+            html += `<option value="__custom__">${t('opt_custom_sub')}</option>`;
+            sel.innerHTML = html;
+            if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+                sel.value = prevVal;
+            }
+            toggleCustomSubjectInput();
+        }
+
+        function toggleCustomClassInput() {
+            let gSel = document.getElementById('inGradeSelect');
+            let sSel = document.getElementById('inSectionSelect');
+            let inp = document.getElementById('inClass');
+            if (!gSel || !inp) return;
+            let isCustom = gSel.value === 'custom';
+            inp.style.display = isCustom ? 'block' : 'none';
+            if (sSel) sSel.style.display = isCustom ? 'none' : 'block';
+            if (isCustom) inp.focus();
+        }
+
+        function toggleCustomSubjectInput() {
+            let sel = document.getElementById('inSubjectSelect');
+            let inp = document.getElementById('inSubject');
+            if (!sel || !inp) return;
+            let isCustom = sel.value === '__custom__';
+            inp.style.display = isCustom ? 'block' : 'none';
+            if (isCustom) inp.focus();
+        }
+
         function addMasterClassMain() {
-            let c = document.getElementById('inClass').value.trim();
+            let gSel = document.getElementById('inGradeSelect');
+            let sSel = document.getElementById('inSectionSelect');
+            let inp = document.getElementById('inClass');
+            let c = "";
+            if (gSel && gSel.value !== 'custom') {
+                let grd = gSel.value;
+                let sec = sSel ? sSel.value : "";
+                c = sec ? `${grd}-${sec}` : grd;
+            } else if (inp) {
+                c = inp.value.trim();
+            }
+
             if(c && !classes.includes(c)) { 
                 classes.push(c); initEmptyTimetable(); saveData(); initDropdowns(); renderBasicDataLists(); try { renderTable(); }catch(e){} 
             }
-            document.getElementById('inClass').value = "";
+            if (inp) inp.value = "";
+            // Auto-advance section A -> B -> C ... -> G for fast multi-class entry
+            if (gSel && gSel.value !== 'custom' && sSel && sSel.value) {
+                const secs = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+                let idx = secs.indexOf(sSel.value);
+                if (idx >= 0 && idx < secs.length - 1) sSel.value = secs[idx + 1];
+            }
         }
 
         function addMasterTeacher() {
@@ -2036,9 +2461,22 @@
         }
 
         function addMasterSubject() {
-            let s = document.getElementById('inSubject').value.trim();
-            if(s && !masterSubjects.includes(s)) { masterSubjects.push(s); saveData(); initDropdowns(); renderBasicDataLists(); }
-            document.getElementById('inSubject').value = "";
+            let sel = document.getElementById('inSubjectSelect');
+            let inp = document.getElementById('inSubject');
+            let s = "";
+            if (sel && sel.value && sel.value !== '__custom__') {
+                s = sel.value.trim();
+            } else if (inp) {
+                s = inp.value.trim();
+            }
+            if(s && !masterSubjects.includes(s)) {
+                masterSubjects.push(s);
+                saveData();
+                initDropdowns();
+                renderBasicDataLists();
+            }
+            if (inp) inp.value = "";
+            if (sel && sel.value !== '__custom__') sel.value = "";
         }
 
         function toggleMultiSelect(id) {
@@ -2057,6 +2495,7 @@
         }
 
         function initDropdowns() {
+            populateStandardSubjectsDropdown();
             let tHtml = `<option value="">-- ${t('lbl_tea').replace(':','')} --</option>` + masterTeachers.map(tea => `<option value="${tea}">${tea}</option>`).join('');
             let sHtml = `<option value="">-- ${t('lbl_sub').replace(':','')} --</option>` + masterSubjects.map(s => `<option value="${s}">${s}</option>`).join('');
             let cHtml = classes.map(c => `<option value="${c}">${c} ${t('grd_txt')}</option>`).join('');
@@ -2337,13 +2776,23 @@
             document.getElementById('rulesList').innerHTML = html || `<span style='font-size:11px;color:gray;'>${t('alert_no_data')}</span>`;
         }
 
+        let currentSummaryType = 'teacher_all';
+
         function changeViewMode() {
             let mode = document.querySelector('input[name="viewMode"]:checked');
             if(!mode) return;
             currentViewMode = mode.value;
-            document.getElementById('daySelector').style.display = currentViewMode === 'day_master' ? 'block' : 'none';
+            let showSummarySel = currentViewMode === 'summary_tt';
+            let showDaySel = (currentViewMode === 'day_master') || (currentViewMode === 'summary_tt' && currentSummaryType === 'teacher_day');
+            document.getElementById('summaryTypeSelector').style.display = showSummarySel ? 'block' : 'none';
+            document.getElementById('daySelector').style.display = showDaySel ? 'block' : 'none';
             document.getElementById('classSelector').style.display = currentViewMode === 'class_wise' ? 'block' : 'none';
             document.getElementById('teacherSelector').style.display = currentViewMode === 'teacher_wise' ? 'block' : 'none';
+            try { renderTable(); }catch(e){}
+        }
+        function selectSummaryType(stype) {
+            currentSummaryType = stype;
+            document.getElementById('daySelector').style.display = (currentViewMode === 'summary_tt' && currentSummaryType === 'teacher_day') ? 'block' : 'none';
             try { renderTable(); }catch(e){}
         }
         function selectClass(cls) { currentSelectedClass = cls; try { renderTable(); }catch(e){} }
@@ -3346,7 +3795,182 @@
             }
         }
 
+        function buildSummaryTableContent(summaryMode, targetDay) {
+            let weekMax = getWeekMaxPeriods();
+            let h = "";
+            let b = "";
+            let title = "";
+            let allTeachersList = getAllTeachersForPrint();
+
+            if (summaryMode === 'teacher_all') {
+                title = t('sum_tea_all');
+                h += `<tr><th rowspan="2" class="sum-name-col">${t('lbl_tea').replace(':','')}</th>`;
+                days.forEach((d, dIdx) => {
+                    let maxPD = getMaxPeriods(d);
+                    let dayBg = dIdx % 2 === 0 ? '#dbeafe' : '#e0e7ff';
+                    h += `<th colspan="${weekMax}" class="sum-day-end" style="background:${dayBg}; color:#1e3a8a;">${getDayName(d)}</th>`;
+                });
+                h += `<th rowspan="2" class="sum-total-col" style="background:#fef3c7; color:#92400e;">${t('lbl_total')}</th></tr><tr>`;
+                days.forEach(d => {
+                    for (let p = 1; p <= weekMax; p++) {
+                        let endCls = (p === weekMax) ? ' class="sum-day-end"' : '';
+                        h += `<th${endCls}>${p}</th>`;
+                    }
+                });
+                h += `</tr>`;
+
+                if (allTeachersList.length === 0) {
+                    b = `<tr><td colspan="${days.length * weekMax + 2}" style="padding:25px; color:gray; text-align:center;">${t('alert_no_data')}</td></tr>`;
+                } else {
+                    allTeachersList.forEach(tea => {
+                        let totalP = 0;
+                        let isAbs = absentTeachers.includes(tea);
+                        let nameStyle = isAbs ? ' style="color:#dc2626;"' : '';
+                        let namePrefix = isAbs ? '⚠️ ' : '';
+                        b += `<tr><td class="sum-name-cell"${nameStyle} title="${tea}">${namePrefix}${tea}</td>`;
+                        days.forEach(d => {
+                            let maxPD = getMaxPeriods(d);
+                            for (let p = 1; p <= weekMax; p++) {
+                                let endCls = (p === weekMax) ? ' sum-day-end' : '';
+                                if (p > maxPD) {
+                                    b += `<td class="blocked-cell${endCls}"></td>`;
+                                    continue;
+                                }
+                                let assignedCls = [];
+                                let assignedSub = "";
+                                let cellColor = "";
+                                classes.forEach(c => {
+                                    let cell = generatedTimetable[d] && generatedTimetable[d][p] ? generatedTimetable[d][p][c] : null;
+                                    if (cell && cell.teacher) {
+                                        let tArr = cell.teacher.split(',').map(x => x.trim());
+                                        if (tArr.includes(tea)) {
+                                            assignedCls.push(c);
+                                            assignedSub = cell.subject || '';
+                                            cellColor = getSubjectColor(assignedSub);
+                                        }
+                                    }
+                                });
+                                let relief = reliefAssignments.find(r => r.day === d && r.period === p && r.reliefTeacher === tea);
+                                if (relief) {
+                                    totalP++;
+                                    b += `<td class="${endCls.trim()}" style="background:#fef2f2; color:#b91c1c; font-weight:bold;" title="Relief: ${relief.grade}">R:${relief.grade}</td>`;
+                                } else if (assignedCls.length > 0) {
+                                    totalP++;
+                                    let clsText = assignedCls.join(',');
+                                    b += `<td class="${endCls.trim()}" style="background:${cellColor}; color:#111827; font-weight:bold;" title="${assignedSub} (${clsText})">${clsText}</td>`;
+                                } else {
+                                    b += `<td class="sum-free-cell${endCls}">-</td>`;
+                                }
+                            }
+                        });
+                        b += `<td class="sum-total-cell">${totalP}</td></tr>`;
+                    });
+                }
+            } else if (summaryMode === 'class_all') {
+                title = t('sum_cls_all');
+                h += `<tr><th rowspan="2" class="sum-name-col">${t('lbl_grd').replace(':','')}</th>`;
+                days.forEach((d, dIdx) => {
+                    let dayBg = dIdx % 2 === 0 ? '#d1fae5' : '#ccfbf1';
+                    h += `<th colspan="${weekMax}" class="sum-day-end" style="background:${dayBg}; color:#065f46;">${getDayName(d)}</th>`;
+                });
+                h += `<th rowspan="2" class="sum-total-col" style="background:#fef3c7; color:#92400e;">${t('lbl_total')}</th></tr><tr>`;
+                days.forEach(d => {
+                    for (let p = 1; p <= weekMax; p++) {
+                        let endCls = (p === weekMax) ? ' class="sum-day-end"' : '';
+                        h += `<th${endCls}>${p}</th>`;
+                    }
+                });
+                h += `</tr>`;
+
+                classes.forEach(c => {
+                    let totalP = 0;
+                    b += `<tr><td class="sum-name-cell" title="${c} ${t('grd_txt')}">${c} ${t('grd_txt')}</td>`;
+                    days.forEach(d => {
+                        let maxPD = getMaxPeriods(d);
+                        for (let p = 1; p <= weekMax; p++) {
+                            let endCls = (p === weekMax) ? ' sum-day-end' : '';
+                            if (p > maxPD) {
+                                b += `<td class="blocked-cell${endCls}"></td>`;
+                                continue;
+                            }
+                            let cell = generatedTimetable[d] && generatedTimetable[d][p] ? generatedTimetable[d][p][c] : null;
+                            if (cell && cell.subject) {
+                                totalP++;
+                                let cellColor = getSubjectColor(cell.subject);
+                                let shortSub = cell.subject.replace(' (කාණ්ඩ)', '').replace(' (Basket)', '').replace(' (தொகுதி)', '').trim();
+                                b += `<td class="${endCls.trim()}" style="background:${cellColor}; color:#111827; font-weight:bold;" title="${cell.subject} (${cell.teacher || '-'})">${shortSub}</td>`;
+                            } else {
+                                b += `<td class="sum-free-cell${endCls}">-</td>`;
+                            }
+                        }
+                    });
+                    b += `<td class="sum-total-cell">${totalP}</td></tr>`;
+                });
+            } else {
+                // teacher_day: Selected Day x Periods for all teachers
+                let d = targetDay || currentDay;
+                let maxPD = getMaxPeriods(d);
+                title = `${t('sum_tea_day')} - ${getDayName(d)}`;
+                h += `<tr><th class="sum-name-col">${t('lbl_tea').replace(':','')}</th>`;
+                for (let p = 1; p <= weekMax; p++) {
+                    h += `<th>${t('period_short')} ${p}<br><span style="font-size:8.5px; font-weight:normal; color:#4b5563;">${periodTimes[p] || ''}</span></th>`;
+                }
+                h += `<th class="sum-total-col" style="background:#fef3c7; color:#92400e;">${t('lbl_total')}</th></tr>`;
+
+                if (allTeachersList.length === 0) {
+                    b = `<tr><td colspan="${weekMax + 2}" style="padding:25px; color:gray; text-align:center;">${t('alert_no_data')}</td></tr>`;
+                } else {
+                    allTeachersList.forEach(tea => {
+                        let dayTotal = 0;
+                        let isAbs = absentTeachers.includes(tea);
+                        let nameStyle = isAbs ? ' style="color:#dc2626;"' : '';
+                        let namePrefix = isAbs ? '⚠️ ' : '';
+                        b += `<tr><td class="sum-name-cell"${nameStyle}>${namePrefix}${tea}</td>`;
+                        for (let p = 1; p <= weekMax; p++) {
+                            if (p > maxPD) {
+                                b += `<td class="blocked-cell"></td>`;
+                                continue;
+                            }
+                            let assignedCls = [];
+                            let assignedSub = "";
+                            let cellColor = "";
+                            classes.forEach(c => {
+                                let cell = generatedTimetable[d] && generatedTimetable[d][p] ? generatedTimetable[d][p][c] : null;
+                                if (cell && cell.teacher) {
+                                    let tArr = cell.teacher.split(',').map(x => x.trim());
+                                    if (tArr.includes(tea)) {
+                                        assignedCls.push(c);
+                                        assignedSub = cell.subject || '';
+                                        cellColor = getSubjectColor(assignedSub);
+                                    }
+                                }
+                            });
+                            let relief = reliefAssignments.find(r => r.day === d && r.period === p && r.reliefTeacher === tea);
+                            if (relief) {
+                                dayTotal++;
+                                b += `<td class="sum-day-cell" style="background:#fef2f2; color:#b91c1c; font-weight:bold;">Relief<br>(${relief.grade})</td>`;
+                            } else if (assignedCls.length > 0) {
+                                dayTotal++;
+                                b += `<td class="sum-day-cell" style="background:${cellColor}; color:#111827;"><b style="display:block;">${assignedCls.join(', ')}</b><span style="font-size:9px; color:#374151;">${assignedSub}</span></td>`;
+                            } else {
+                                b += `<td class="sum-free-cell sum-day-cell">-</td>`;
+                            }
+                        }
+                        b += `<td class="sum-total-cell">${dayTotal}</td></tr>`;
+                    });
+                }
+            }
+
+            return { h, b, title };
+        }
+
         function renderTable() {
+            let mainTbl = document.getElementById('mainTable');
+            if (mainTbl) {
+                if (currentViewMode === 'summary_tt') mainTbl.classList.add('summary-table');
+                else mainTbl.classList.remove('summary-table');
+            }
+
             let h = `<tr><th>${t('per_txt')}</th>`;
             let b = "";
             let title = "";
@@ -3362,6 +3986,14 @@
 
             if(!generatedTimetable['Monday'] || !generatedTimetable['Monday'][1] || typeof generatedTimetable['Monday'][1][classes[0]] === 'undefined') {
                 return; 
+            }
+
+            if (currentViewMode === 'summary_tt') {
+                let res = buildSummaryTableContent(currentSummaryType, currentDay);
+                document.getElementById('tableHeader').innerHTML = res.h;
+                document.getElementById('tableBody').innerHTML = res.b;
+                document.getElementById('mainTitle').innerText = res.title;
+                return;
             }
 
             if (currentViewMode === 'all_master') {
@@ -3573,7 +4205,17 @@
             let printHtml = "";
             let generatedItems = [];
 
-            if (type === 'all_master') {
+            if (type === 'summary_teachers' || type === 'summary_classes') {
+                let sMode = (type === 'summary_teachers') ? 'teacher_all' : 'class_all';
+                let res = buildSummaryTableContent(sMode, currentDay);
+                printHtml = `<div class="print-page layout-summary"><div class="timetable-box">
+                    <h2 class="school-title">${schoolName}</h2>${termHtml}
+                    <h3 class="main-title">${res.title}</h3>
+                    <table class="summary-table"><thead>${res.h}</thead><tbody>${res.b}</tbody></table>
+                    <div class="print-footer">&copy; 2026 Kelum Konara | SmartSoft | School Timetable V2.0</div>
+                </div></div>`;
+            }
+            else if (type === 'all_master') {
                 // Build complete Master Timetable cleanly (1 full day per A4 landscape page so every class and period is crisp and never cut off)
                 let colSpan = classes.length + 1;
                 days.forEach(d => {

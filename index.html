@@ -2818,27 +2818,28 @@
         }
 
         function getRequiredDistribution(periods, isDoubleFlag) {
-            if (periods === 10) return { doubles: 5, singles: 0, strict: true };
-            if (periods === 6) return { doubles: 1, singles: 4, strict: true };
-            if (periods === 5) return { doubles: 0, singles: 5, strict: true };
+            if (periods >= 10) return { doubles: 5, singles: 0, strict: true };
+            if (periods === 9) return { doubles: 4, singles: 1, strict: true };
+            if (periods === 8) return { doubles: 3, singles: 2, strict: true };
+            if (periods === 7) return { doubles: 2, singles: 3, strict: true }; // 2 consecutive doubles + 3 singles = 5 days
+            if (periods === 6) return { doubles: 1, singles: 4, strict: true }; // 1 consecutive double + 4 singles = 5 days
+            if (periods === 5) return { doubles: 0, singles: 5, strict: true }; // 5 singles = 5 days
             if (periods === 4) {
-                return isDoubleFlag ? { doubles: 2, singles: 0, strict: false } : { doubles: 0, singles: 4, strict: false };
+                return isDoubleFlag ? { doubles: 2, singles: 0, strict: true } : { doubles: 0, singles: 4, strict: true };
             }
             if (periods === 3) return { doubles: 1, singles: 1, strict: true };
             if (periods === 2) {
                 return isDoubleFlag ? { doubles: 1, singles: 0, strict: true } : { doubles: 0, singles: 2, strict: true };
             }
             if (periods === 1) return { doubles: 0, singles: 1, strict: true };
-            if (isDoubleFlag) {
-                return { doubles: Math.floor(periods / 2), singles: periods % 2, strict: false };
-            }
             return { doubles: 0, singles: periods, strict: false };
         }
 
         function runDeepSwapAlgorithm() {
             const startTime = performance.now();
-            const fastTargetMs = 180;
-            const maxTimeBudgetMs = 2200; // Ultra-fast for normal schools (<100ms), deep Tabu search up to 2.2s for ultra-tight schools
+            const MAX_ITERATIONS = 10000;
+            const MAX_TIME_MS = 3000; // Strict 3-second cap for up to 10,000 iterations
+            const CHUNK_MS = 45;      // Smooth UI progress updates without freezing browser
 
             const _pat = document.getElementById('ttPattern').value;
             const _intv = parseInt(document.getElementById('intervalSetting').value) || 4;
@@ -2883,7 +2884,7 @@
                 }
             });
 
-            // Compute teacher workload & degree difficulty for Fail-First (MRV + Degree) ordering
+            // Compute teacher workload & class load for Fail-First (MRV + Degree) ordering
             const teacherLoad = new Int32Array(numTeachers);
             const classLoad = new Int32Array(numClasses);
             teachingRules.forEach(r => {
@@ -2922,7 +2923,7 @@
                             classes: cNames, cIdxs, sIdx, subject: rule.subject,
                             teacher: rule.teacher, teachersArr: tNames, tIdxs,
                             type: rule.type, duration: 2, isPriority: isPrio,
-                            difficulty: (cIdxs.length * 40) + 25 + maxTLoad * 1.5 + maxCLoad,
+                            difficulty: (cIdxs.length * 45) + 35 + maxTLoad * 1.6 + maxCLoad,
                             isClassTeacherAnchor: false, day: -1, period: 0
                         });
                     }
@@ -2932,7 +2933,7 @@
                             classes: cNames, cIdxs, sIdx, subject: rule.subject,
                             teacher: rule.teacher, teachersArr: tNames, tIdxs,
                             type: rule.type, duration: 1, isPriority: isPrio,
-                            difficulty: (cIdxs.length * 40) + maxTLoad * 1.5 + maxCLoad,
+                            difficulty: (cIdxs.length * 45) + maxTLoad * 1.6 + maxCLoad,
                             isClassTeacherAnchor: false, day: -1, period: 0
                         });
                     }
@@ -2954,14 +2955,14 @@
                 return { classGrid, teacherBusy, subjDayCount };
             }
 
-            function canPlace(st, b, dIdx, pStart, allowSameDay) {
+            // STRICT RULE: A subject can NEVER appear as two separate blocks on the same day.
+            // If 2 periods fall on the same day (e.g. 6, 7, 8, 9, 10 period subjects), they MUST be a consecutive duration=2 block (never crossing interval).
+            function canPlace(st, b, dIdx, pStart) {
                 let pEnd = pStart + b.duration - 1;
                 if (pEnd > maxPD[dIdx]) return false;
                 if (b.duration === 2 && pStart === _intv) return false;
-                if (!allowSameDay) {
-                    for (let i = 0; i < b.cIdxs.length; i++) {
-                        if (st.subjDayCount[b.cIdxs[i]][dIdx][b.sIdx] > 0) return false;
-                    }
+                for (let i = 0; i < b.cIdxs.length; i++) {
+                    if (st.subjDayCount[b.cIdxs[i]][dIdx][b.sIdx] > 0) return false;
                 }
                 for (let p = pStart; p <= pEnd; p++) {
                     for (let i = 0; i < b.cIdxs.length; i++) {
@@ -3014,15 +3015,14 @@
                 b.period = 0;
             }
 
-            function getValidSlots(st, b, allowSameDay, randomize) {
+            function getValidSlots(st, b, randomize) {
                 let slots = [];
                 for (let dIdx = 0; dIdx < numDays; dIdx++) {
                     let mp = maxPD[dIdx];
                     let pLimit = mp - b.duration + 1;
                     for (let p = 1; p <= pLimit; p++) {
-                        if (canPlace(st, b, dIdx, p, allowSameDay)) {
+                        if (canPlace(st, b, dIdx, p)) {
                             let score = randomize ? (Math.random() * 5) : (Math.random() * 1.5);
-                            // Reward adjacency to teacher's other periods (minimizes idle gaps)
                             for (let i = 0; i < b.tIdxs.length; i++) {
                                 let ti = b.tIdxs[i];
                                 if (p > 1 && st.teacherBusy[dIdx][p - 1][ti] > 0) score += 2.5;
@@ -3036,12 +3036,12 @@
                 return slots;
             }
 
-            function getConflictingBlockers(st, b, dIdx, pStart, allowSameDay, unlockAnchors, visitedSet) {
+            function getConflictingBlockers(st, b, dIdx, pStart, unlockAnchors, visitedSet) {
                 let pEnd = pStart + b.duration - 1;
                 if (pEnd > maxPD[dIdx]) return null;
                 if (b.duration === 2 && pStart === _intv) return null;
 
-                // Hard constraint check: teacher blocked times can NEVER be violated
+                // Hard constraint: teacher blocked times can NEVER be violated
                 for (let p = pStart; p <= pEnd; p++) {
                     for (let i = 0; i < b.tIdxs.length; i++) {
                         if (teacherBlocked[b.tIdxs[i]][dIdx][p]) return null;
@@ -3050,16 +3050,14 @@
 
                 let blockers = new Set();
 
-                // Same-day subject conflict
-                if (!allowSameDay) {
-                    for (let i = 0; i < b.cIdxs.length; i++) {
-                        let ci = b.cIdxs[i];
-                        if (st.subjDayCount[ci][dIdx][b.sIdx] > 0) {
-                            let mp = maxPD[dIdx];
-                            for (let p = 1; p <= mp; p++) {
-                                let existing = st.classGrid[dIdx][p][ci];
-                                if (existing && existing.sIdx === b.sIdx) blockers.add(existing);
-                            }
+                // Same-day subject conflict (strictly enforced)
+                for (let i = 0; i < b.cIdxs.length; i++) {
+                    let ci = b.cIdxs[i];
+                    if (st.subjDayCount[ci][dIdx][b.sIdx] > 0) {
+                        let mp = maxPD[dIdx];
+                        for (let p = 1; p <= mp; p++) {
+                            let existing = st.classGrid[dIdx][p][ci];
+                            if (existing && existing.sIdx === b.sIdx) blockers.add(existing);
                         }
                     }
                 }
@@ -3088,16 +3086,18 @@
                 return Array.from(blockers);
             }
 
-            // World-Class Deep Ejection Chain (Kempe-Chain / Conflict-Directed Backjumping up to depth 4)
-            function tryEjectionChain(st, targetBlock, depth, maxDepth, visitedSet, allowSameDay, unlockAnchors, deadline) {
-                if (depth > maxDepth) return false;
+            let totalIterations = 0;
+
+            function tryEjectionChain(st, targetBlock, depth, maxDepth, visitedSet, unlockAnchors, deadline) {
+                if (depth > maxDepth || totalIterations >= MAX_ITERATIONS) return false;
                 if (performance.now() > deadline) return false;
+                totalIterations++;
 
                 let candidates = [];
                 for (let dIdx = 0; dIdx < numDays; dIdx++) {
                     let pLimit = maxPD[dIdx] - targetBlock.duration + 1;
                     for (let p = 1; p <= pLimit; p++) {
-                        let blockers = getConflictingBlockers(st, targetBlock, dIdx, p, allowSameDay, unlockAnchors, visitedSet);
+                        let blockers = getConflictingBlockers(st, targetBlock, dIdx, p, unlockAnchors, visitedSet);
                         if (!blockers || blockers.length === 0) continue;
                         if (blockers.length > (depth === 0 ? 3 : 2)) continue;
                         candidates.push({
@@ -3108,7 +3108,7 @@
                 }
 
                 candidates.sort((a, b) => a.cost - b.cost);
-                let branchLimit = depth === 0 ? 18 : (depth === 1 ? 8 : 4);
+                let branchLimit = depth === 0 ? 16 : (depth === 1 ? 7 : 3);
                 if (candidates.length > branchLimit) candidates.length = branchLimit;
 
                 for (let c = 0; c < candidates.length; c++) {
@@ -3122,10 +3122,10 @@
                     let allOk = true;
                     for (let i = 0; i < cand.blockers.length; i++) {
                         let blk = cand.blockers[i];
-                        let direct = getValidSlots(st, blk, allowSameDay, false);
+                        let direct = getValidSlots(st, blk, false);
                         if (direct.length > 0) {
                             placeBlock(st, blk, direct[0].dIdx, direct[0].p);
-                        } else if (!tryEjectionChain(st, blk, depth + 1, maxDepth, visitedSet, allowSameDay, unlockAnchors, deadline)) {
+                        } else if (!tryEjectionChain(st, blk, depth + 1, maxDepth, visitedSet, unlockAnchors, deadline)) {
                             allOk = false;
                             break;
                         }
@@ -3136,7 +3136,6 @@
                         return true;
                     }
 
-                    // Rollback cleanly
                     visitedSet.delete(targetBlock.uid);
                     removeBlock(st, targetBlock);
                     for (let i = 0; i < cand.blockers.length; i++) {
@@ -3149,40 +3148,36 @@
                 return false;
             }
 
-            // Tabu-Guided Min-Conflicts Repair (Escapes local optima when deterministic chains stall)
-            function tabuRepair(st, failedBlocks, allowSameDay, unlockAnchors, maxIters, deadline) {
+            function tabuRepair(st, failedBlocks, unlockAnchors, maxIters, deadline) {
                 let tabuUntil = new Map();
                 let iter = 0;
 
-                while (failedBlocks.length > 0 && iter < maxIters && performance.now() < deadline) {
+                while (failedBlocks.length > 0 && iter < maxIters && totalIterations < MAX_ITERATIONS && performance.now() < deadline) {
                     iter++;
-                    // Pick a failed block (hardest or random)
+                    totalIterations++;
                     let fIdx = (iter % 3 === 0) ? Math.floor(Math.random() * failedBlocks.length) : 0;
                     let b = failedBlocks[fIdx];
 
-                    // 1. Direct placement?
-                    let direct = getValidSlots(st, b, allowSameDay, true);
+                    let direct = getValidSlots(st, b, true);
                     if (direct.length > 0) {
                         placeBlock(st, b, direct[0].dIdx, direct[0].p);
                         failedBlocks.splice(fIdx, 1);
                         continue;
                     }
 
-                    // 2. Try deep ejection chain first
                     let vis = new Set();
-                    if (tryEjectionChain(st, b, 0, 3, vis, allowSameDay, unlockAnchors, deadline)) {
+                    if (tryEjectionChain(st, b, 0, 3, vis, unlockAnchors, deadline)) {
                         failedBlocks.splice(fIdx, 1);
                         continue;
                     }
 
-                    // 3. Tabu Min-Conflicts Perturbation: eject minimum non-tabu blockers and push them to failedBlocks
                     let bestCand = null;
                     let bestCost = 999999;
 
                     for (let dIdx = 0; dIdx < numDays; dIdx++) {
                         let pLimit = maxPD[dIdx] - b.duration + 1;
                         for (let p = 1; p <= pLimit; p++) {
-                            let blockers = getConflictingBlockers(st, b, dIdx, p, allowSameDay, unlockAnchors, null);
+                            let blockers = getConflictingBlockers(st, b, dIdx, p, unlockAnchors, null);
                             if (!blockers || blockers.length === 0) continue;
 
                             let tabuPenalty = 0;
@@ -3199,7 +3194,6 @@
 
                     if (!bestCand) break;
 
-                    // Perform Tabu move
                     for (let k = 0; k < bestCand.blockers.length; k++) {
                         let blk = bestCand.blockers[k];
                         removeBlock(st, blk);
@@ -3256,183 +3250,174 @@
             let bestFailedBlocks = [];
             let minUnassignedCount = 999999;
             let bestQualityScore = -999999;
-            let attempt = 0;
-            const maxRestarts = 60;
+            let restartCount = 0;
+            const hardDeadline = startTime + MAX_TIME_MS;
 
-            while (attempt < maxRestarts) {
-                let elapsed = performance.now() - startTime;
-                if (minUnassignedCount === 0 && (attempt >= 4 || elapsed > fastTargetMs)) break;
-                if (attempt > 0 && elapsed > maxTimeBudgetMs) break;
-                attempt++;
+            function finishGeneration() {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                generatedTimetable = bestTimetable;
+                unassignedPool = bestFailedBlocks;
+                renderUnassignedCards();
 
-                let st = createState();
-                let allBlocks = createBlocks();
+                if (minUnassignedCount > 0) {
+                    let logMap = {};
+                    bestFailedBlocks.forEach(fb => {
+                        let key = `${fb.gradeStr}|${fb.subject}|${fb.teacher}`;
+                        if (!logMap[key]) logMap[key] = { grade: fb.gradeStr, subject: fb.subject, teacher: fb.teacher, count: 0 };
+                        logMap[key].count += fb.duration;
+                    });
+                    let bestUnassignedLog = Object.values(logMap).map(item =>
+                        `📌 ${item.grade} | ${item.subject} (${item.teacher}) ➔ කාලච්ඡේද ${item.count} ක් ඉතිරි විය.`
+                    );
+                    let conflictMsg = `පහත විෂයයන් දින 5ට බෙදීමේ හා එකළඟ කාලච්ඡේද නීති වලට යටත්ව ස්ථාපනය කළ නොහැකි විය! කාලච්ඡේද ${minUnassignedCount} ක් දකුණු පැත්තේ පහතින් ඇති කාඩ්පත් කොටසේ දක්වා ඇත.<br><br><div style="max-height:160px; overflow-y:auto; font-size:12px; text-align:left; background:#fef2f2; padding:10px; border:1px solid #fca5a5; border-radius:4px; margin-top:10px; font-weight:bold; color:#b91c1c; line-height:1.6;">${bestUnassignedLog.join('<br>')}</div><br>දකුණු පැත්තේ පහතින් ඇති එම කාඩ්පතක් මත ක්ලික් කර කොළ පැහැති කොටුවකට අතින් දමන්න.`;
+                    customAlert(conflictMsg, "⚠️ ගැටුම් වාර්තාව (Conflicts)");
+                } else {
+                    showSuccessAnimation();
+                }
 
-                // Step 1: Class Teacher Period 1 Priority Placement
-                classes.forEach((c, cIdx) => {
-                    let ct = classTeacherMap[c];
-                    if (!ct) return;
-                    let ctIdx = teacherIdxMap[ct];
-                    if (ctIdx === undefined) return;
+                saveData();
+                try { renderTable(); } catch(e) {}
+            }
 
-                    let ctBlocks = allBlocks.filter(b => b.day < 0 && b.cIdxs.includes(cIdx) && b.tIdxs.includes(ctIdx));
-                    ctBlocks.sort((a, b) => ((b.isPriority ? 20 : 0) + b.duration * 5) - ((a.isPriority ? 20 : 0) + a.duration * 5));
+            function runChunk() {
+                const chunkDeadline = Math.min(hardDeadline, performance.now() + CHUNK_MS);
 
-                    for (let dIdx = 0; dIdx < numDays; dIdx++) {
-                        if (st.classGrid[dIdx][1][cIdx] !== null) continue;
-                        for (let i = 0; i < ctBlocks.length; i++) {
-                            let b = ctBlocks[i];
-                            if (b.day >= 0) continue;
-                            if (canPlace(st, b, dIdx, 1, false)) {
-                                placeBlock(st, b, dIdx, 1);
-                                b.isClassTeacherAnchor = true;
-                                break;
+                while (totalIterations < MAX_ITERATIONS && performance.now() < chunkDeadline) {
+                    if (minUnassignedCount === 0 && restartCount >= 5) break;
+                    restartCount++;
+                    totalIterations++;
+
+                    let st = createState();
+                    let allBlocks = createBlocks();
+
+                    // Step 1: Class Teacher Period 1 Priority Placement
+                    classes.forEach((c, cIdx) => {
+                        let ct = classTeacherMap[c];
+                        if (!ct) return;
+                        let ctIdx = teacherIdxMap[ct];
+                        if (ctIdx === undefined) return;
+
+                        let ctBlocks = allBlocks.filter(b => b.day < 0 && b.cIdxs.includes(cIdx) && b.tIdxs.includes(ctIdx));
+                        ctBlocks.sort((a, b) => ((b.isPriority ? 20 : 0) + b.duration * 5) - ((a.isPriority ? 20 : 0) + a.duration * 5));
+
+                        for (let dIdx = 0; dIdx < numDays; dIdx++) {
+                            if (st.classGrid[dIdx][1][cIdx] !== null) continue;
+                            for (let i = 0; i < ctBlocks.length; i++) {
+                                let b = ctBlocks[i];
+                                if (b.day >= 0) continue;
+                                if (canPlace(st, b, dIdx, 1)) {
+                                    placeBlock(st, b, dIdx, 1);
+                                    b.isClassTeacherAnchor = true;
+                                    break;
+                                }
                             }
-                        }
-                    }
-                });
-
-                // Step 2: Dynamic MRV + Fail-First Heuristic Scheduling
-                let unplaced = allBlocks.filter(b => b.day < 0);
-                let failedBlocks = [];
-
-                while (unplaced.length > 0) {
-                    let bestIdx = 0;
-                    let bestMetric = 999999;
-                    let bestSlots = [];
-
-                    for (let i = 0; i < unplaced.length; i++) {
-                        let b = unplaced[i];
-                        let slots = getValidSlots(st, b, false, attempt > 1);
-                        let metric = slots.length * 10 - (b.difficulty * 0.05) - (b.duration === 2 ? 3 : 0);
-                        if (metric < bestMetric) {
-                            bestMetric = metric;
-                            bestIdx = i;
-                            bestSlots = slots;
-                            if (slots.length === 0) break; // Fail-first immediately
-                        }
-                    }
-
-                    let chosen = unplaced.splice(bestIdx, 1)[0];
-                    if (bestSlots.length > 0) {
-                        let pickIdx = (attempt > 1 && bestSlots.length > 1 && Math.random() < 0.3) ? 1 : 0;
-                        placeBlock(st, chosen, bestSlots[pickIdx].dIdx, bestSlots[pickIdx].p);
-                    } else {
-                        let vis = new Set();
-                        let chainDeadline = Math.min(startTime + maxTimeBudgetMs, performance.now() + 80);
-                        if (!tryEjectionChain(st, chosen, 0, 3, vis, false, false, chainDeadline)) {
-                            failedBlocks.push(chosen);
-                        }
-                    }
-                }
-
-                // Step 3: Deep Tabu-Guided Ejection Repair (Strict Rules)
-                if (failedBlocks.length > 0) {
-                    let repairDeadline = Math.min(startTime + maxTimeBudgetMs, performance.now() + 260);
-                    tabuRepair(st, failedBlocks, false, false, 120, repairDeadline);
-                }
-
-                // Step 4a: Unlock Class Teacher Period 1 Anchors if still conflicts exist
-                if (failedBlocks.length > 0) {
-                    let repairDeadline = Math.min(startTime + maxTimeBudgetMs, performance.now() + 260);
-                    tabuRepair(st, failedBlocks, false, true, 140, repairDeadline);
-                }
-
-                // Step 4b: Split failing Double-Period blocks into 2 Single-Period blocks ONLY if needed to reach 100%
-                if (failedBlocks.length > 0) {
-                    let splitDone = false;
-                    let nextFailed = [];
-                    let nextUid = allBlocks.length + 1000;
-                    failedBlocks.forEach(fb => {
-                        if (fb.duration === 2) {
-                            splitDone = true;
-                            for (let k = 0; k < 2; k++) {
-                                let nb = Object.assign({}, fb, { uid: nextUid++, duration: 1, day: -1, period: 0 });
-                                allBlocks.push(nb);
-                                nextFailed.push(nb);
-                            }
-                        } else {
-                            nextFailed.push(fb);
                         }
                     });
-                    if (splitDone) {
-                        failedBlocks = nextFailed;
-                        let repairDeadline = Math.min(startTime + maxTimeBudgetMs, performance.now() + 220);
-                        tabuRepair(st, failedBlocks, false, true, 120, repairDeadline);
-                    }
-                }
 
-                // Step 4c: Relax same-day spread ONLY for remaining impossible blocks (NEVER violates teacher/class clash or teacher constraints)
-                if (failedBlocks.length > 0) {
-                    let repairDeadline = Math.min(startTime + maxTimeBudgetMs, performance.now() + 220);
-                    tabuRepair(st, failedBlocks, true, true, 120, repairDeadline);
-                }
+                    // Step 2: Dynamic MRV + Fail-First Heuristic Scheduling (Doubles & High-Difficulty First)
+                    let unplaced = allBlocks.filter(b => b.day < 0);
+                    let failedBlocks = [];
 
-                // Step 5: Fast Hill-Climbing Polish when 0 conflicts achieved
-                if (failedBlocks.length === 0) {
-                    let placedBlocks = allBlocks.filter(b => b.day >= 0 && !b.isClassTeacherAnchor);
-                    let curScore = evaluateQuality(st);
-                    for (let step = 0; step < 60 && placedBlocks.length > 0; step++) {
-                        let rb = placedBlocks[Math.floor(Math.random() * placedBlocks.length)];
-                        let oldD = rb.day, oldP = rb.period;
-                        removeBlock(st, rb);
-                        let newSlots = getValidSlots(st, rb, false, false);
-                        if (newSlots.length > 0) {
-                            placeBlock(st, rb, newSlots[0].dIdx, newSlots[0].p);
-                            let newScore = evaluateQuality(st);
-                            if (newScore >= curScore) {
-                                curScore = newScore;
-                            } else {
-                                removeBlock(st, rb);
-                                placeBlock(st, rb, oldD, oldP);
+                    while (unplaced.length > 0) {
+                        let bestIdx = 0;
+                        let bestMetric = 999999;
+                        let bestSlots = [];
+
+                        for (let i = 0; i < unplaced.length; i++) {
+                            let b = unplaced[i];
+                            let slots = getValidSlots(st, b, restartCount > 1);
+                            let metric = slots.length * 10 - (b.difficulty * 0.05) - (b.duration === 2 ? 6 : 0);
+                            if (metric < bestMetric) {
+                                bestMetric = metric;
+                                bestIdx = i;
+                                bestSlots = slots;
+                                if (slots.length === 0) break;
                             }
+                        }
+
+                        let chosen = unplaced.splice(bestIdx, 1)[0];
+                        if (bestSlots.length > 0) {
+                            let pickIdx = (restartCount > 1 && bestSlots.length > 1 && Math.random() < 0.35) ? 1 : 0;
+                            placeBlock(st, chosen, bestSlots[pickIdx].dIdx, bestSlots[pickIdx].p);
                         } else {
-                            placeBlock(st, rb, oldD, oldP);
+                            let vis = new Set();
+                            let chainDeadline = Math.min(hardDeadline, performance.now() + 35);
+                            if (!tryEjectionChain(st, chosen, 0, 3, vis, false, chainDeadline)) {
+                                failedBlocks.push(chosen);
+                            }
                         }
                     }
+
+                    // Step 3: Deep Tabu-Guided Ejection Repair (Strict 5-day + Consecutive Double Rule)
+                    if (failedBlocks.length > 0 && totalIterations < MAX_ITERATIONS && performance.now() < hardDeadline) {
+                        let repairDeadline = Math.min(hardDeadline, performance.now() + 90);
+                        tabuRepair(st, failedBlocks, false, 150, repairDeadline);
+                    }
+
+                    // Step 4: Unlock Class Teacher Period 1 Anchors (STILL keeping strict 5-day + consecutive double rule!)
+                    if (failedBlocks.length > 0 && totalIterations < MAX_ITERATIONS && performance.now() < hardDeadline) {
+                        let repairDeadline = Math.min(hardDeadline, performance.now() + 110);
+                        tabuRepair(st, failedBlocks, true, 180, repairDeadline);
+                    }
+
+                    // Step 5: Fast Hill-Climbing Polish when 0 conflicts achieved
+                    if (failedBlocks.length === 0) {
+                        let placedBlocks = allBlocks.filter(b => b.day >= 0 && !b.isClassTeacherAnchor);
+                        let curScore = evaluateQuality(st);
+                        for (let step = 0; step < 50 && placedBlocks.length > 0; step++) {
+                            let rb = placedBlocks[Math.floor(Math.random() * placedBlocks.length)];
+                            let oldD = rb.day, oldP = rb.period;
+                            removeBlock(st, rb);
+                            let newSlots = getValidSlots(st, rb, false);
+                            if (newSlots.length > 0) {
+                                placeBlock(st, rb, newSlots[0].dIdx, newSlots[0].p);
+                                let newScore = evaluateQuality(st);
+                                if (newScore >= curScore) {
+                                    curScore = newScore;
+                                } else {
+                                    removeBlock(st, rb);
+                                    placeBlock(st, rb, oldD, oldP);
+                                }
+                            } else {
+                                placeBlock(st, rb, oldD, oldP);
+                            }
+                        }
+                    }
+
+                    let unassignedCount = failedBlocks.reduce((sum, b) => sum + b.duration, 0);
+                    let qualityScore = evaluateQuality(st);
+
+                    if (unassignedCount < minUnassignedCount || (unassignedCount === minUnassignedCount && qualityScore > bestQualityScore)) {
+                        minUnassignedCount = unassignedCount;
+                        bestQualityScore = qualityScore;
+                        bestTimetable = snapshotTimetable(st);
+                        bestFailedBlocks = failedBlocks.map(fb => ({
+                            classes: fb.classes,
+                            gradeStr: fb.gradeStr,
+                            subject: fb.subject,
+                            teacher: fb.teacher,
+                            type: fb.type,
+                            duration: fb.duration
+                        }));
+                    }
                 }
 
-                let unassignedCount = failedBlocks.reduce((sum, b) => sum + b.duration, 0);
-                let qualityScore = evaluateQuality(st);
+                // Update live loading status
+                let loadSub = document.getElementById('loadingText');
+                if (loadSub) {
+                    let sec = ((performance.now() - startTime) / 1000).toFixed(1);
+                    let confTxt = minUnassignedCount === 999999 ? '...' : minUnassignedCount;
+                    loadSub.innerText = `${t('load_msg_sub')} (${totalIterations} / ${MAX_ITERATIONS} | ${sec}s | Conflicts: ${confTxt})`;
+                }
 
-                if (unassignedCount < minUnassignedCount || (unassignedCount === minUnassignedCount && qualityScore > bestQualityScore)) {
-                    minUnassignedCount = unassignedCount;
-                    bestQualityScore = qualityScore;
-                    bestTimetable = snapshotTimetable(st);
-                    bestFailedBlocks = failedBlocks.map(fb => ({
-                        classes: fb.classes,
-                        gradeStr: fb.gradeStr,
-                        subject: fb.subject,
-                        teacher: fb.teacher,
-                        type: fb.type,
-                        duration: fb.duration
-                    }));
+                if ((minUnassignedCount === 0 && restartCount >= 5) || totalIterations >= MAX_ITERATIONS || performance.now() >= hardDeadline) {
+                    finishGeneration();
+                } else {
+                    setTimeout(runChunk, 0);
                 }
             }
 
-            document.getElementById('loadingOverlay').style.display = 'none';
-            generatedTimetable = bestTimetable;
-            unassignedPool = bestFailedBlocks;
-            renderUnassignedCards();
-
-            if (minUnassignedCount > 0) {
-                let logMap = {};
-                bestFailedBlocks.forEach(fb => {
-                    let key = `${fb.gradeStr}|${fb.subject}|${fb.teacher}`;
-                    if (!logMap[key]) logMap[key] = { grade: fb.gradeStr, subject: fb.subject, teacher: fb.teacher, count: 0 };
-                    logMap[key].count += fb.duration;
-                });
-                let bestUnassignedLog = Object.values(logMap).map(item =>
-                    `📌 ${item.grade} | ${item.subject} (${item.teacher}) ➔ කාලච්ඡේද ${item.count} ක් ඉතිරි විය.`
-                );
-                let conflictMsg = `පහත විෂයයන් ගුරු අවහිරතා හෝ කාලච්ඡේද සීමාවන් හේතුවෙන් ස්ථාපනය කළ නොහැකි විය! කාලච්ඡේද ${minUnassignedCount} ක් දකුණු පැත්තේ පහතින් ඇති කාඩ්පත් කොටසේ දක්වා ඇත.<br><br><div style="max-height:160px; overflow-y:auto; font-size:12px; text-align:left; background:#fef2f2; padding:10px; border:1px solid #fca5a5; border-radius:4px; margin-top:10px; font-weight:bold; color:#b91c1c; line-height:1.6;">${bestUnassignedLog.join('<br>')}</div><br>දකුණු පැත්තේ පහතින් ඇති එම කාඩ්පතක් මත ක්ලික් කර කොළ පැහැති කොටුවකට අතින් දමන්න.`;
-                customAlert(conflictMsg, "⚠️ ගැටුම් වාර්තාව (Conflicts)");
-            } else {
-                showSuccessAnimation();
-            }
-
-            saveData();
-            try { renderTable(); } catch(e) {}
+            runChunk();
         }
 
         let isTimetableLocked = false;

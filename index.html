@@ -1393,6 +1393,7 @@
             });
 
             updateSchoolInfo(); initDropdowns(); renderBasicDataLists(); renderRules(); renderConstraints(); updateCPeriodDisplay();
+            try { updateAutoDistHint('Core'); updateAutoDistHint('Basket'); updateAutoDistHint('Edit'); } catch(e) {}
             
             try { renderTable(); } catch(e) { console.error(e); }
             
@@ -2697,7 +2698,7 @@
 
             let p = parseInt(document.getElementById(perId)?.value) || 0;
             if (p <= 0) {
-                hintEl.innerHTML = `⚡ ${t('lbl_auto_dbl_hint')}`;
+                hintEl.innerHTML = `⚡ <span data-i18n="lbl_auto_dbl_hint">${t('lbl_auto_dbl_hint')}</span>`;
                 hintEl.style.color = '#059669';
                 return;
             }

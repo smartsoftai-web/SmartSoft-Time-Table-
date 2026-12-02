@@ -691,11 +691,21 @@
 
             <div class="form-grid">
                 <label data-i18n="lbl_pcount">කාලච්ඡේද ගණන:</label>
-                <input type="number" id="editRulePeriods" min="1" max="10">
+                <input type="number" id="editRulePeriods" min="1" max="10" oninput="updateAutoDistHint('Edit')">
                 <label></label>
-                <label style="display:flex; align-items:center; gap:5px; font-size:11px; cursor:pointer; text-align:left; justify-content:flex-start;">
-                    <input type="checkbox" id="editRuleDouble"> <span data-i18n="lbl_double">යුගල කාලච්ඡේද (Double)</span>
+                <div id="autoDistHintEdit" style="font-size:10.5px; color:#059669; font-weight:bold; text-align:left;">⚡ <span data-i18n="lbl_auto_dbl_hint">යුගල කාලච්ඡේද ස්වයංක්‍රීයව යෙදේ</span></div>
+                <label></label>
+                <label style="display:flex; align-items:center; gap:5px; font-size:11px; cursor:pointer; text-align:left; justify-content:flex-start; color:#b45309; font-weight:bold;">
+                    <input type="checkbox" id="editRuleCustom" onchange="toggleRuleCustomBox('Edit')"> <span data-i18n="lbl_custom_rule">⚙️ අභිරුචි නීති (Custom)</span>
                 </label>
+            </div>
+            <div id="rCustomBoxEdit" style="display:none; background:#fffbeb; border:1px dashed #f59e0b; border-radius:4px; padding:6px 8px; margin-bottom:8px;">
+                <div class="form-grid" style="margin-bottom:4px;">
+                    <label data-i18n="lbl_dbl_cnt">යුගල ගණන:</label>
+                    <input type="number" id="editRuleDoubles" min="0" max="5" value="0" oninput="updateAutoDistHint('Edit')">
+                    <label></label>
+                    <label style="display:flex; align-items:center; gap:5px; font-size:10.5px; cursor:pointer; text-align:left;"><input type="checkbox" id="editRuleAllowSameDay"> <span data-i18n="lbl_allow_sameday">එකම දින වෙන්ව යෙදීමට ඉඩ දෙන්න</span></label>
+                </div>
             </div>
 
             <div style="display:flex; gap:8px; margin-top: 12px;">
@@ -878,6 +888,26 @@
                         <option value="5" data-i18n="aft_5">කාලච්ඡේද 5 කට පසුව</option>
                     </select>
                 </div>
+                <div style="margin-top:8px; padding:7px 8px; background:#fffbeb; border:1px dashed #f59e0b; border-radius:4px;">
+                    <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:bold; color:#92400e; cursor:pointer;">
+                        <input type="checkbox" id="toggleGlobalOverride" onchange="toggleGlobalOverridePanel()">
+                        <span data-i18n="lbl_global_override">⚙️ සම්මත නීතිවලට පරිබාහිරව සැකසීම (Custom Override)</span>
+                    </label>
+                    <div id="globalOverridePanel" style="display:none; margin-top:6px; padding-top:6px; border-top:1px dashed #fcd34d; font-size:10.5px; color:#78350f;">
+                        <label style="display:flex; align-items:flex-start; gap:5px; margin-bottom:4px; cursor:pointer;">
+                            <input type="checkbox" id="optAllowSplitDoubles" onchange="saveData()">
+                            <span data-i18n="opt_split_dbl">පන්ති 40 පිරවීමට අවශ්‍ය නම් යුගල (Double) කැඩීමට ඉඩ දෙන්න</span>
+                        </label>
+                        <label style="display:flex; align-items:flex-start; gap:5px; margin-bottom:4px; cursor:pointer;">
+                            <input type="checkbox" id="optAllowSameDayRelax" onchange="saveData()">
+                            <span data-i18n="opt_relax_day">පන්ති 40 පිරවීමට අවශ්‍ය නම් එකම දින නැවත යෙදීමට ඉඩ දෙන්න</span>
+                        </label>
+                        <label style="display:flex; align-items:flex-start; gap:5px; cursor:pointer;">
+                            <input type="checkbox" id="optManualFreeMove" onchange="saveData()">
+                            <span data-i18n="opt_manual_relax">අතින් මාරු කිරීමේදී දින 5 නීතිය ලිහිල් කරන්න</span>
+                        </label>
+                    </div>
+                </div>
             </fieldset>
 
             <button class="btn-primary" style="background: linear-gradient(to bottom, #0ea5e9, #0284c7); border-color:#0369a1;" onclick="openTimeModal()" data-i18n="btn_time_set">⏰ කාලච්ඡේද වේලාවන් සකසන්න</button>
@@ -1015,8 +1045,19 @@
                         <label data-i18n="lbl_sub">විෂයය:</label>
                         <select id="rSubCore"><option value="">-- විෂයයන් තෝරන්න --</option></select>
                         <label data-i18n="lbl_tea">ගුරුවරයා:</label><select id="rTeacherCore"></select>
-                        <label data-i18n="lbl_pcount">කාලච්ඡේද ගණන:</label><input type="number" id="rPeriodsCore" min="1" max="10">
-                        <label></label><label style="display:flex; align-items:center; gap:5px; font-size:11px; cursor:pointer;"><input type="checkbox" id="rIsDoubleCore"> <span data-i18n="lbl_double">යුගල කාලච්ඡේද (Double)</span></label>
+                        <label data-i18n="lbl_pcount">කාලච්ඡේද ගණන:</label><input type="number" id="rPeriodsCore" min="1" max="10" oninput="updateAutoDistHint('Core')">
+                        <label></label><div id="autoDistHintCore" style="font-size:10px; color:#059669; font-weight:bold;">⚡ <span data-i18n="lbl_auto_dbl_hint">යුගල කාලච්ඡේද ස්වයංක්‍රීයව යෙදේ</span></div>
+                        <label></label><label style="display:flex; align-items:center; gap:5px; font-size:11px; cursor:pointer; color:#b45309; font-weight:bold;"><input type="checkbox" id="rCustomCore" onchange="toggleRuleCustomBox('Core')"> <span data-i18n="lbl_custom_rule">⚙️ අභිරුචි නීති (Custom)</span></label>
+                    </div>
+                    <div id="rCustomBoxCore" style="display:none; background:#fffbeb; border:1px dashed #f59e0b; border-radius:4px; padding:6px 8px; margin-bottom:8px;">
+                        <div class="form-grid" style="margin-bottom:4px;">
+                            <label data-i18n="lbl_dbl_cnt">යුගල ගණන:</label>
+                            <input type="number" id="rCustomDoublesCore" min="0" max="5" value="0" oninput="updateAutoDistHint('Core')">
+                            <label></label>
+                            <label style="display:flex; align-items:center; gap:5px; font-size:10.5px; cursor:pointer; text-align:left;"><input type="checkbox" id="rAllowSameDayCore"> <span data-i18n="lbl_allow_sameday">එකම දින වෙන්ව යෙදීමට ඉඩ දෙන්න</span></label>
+                        </div>
+                    </div>
+                    <div class="form-grid" style="margin-bottom:0;">
                         <label></label><button class="btn-small" style="background-color: #3b82f6; border-color:#2563eb;" onclick="addCoreRule()" data-i18n="btn_add_rule">+ නීතිය එක් කරන්න</button>
                     </div>
                 </div>
@@ -1032,8 +1073,19 @@
                         <div id="tempBasketItems" class="basket-items"></div>
                     </div>
                     <div class="form-grid">
-                        <label data-i18n="lbl_pcount">කාලච්ඡේද ගණන:</label><input type="number" id="rPeriodsBasket" min="1" max="10">
-                        <label></label><label style="display:flex; align-items:center; gap:5px; font-size:11px; cursor:pointer;"><input type="checkbox" id="rIsDoubleBasket"> <span data-i18n="lbl_double">යුගල කාලච්ඡේද (Double)</span></label>
+                        <label data-i18n="lbl_pcount">කාලච්ඡේද ගණන:</label><input type="number" id="rPeriodsBasket" min="1" max="10" oninput="updateAutoDistHint('Basket')">
+                        <label></label><div id="autoDistHintBasket" style="font-size:10px; color:#059669; font-weight:bold;">⚡ <span data-i18n="lbl_auto_dbl_hint">යුගල කාලච්ඡේද ස්වයංක්‍රීයව යෙදේ</span></div>
+                        <label></label><label style="display:flex; align-items:center; gap:5px; font-size:11px; cursor:pointer; color:#b45309; font-weight:bold;"><input type="checkbox" id="rCustomBasket" onchange="toggleRuleCustomBox('Basket')"> <span data-i18n="lbl_custom_rule">⚙️ අභිරුචි නීති (Custom)</span></label>
+                    </div>
+                    <div id="rCustomBoxBasket" style="display:none; background:#fffbeb; border:1px dashed #f59e0b; border-radius:4px; padding:6px 8px; margin-bottom:8px;">
+                        <div class="form-grid" style="margin-bottom:4px;">
+                            <label data-i18n="lbl_dbl_cnt">යුගල ගණන:</label>
+                            <input type="number" id="rCustomDoublesBasket" min="0" max="5" value="0" oninput="updateAutoDistHint('Basket')">
+                            <label></label>
+                            <label style="display:flex; align-items:center; gap:5px; font-size:10.5px; cursor:pointer; text-align:left;"><input type="checkbox" id="rAllowSameDayBasket"> <span data-i18n="lbl_allow_sameday">එකම දින වෙන්ව යෙදීමට ඉඩ දෙන්න</span></label>
+                        </div>
+                    </div>
+                    <div class="form-grid" style="margin-bottom:0;">
                         <label></label><button class="btn-small" style="background-color: #3b82f6; border-color:#2563eb;" onclick="addBasketRule()" data-i18n="btn_add_b_rule">+ කාණ්ඩ නීතිය එක් කරන්න</button>
                     </div>
                 </div>
@@ -1106,13 +1158,13 @@
         // --- I18N Language Dictionary ---
         const langDict = {
             si: {
-                appTitle: "School Timetable V2.0", sch_details: "🏢 පාසලේ විස්තර", sch_name_ph: "පාසලේ නම මෙහි ඇතුළත් කරන්න", yr_ph: "වර්ෂය (උදා: 2027)", trm_def: "-- වාරය --", t1: "1 වන වාරය", t2: "2 වන වාරය", t3: "3 වන වාරය", main_settings: "⚙️ ප්‍රධාන සැකසුම් (Settings)", int_time: "විවේක කාලය:", aft_4: "කාලච්ඡේද 4 කට පසුව", aft_5: "කාලච්ඡේද 5 කට පසුව", btn_gen: "⚡ ස්වයංක්‍රීයව කාලසටහන සකසන්න", btn_att: "📅 ගුරු පැමිණීම (Attendance)", btn_rel: "👨‍🏫 සහන කාලච්ඡේද (Relief)", btn_ct: "👑 පන්තිභාර ගුරුවරුන්", btn_sum: "📊 කාලච්ඡේද සාරාංශය (Workload)", btn_prt: "🖨️ මුද්‍රණය කිරීම (Print)", btn_data: "⚙️ ඇතුළත් කළ දත්ත / Backup", basic_data: "👨‍🏫 මූලික දත්ත එක් කරන්න", grd_ph: "උදා: 6, 7-A", sub_ph: "උදා: ගණිතය", tea_ph: "උදා: නිමල්", hon_mr: "මහතා", hon_mrs: "මහත්මිය", lbl_grd: "ශ්‍රේණිය:", lbl_sub: "විෂයය:", lbl_tea: "ගුරුවරයා:", lbl_is_ct: "පන්තිභාරද?", btn_add_cls: "+ ශ්‍රේණිය එක් කරන්න", btn_add_sub: "+ විෂයය එක් කරන්න", btn_add_tea: "+ ගුරුවරයා එක් කරන්න", teach_const: "🛑 ගුරු නිදහස්/අවහිර කාල සීමාවන්", lbl_day: "දවස:", lbl_per: "කාලච්ඡේදය:", all_day: "සම්පූර්ණ දිනයම නිදහස්", p1: "1 වැනි කාලච්ඡේදය", p2: "2 වැනි කාලච්ඡේදය", p3: "3 වැනි කාලච්ඡේදය", p4: "4 වැනි කාලච්ඡේදය", p5: "5 වැනි කාලච්ඡේදය", p6: "6 වැනි කාලච්ඡේදය", p7: "7 වැනි කාලච්ඡේදය", p8: "8 වැනි කාලච්ඡේදය", btn_add_const: "+ නිදහස් කාලය යොදන්න", teach_rules: "⚙️ ඉගැන්වීම් නීති සැකසීම", lbl_type: "වර්ගය:", type_core: "සාමාන්‍ය විෂයය", type_basket: "කාණ්ඩ විෂයය (Basket)", lbl_pcount: "කාලච්ඡේද ගණන:", btn_add_rule: "+ නීතිය එක් කරන්න", btn_add_to_b: "+ කාණ්ඩයට එක් කරන්න", btn_add_b_rule: "+ කාණ්ඩ නීතිය එක් කරන්න", added_rules: "සකසන ලද නීති ලැයිස්තුව", def_sch: "ඔබේ පාසලේ නම", tt_title: "පාසල් කාලසටහන", v_tea: "🧑‍🏫 ගුරුවරයා අනුව", v_cls: "📚 පන්තිය අනුව", v_day: "🏫 දවස අනුව", v_all: "🌐 සම්පූර්ණ (Master)", v_sum: "📊 සාරාංශ (Summary)", sum_tea_all: "🧑‍🏫 ගුරු සාරාංශ කාලසටහන (සතියේ දින 5ම)", sum_cls_all: "📚 පන්ති සාරාංශ කාලසටහන (සතියේ දින 5ම)", sum_tea_day: "📅 දවස අනුව ගුරු සාරාංශය", lbl_total: "මුළු", btn_prt_sum_t: "📊 ගුරු සාරාංශ කාලසටහන (Teacher Summary)", btn_prt_sum_c: "📊 පන්ති සාරාංශ කාලසටහන (Class Summary)", mon: "සඳුදා", tue: "අඟහරුවාදා", wed: "බදාදා", thu: "බ්‍රහස්පතින්දා", fri: "සිකුරාදා", int_txt: "විවේක කාලය (Interval)", att_txt: "නාමලේඛන ලකුණු කිරීම", emp_txt: "- හිස් -", per_txt: "කාලච්ඡේද", grd_txt: "ශ්‍රේණිය", period_short: "කා:", yr_txt: "වර්ෂය", cls_tt: "ශ්‍රේණියේ කාලසටහන", tea_tt: "- ගුරු කාලසටහන", sel_classes: "-- පන්ති තෝරන්න --", sel_default: "-- තෝරන්න --", opt_custom: "✏️ වෙනත්...", opt_sec_none: "- (තනි)", opt_custom_sub: "✏️ වෙනත් විෂයයක් ඇතුළත් කරන්න...", all_day_short: "සම්පූර්ණ දිනයම", lbl_double: "යුගල කාලච්ඡේද (Double)", mod_att_t: "📅 ගුරු පැමිණීම", mod_att_d: "අද දින නොපැමිණි ගුරුවරුන් ලකුණු කරන්න. මෙය සහන ලබාදීමේදී ප්‍රයෝජනවත් වේ.", mod_ct_t: "👑 පන්තිභාර ගුරුවරුන්", mod_ct_d: "ගුරුවරුන් මාරුවී යාමේදී හෝ පන්තිභාරකම් වෙනස් වීමේදී, පහත ලැයිස්තුවෙන් නව ගුරුවරයා තෝරන්න.", mod_sum_t: "📊 කාලච්ඡේද සාරාංශය", mod_sum_d: "ගුරුවරුන්ගේ සහ පන්තිවල සතියේ මුළු කාලච්ඡේද ප්‍රමාණය මෙහි දැක්වේ.", mod_sum_tea: "🧑‍🏫 ගුරු කාලච්ඡේද ප්‍රමාණය", mod_sum_cls: "📚 පන්ති කාලච්ඡේද ප්‍රමාණය", mod_rel_t: "👨‍🏫 සහන කාලච්ඡේද (Relief)", mod_rel_warn: "⚠️ සහන අවශ්‍ය පන්ති (නොපැමිණි ගුරුවරුන්ගේ)", mod_rel_man: "අතින් සහන යෙදීම (Manual Assignment):", mod_rel_stat: "දත්ත පරීක්ෂා කරමින්...", btn_add_rel: "+ සහනය එක් කරන්න", mod_rel_list: "ලබා දී ඇති සහන ලැයිස්තුව", btn_prt_rel: "🖨️ සහන ලැයිස්තුව මුද්‍රණය / PDF", mod_prt_t: "🖨️ මුද්‍රණ මෙනුව", mod_prt_leg: "පිටු සැකසුම (Print Layout)", mod_prt_1: "1ක් පෙන්වන්න (A4)", mod_prt_2: "2ක් පෙන්වන්න", mod_prt_4: "4ක් පෙන්වන්න", mod_prt_desc: "මුද්‍රණය කිරීමට අවශ්‍ය කාලසටහන් වර්ගය තෝරන්න:", btn_prt_m: "🏫 සම්පූර්ණ ප්‍රධාන කාලසටහන (Master View)", btn_prt_c: "📚 සියලුම පන්ති කාලසටහන්", btn_prt_t: "🧑‍🏫 සියලුම ගුරුවරුන්ගේ කාලසටහන්", mod_dat_t: "⚙️ දත්ත කළමනාකරණය", btn_backup: "💾 දත්ත Save කරන්න (Backup)", btn_restore: "📂 දත්ත Restore කරන්න", btn_clear: "⚠️ සියලුම දත්ත මකා දමන්න", success_msg: "කාලසටහන සාර්ථකව<br>සැකසී අවසන්!", load_msg: "පද්ධතිය සකසමින් පවතී. කරුණාකර රැඳී සිටින්න.", err_rule: "කරුණාකර පළමුව නීති ඇතුළත් කරන්න!", err_fill: "කරුණාකර සියලුම දත්ත තෝරන්න!", alert_no_data: "දත්ත නොමැත", excel_desc: "බොහෝ දත්ත තිබේ නම් පහත Excel ක්‍රමය භාවිතා කරන්න.", btn_excel_up: "📊 Excel හරහා දත්ත ඇතුළත් කරන්න", btn_excel_down: "📥 Excel Template එක", load_msg_title: "කාලසටහන සැකසෙමින් පවතී...", load_msg_sub: "කරුණාකර රැඳී සිටින්න.", tt_pattern: "කාලසටහන් රටාව:", pat_std: "සාමාන්‍ය (දිනකට කාලච්ඡේද 8)", pat_mus: "මුස්ලිම් පාසල් (සඳුදා-බ්‍රහස්පතින්දා 9, සිකුරාදා 6 - අවසාන 3 Block)", unassigned_title: "ගැටීම් / ඉවත ගිය කාඩ්පත්", unassigned_hint: "කාඩ්පතක් ක්ලික් කර කොළ පැහැති කොටුවකට දමන්න", att_time: "නාමලේඛන වේලාව", p9: "9 වැනි කාලච්ඡේදය", btn_time_set: "⏰ කාලච්ඡේද වේලාවන් සකසන්න", mod_time_t: "⏰ කාලච්ඡේද වේලාවන්", btn_save_time: "💾 වෙනස්කම් Save කරන්න", lbl_join_sub: "විෂයයන් Join:", sel_subs: "-- විෂයයන් තෝරන්න --", btn_join_sub: "+ විෂයයන් Join කරන්න", msg_sel_2_sub: "කරුණාකර විෂයයන් 2ක් හෝ වැඩි ගණනක් තෝරන්න.", msg_join_succ: "විෂයයන් සාර්ථකව Join කරන ලදී!", msg_join_ext: "මෙම විෂය සංයෝජනය දැනටමත් පවතී!", alert_lock_success: "කාලසටහන සාර්ථකව Lock කරන ලදී. දැන් අතින් වෙනස්කම් සිදු කළ නොහැක.", alert_unlock_success: "කාලසටහන Unlock කරන ලදී. දැන් ඔබට කාඩ්පත් අතින් වෙනස් කළ හැක.", alert_locked_warn: "කාලසටහන Lock කර ඇත. කරුණාකර එය Unlock කරන්න.", alert_drag_fail: "ගුරුවරයා එම කාලච්ඡේදයේ වෙනත් පන්තියක කාර්යබහුල බැවින් හෝ අවහිර කර ඇති බැවින් මෙලෙස මාරු කළ නොහැක!", msg_backup_succ: "Backup එක සාර්ථකව Save කරන ලදී!", msg_save_err: "Save කිරීමේදී දෝෂයක් මතු විය!", msg_invalid_backup: "මෙය වලංගු Backup ගොනුවක් නොවේ!", msg_err_read: "ගොනුව කියවීමේදී දෝෂයක් මතු විය!", msg_excel_err: "SheetJS library නිවැරදිව load වී නොමැත.", msg_imp_succ: "සාර්ථකව දත්ත ඇතුළත් කරන ලදී!", msg_imp_fail: "දත්ත කිසිවක් ඇතුළත් නොවිණි.", prompt_edit: "නව අගය ඇතුළත් කරන්න", conf_del: "මෙය මකා දැමීමට අවශ්‍යද?", title_locked: "🔒 අගුළු දමා ඇත", title_unlocked: "🔓 විවෘත කර ඇත", title_warn: "⚠️ අනතුරු ඇඟවීමයි", btn_ok: "හරි", btn_cancel: "අවලංගු කරන්න", btn_yes: "ඔව්", btn_no: "නැත", btn_lock: "🔒 කාලසටහන Lock කරන්න", btn_unlock: "🔓 කාලසටහන Unlock කරන්න", alert_swap_fail: "නීති උල්ලංඝනය වන බැවින් මෙතැනට මාරු කළ නොහැක! (ගුරු අවහිරතාවක් හෝ විෂය දින 5ට බෙදීමේ ගැටලුවක්)", btn_all_overview: "📋 සියලුම විස්තර (ගුරු / පන්ති / විෂය)", mod_all_t: "📋 සියලුම ඉගැන්වීම් විස්තර (සංස්කරණය කළ හැක)", mod_edit_rule_t: "✏️ ඉගැන්වීම් නීතිය සංස්කරණය", mod_all_d: "ගුරුවරුන්, පන්ති, විෂයයන් සහ කාලච්ඡේද ගණන සියල්ල මෙහි එකට දැක්වේ. ඕනෑම පේළියක් Edit (✏️) කර වෙනස් කළ හැක.", ph_search_all: "🔍 ගුරුවරයා, පන්තිය හෝ විෂය සොයන්න...", col_action: "ක්‍රියාව", lbl_subj_short: "විෂය:", prt_tip: "💡 මුද්‍රණ කවුළුව විවෘත වූ පසු Printer / Destination තුළින් ඔබගේ මුද්‍රණ යන්ත්‍රය හෝ <b>Save as PDF</b> තෝරාගත හැක. (වර්ණ ලබාගැනීමට Background graphics සක්‍රීය කරන්න.)" 
+                appTitle: "School Timetable V2.0", sch_details: "🏢 පාසලේ විස්තර", sch_name_ph: "පාසලේ නම මෙහි ඇතුළත් කරන්න", yr_ph: "වර්ෂය (උදා: 2027)", trm_def: "-- වාරය --", t1: "1 වන වාරය", t2: "2 වන වාරය", t3: "3 වන වාරය", main_settings: "⚙️ ප්‍රධාන සැකසුම් (Settings)", int_time: "විවේක කාලය:", aft_4: "කාලච්ඡේද 4 කට පසුව", aft_5: "කාලච්ඡේද 5 කට පසුව", btn_gen: "⚡ ස්වයංක්‍රීයව කාලසටහන සකසන්න", btn_att: "📅 ගුරු පැමිණීම (Attendance)", btn_rel: "👨‍🏫 සහන කාලච්ඡේද (Relief)", btn_ct: "👑 පන්තිභාර ගුරුවරුන්", btn_sum: "📊 කාලච්ඡේද සාරාංශය (Workload)", btn_prt: "🖨️ මුද්‍රණය කිරීම (Print)", btn_data: "⚙️ ඇතුළත් කළ දත්ත / Backup", basic_data: "👨‍🏫 මූලික දත්ත එක් කරන්න", grd_ph: "උදා: 6, 7-A", sub_ph: "උදා: ගණිතය", tea_ph: "උදා: නිමල්", hon_mr: "මහතා", hon_mrs: "මහත්මිය", lbl_grd: "ශ්‍රේණිය:", lbl_sub: "විෂයය:", lbl_tea: "ගුරුවරයා:", lbl_is_ct: "පන්තිභාරද?", btn_add_cls: "+ ශ්‍රේණිය එක් කරන්න", btn_add_sub: "+ විෂයය එක් කරන්න", btn_add_tea: "+ ගුරුවරයා එක් කරන්න", teach_const: "🛑 ගුරු නිදහස්/අවහිර කාල සීමාවන්", lbl_day: "දවස:", lbl_per: "කාලච්ඡේදය:", all_day: "සම්පූර්ණ දිනයම නිදහස්", p1: "1 වැනි කාලච්ඡේදය", p2: "2 වැනි කාලච්ඡේදය", p3: "3 වැනි කාලච්ඡේදය", p4: "4 වැනි කාලච්ඡේදය", p5: "5 වැනි කාලච්ඡේදය", p6: "6 වැනි කාලච්ඡේදය", p7: "7 වැනි කාලච්ඡේදය", p8: "8 වැනි කාලච්ඡේදය", btn_add_const: "+ නිදහස් කාලය යොදන්න", teach_rules: "⚙️ ඉගැන්වීම් නීති සැකසීම", lbl_type: "වර්ගය:", type_core: "සාමාන්‍ය විෂයය", type_basket: "කාණ්ඩ විෂයය (Basket)", lbl_pcount: "කාලච්ඡේද ගණන:", btn_add_rule: "+ නීතිය එක් කරන්න", btn_add_to_b: "+ කාණ්ඩයට එක් කරන්න", btn_add_b_rule: "+ කාණ්ඩ නීතිය එක් කරන්න", added_rules: "සකසන ලද නීති ලැයිස්තුව", def_sch: "ඔබේ පාසලේ නම", tt_title: "පාසල් කාලසටහන", v_tea: "🧑‍🏫 ගුරුවරයා අනුව", v_cls: "📚 පන්තිය අනුව", v_day: "🏫 දවස අනුව", v_all: "🌐 සම්පූර්ණ (Master)", v_sum: "📊 සාරාංශ (Summary)", sum_tea_all: "🧑‍🏫 ගුරු සාරාංශ කාලසටහන (සතියේ දින 5ම)", sum_cls_all: "📚 පන්ති සාරාංශ කාලසටහන (සතියේ දින 5ම)", sum_tea_day: "📅 දවස අනුව ගුරු සාරාංශය", lbl_total: "මුළු", btn_prt_sum_t: "📊 ගුරු සාරාංශ කාලසටහන (Teacher Summary)", btn_prt_sum_c: "📊 පන්ති සාරාංශ කාලසටහන (Class Summary)", mon: "සඳුදා", tue: "අඟහරුවාදා", wed: "බදාදා", thu: "බ්‍රහස්පතින්දා", fri: "සිකුරාදා", int_txt: "විවේක කාලය (Interval)", att_txt: "නාමලේඛන ලකුණු කිරීම", emp_txt: "- හිස් -", per_txt: "කාලච්ඡේද", grd_txt: "ශ්‍රේණිය", period_short: "කා:", yr_txt: "වර්ෂය", cls_tt: "ශ්‍රේණියේ කාලසටහන", tea_tt: "- ගුරු කාලසටහන", sel_classes: "-- පන්ති තෝරන්න --", sel_default: "-- තෝරන්න --", opt_custom: "✏️ වෙනත්...", opt_sec_none: "- (තනි)", opt_custom_sub: "✏️ වෙනත් විෂයයක් ඇතුළත් කරන්න...", all_day_short: "සම්පූර්ණ දිනයම", lbl_double: "යුගල කාලච්ඡේද (Double)", lbl_global_override: "⚙️ සම්මත නීතිවලට පරිබාහිරව සැකසීම (Custom Override)", opt_split_dbl: "පන්ති 40 පිරවීමට අවශ්‍ය නම් යුගල (Double) කැඩීමට ඉඩ දෙන්න", opt_relax_day: "පන්ති 40 පිරවීමට අවශ්‍ය නම් එකම දින නැවත යෙදීමට ඉඩ දෙන්න", opt_manual_relax: "අතින් මාරු කිරීමේදී දින 5 නීතිය ලිහිල් කරන්න", lbl_auto_dbl_hint: "යුගල කාලච්ඡේද ස්වයංක්‍රීයව යෙදේ", lbl_custom_rule: "⚙️ අභිරුචි නීති (Custom)", lbl_dbl_cnt: "යුගල ගණන:", lbl_allow_sameday: "එකම දින වෙන්ව යෙදීමට ඉඩ දෙන්න", mod_att_t: "📅 ගුරු පැමිණීම", mod_att_d: "අද දින නොපැමිණි ගුරුවරුන් ලකුණු කරන්න. මෙය සහන ලබාදීමේදී ප්‍රයෝජනවත් වේ.", mod_ct_t: "👑 පන්තිභාර ගුරුවරුන්", mod_ct_d: "ගුරුවරුන් මාරුවී යාමේදී හෝ පන්තිභාරකම් වෙනස් වීමේදී, පහත ලැයිස්තුවෙන් නව ගුරුවරයා තෝරන්න.", mod_sum_t: "📊 කාලච්ඡේද සාරාංශය", mod_sum_d: "ගුරුවරුන්ගේ සහ පන්තිවල සතියේ මුළු කාලච්ඡේද ප්‍රමාණය මෙහි දැක්වේ.", mod_sum_tea: "🧑‍🏫 ගුරු කාලච්ඡේද ප්‍රමාණය", mod_sum_cls: "📚 පන්ති කාලච්ඡේද ප්‍රමාණය", mod_rel_t: "👨‍🏫 සහන කාලච්ඡේද (Relief)", mod_rel_warn: "⚠️ සහන අවශ්‍ය පන්ති (නොපැමිණි ගුරුවරුන්ගේ)", mod_rel_man: "අතින් සහන යෙදීම (Manual Assignment):", mod_rel_stat: "දත්ත පරීක්ෂා කරමින්...", btn_add_rel: "+ සහනය එක් කරන්න", mod_rel_list: "ලබා දී ඇති සහන ලැයිස්තුව", btn_prt_rel: "🖨️ සහන ලැයිස්තුව මුද්‍රණය / PDF", mod_prt_t: "🖨️ මුද්‍රණ මෙනුව", mod_prt_leg: "පිටු සැකසුම (Print Layout)", mod_prt_1: "1ක් පෙන්වන්න (A4)", mod_prt_2: "2ක් පෙන්වන්න", mod_prt_4: "4ක් පෙන්වන්න", mod_prt_desc: "මුද්‍රණය කිරීමට අවශ්‍ය කාලසටහන් වර්ගය තෝරන්න:", btn_prt_m: "🏫 සම්පූර්ණ ප්‍රධාන කාලසටහන (Master View)", btn_prt_c: "📚 සියලුම පන්ති කාලසටහන්", btn_prt_t: "🧑‍🏫 සියලුම ගුරුවරුන්ගේ කාලසටහන්", mod_dat_t: "⚙️ දත්ත කළමනාකරණය", btn_backup: "💾 දත්ත Save කරන්න (Backup)", btn_restore: "📂 දත්ත Restore කරන්න", btn_clear: "⚠️ සියලුම දත්ත මකා දමන්න", success_msg: "කාලසටහන සාර්ථකව<br>සැකසී අවසන්!", load_msg: "පද්ධතිය සකසමින් පවතී. කරුණාකර රැඳී සිටින්න.", err_rule: "කරුණාකර පළමුව නීති ඇතුළත් කරන්න!", err_fill: "කරුණාකර සියලුම දත්ත තෝරන්න!", alert_no_data: "දත්ත නොමැත", excel_desc: "බොහෝ දත්ත තිබේ නම් පහත Excel ක්‍රමය භාවිතා කරන්න.", btn_excel_up: "📊 Excel හරහා දත්ත ඇතුළත් කරන්න", btn_excel_down: "📥 Excel Template එක", load_msg_title: "කාලසටහන සැකසෙමින් පවතී...", load_msg_sub: "කරුණාකර රැඳී සිටින්න.", tt_pattern: "කාලසටහන් රටාව:", pat_std: "සාමාන්‍ය (දිනකට කාලච්ඡේද 8)", pat_mus: "මුස්ලිම් පාසල් (සඳුදා-බ්‍රහස්පතින්දා 9, සිකුරාදා 6 - අවසාන 3 Block)", unassigned_title: "ගැටීම් / ඉවත ගිය කාඩ්පත්", unassigned_hint: "කාඩ්පතක් ක්ලික් කර කොළ පැහැති කොටුවකට දමන්න", att_time: "නාමලේඛන වේලාව", p9: "9 වැනි කාලච්ඡේදය", btn_time_set: "⏰ කාලච්ඡේද වේලාවන් සකසන්න", mod_time_t: "⏰ කාලච්ඡේද වේලාවන්", btn_save_time: "💾 වෙනස්කම් Save කරන්න", lbl_join_sub: "විෂයයන් Join:", sel_subs: "-- විෂයයන් තෝරන්න --", btn_join_sub: "+ විෂයයන් Join කරන්න", msg_sel_2_sub: "කරුණාකර විෂයයන් 2ක් හෝ වැඩි ගණනක් තෝරන්න.", msg_join_succ: "විෂයයන් සාර්ථකව Join කරන ලදී!", msg_join_ext: "මෙම විෂය සංයෝජනය දැනටමත් පවතී!", alert_lock_success: "කාලසටහන සාර්ථකව Lock කරන ලදී. දැන් අතින් වෙනස්කම් සිදු කළ නොහැක.", alert_unlock_success: "කාලසටහන Unlock කරන ලදී. දැන් ඔබට කාඩ්පත් අතින් වෙනස් කළ හැක.", alert_locked_warn: "කාලසටහන Lock කර ඇත. කරුණාකර එය Unlock කරන්න.", alert_drag_fail: "ගුරුවරයා එම කාලච්ඡේදයේ වෙනත් පන්තියක කාර්යබහුල බැවින් හෝ අවහිර කර ඇති බැවින් මෙලෙස මාරු කළ නොහැක!", msg_backup_succ: "Backup එක සාර්ථකව Save කරන ලදී!", msg_save_err: "Save කිරීමේදී දෝෂයක් මතු විය!", msg_invalid_backup: "මෙය වලංගු Backup ගොනුවක් නොවේ!", msg_err_read: "ගොනුව කියවීමේදී දෝෂයක් මතු විය!", msg_excel_err: "SheetJS library නිවැරදිව load වී නොමැත.", msg_imp_succ: "සාර්ථකව දත්ත ඇතුළත් කරන ලදී!", msg_imp_fail: "දත්ත කිසිවක් ඇතුළත් නොවිණි.", prompt_edit: "නව අගය ඇතුළත් කරන්න", conf_del: "මෙය මකා දැමීමට අවශ්‍යද?", title_locked: "🔒 අගුළු දමා ඇත", title_unlocked: "🔓 විවෘත කර ඇත", title_warn: "⚠️ අනතුරු ඇඟවීමයි", btn_ok: "හරි", btn_cancel: "අවලංගු කරන්න", btn_yes: "ඔව්", btn_no: "නැත", btn_lock: "🔒 කාලසටහන Lock කරන්න", btn_unlock: "🔓 කාලසටහන Unlock කරන්න", alert_swap_fail: "නීති උල්ලංඝනය වන බැවින් මෙතැනට මාරු කළ නොහැක! (ගුරු අවහිරතාවක් හෝ විෂය දින 5ට බෙදීමේ ගැටලුවක්)", btn_all_overview: "📋 සියලුම විස්තර (ගුරු / පන්ති / විෂය)", mod_all_t: "📋 සියලුම ඉගැන්වීම් විස්තර (සංස්කරණය කළ හැක)", mod_edit_rule_t: "✏️ ඉගැන්වීම් නීතිය සංස්කරණය", mod_all_d: "ගුරුවරුන්, පන්ති, විෂයයන් සහ කාලච්ඡේද ගණන සියල්ල මෙහි එකට දැක්වේ. ඕනෑම පේළියක් Edit (✏️) කර වෙනස් කළ හැක.", ph_search_all: "🔍 ගුරුවරයා, පන්තිය හෝ විෂය සොයන්න...", col_action: "ක්‍රියාව", lbl_subj_short: "විෂය:", prt_tip: "💡 මුද්‍රණ කවුළුව විවෘත වූ පසු Printer / Destination තුළින් ඔබගේ මුද්‍රණ යන්ත්‍රය හෝ <b>Save as PDF</b> තෝරාගත හැක. (වර්ණ ලබාගැනීමට Background graphics සක්‍රීය කරන්න.)" 
             },
             en: {
-                appTitle: "School Timetable V2.0", sch_details: "🏢 School Details", sch_name_ph: "Enter School Name Here", yr_ph: "Year (e.g. 2027)", trm_def: "-- Term --", t1: "Term 1", t2: "Term 2", t3: "Term 3", main_settings: "⚙️ Main Settings", int_time: "Interval After:", aft_4: "4 Periods", aft_5: "5 Periods", btn_gen: "⚡ Auto Generate Timetable", btn_att: "📅 Teacher Attendance", btn_rel: "👨‍🏫 Relief Assignment", btn_ct: "👑 Class Teachers", btn_sum: "📊 Workload Summary", btn_prt: "🖨️ Print Timetables", btn_data: "⚙️ Manage Data / Backup", basic_data: "👨‍🏫 Add Basic Data", grd_ph: "e.g., 6, 7-A", sub_ph: "e.g., Mathematics", tea_ph: "e.g., Nimal", hon_mr: "Mr.", hon_mrs: "Mrs./Ms.", lbl_grd: "Grade:", lbl_sub: "Subject:", lbl_tea: "Teacher:", lbl_is_ct: "Class Teacher?", btn_add_cls: "+ Add Grade", btn_add_sub: "+ Add Subject", btn_add_tea: "+ Add Teacher", teach_const: "🛑 Teacher Constraints", lbl_day: "Day:", lbl_per: "Period:", all_day: "Free All Day", p1: "Period 1", p2: "Period 2", p3: "Period 3", p4: "Period 4", p5: "Period 5", p6: "Period 6", p7: "Period 7", p8: "Period 8", btn_add_const: "+ Add Constraint", teach_rules: "⚙️ Teaching Rules", lbl_type: "Type:", type_core: "Core Subject", type_basket: "Basket Subject", lbl_pcount: "Periods Count:", btn_add_rule: "+ Add Rule", btn_add_to_b: "+ Add to Basket", btn_add_b_rule: "+ Add Basket Rule", added_rules: "Added Rules List", def_sch: "Your School Name", tt_title: "School Timetable", v_tea: "🧑‍🏫 By Teacher", v_cls: "📚 By Class", v_day: "🏫 By Day", v_all: "🌐 Master View", v_sum: "📊 Summary", sum_tea_all: "🧑‍🏫 Teacher Summary Timetable (All 5 Days)", sum_cls_all: "📚 Class Summary Timetable (All 5 Days)", sum_tea_day: "📅 Teacher Summary by Day", lbl_total: "Total", btn_prt_sum_t: "📊 Teacher Summary Timetable (All 5 Days)", btn_prt_sum_c: "📊 Class Summary Timetable (All 5 Days)", mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", int_txt: "Interval", att_txt: "Registration", emp_txt: "- Empty -", per_txt: "Periods", grd_txt: "Grade", period_short: "P", yr_txt: "Year", cls_tt: "Timetable", tea_tt: "- Timetable", sel_classes: "-- Select Classes --", sel_default: "-- Select --", opt_custom: "✏️ Custom...", opt_sec_none: "- (Single)", opt_custom_sub: "✏️ Enter Custom Subject...", all_day_short: "Full Day", lbl_double: "Double Periods", mod_att_t: "📅 Teacher Attendance", mod_att_d: "Mark absent teachers today. Useful for assigning reliefs.", mod_ct_t: "👑 Class Teachers", mod_ct_d: "Assign or change class teachers easily from the list below.", mod_sum_t: "📊 Workload Summary", mod_sum_d: "Total period count for teachers and classes.", mod_sum_tea: "🧑‍🏫 Teacher Periods", mod_sum_cls: "📚 Class Periods", mod_rel_t: "👨‍🏫 Relief Assignment", mod_rel_warn: "⚠️ Relief Required (Absent Teachers)", mod_rel_man: "Manual Relief Assignment:", mod_rel_stat: "Checking data...", btn_add_rel: "+ Assign Relief", mod_rel_list: "Assigned Relief List", btn_prt_rel: "🖨️ Print Relief List / PDF", mod_prt_t: "🖨️ Print Menu", mod_prt_leg: "Print Layout", mod_prt_1: "Show 1 per page (A4)", mod_prt_2: "Show 2 per page", mod_prt_4: "Show 4 per page", mod_prt_desc: "Select the type of timetable to print:", btn_prt_m: "🏫 Full Master Timetable", btn_prt_c: "📚 All Class Timetables", btn_prt_t: "🧑‍🏫 All Teacher Timetables", mod_dat_t: "⚙️ Data Management", btn_backup: "💾 Backup Data", btn_restore: "📂 Restore Data", btn_clear: "⚠️ Clear All Data", success_msg: "Timetable Generated<br>Successfully!", load_msg: "Processing system. Please wait.", err_rule: "Please add rules first!", err_fill: "Please fill all details!", alert_no_data: "No Data", excel_desc: "For bulk data, use the Excel method below.", btn_excel_up: "📊 Upload Data via Excel", btn_excel_down: "📥 Download Excel Template", load_msg_title: "Generating Timetable...", load_msg_sub: "Please wait while we process.", tt_pattern: "Timetable Pattern:", pat_std: "Standard (8 periods/day)", pat_mus: "Muslim Schools (Mon-Thu 9, Fri 6 - Last 3 Blocked)", unassigned_title: "Conflicting / Unassigned Cards", unassigned_hint: "Click a card, then click a highlighted green slot to place it", att_time: "Registration Time", p9: "Period 9", btn_time_set: "⏰ Set Period Times", mod_time_t: "⏰ Period Times", btn_save_time: "💾 Save Changes", lbl_join_sub: "Join Subjects:", sel_subs: "-- Select Subjects --", btn_join_sub: "+ Join Subjects", msg_sel_2_sub: "Please select 2 or more subjects.", msg_join_succ: "Subjects joined successfully!", msg_join_ext: "This subject combination already exists!", alert_lock_success: "Timetable successfully locked. Manual changes are disabled.", alert_unlock_success: "Timetable unlocked. You can now drag and drop cards.", alert_locked_warn: "Timetable is locked. Please unlock it first.", alert_drag_fail: "Cannot swap! The teacher is busy in another class or blocked during this period.", msg_backup_succ: "Backup saved successfully!", msg_save_err: "Error occurred while saving!", msg_invalid_backup: "Invalid Backup file!", msg_err_read: "Error reading file!", msg_excel_err: "SheetJS library is not loaded properly.", msg_imp_succ: "Data imported successfully!", msg_imp_fail: "No valid data found to import.", prompt_edit: "Enter new value for", conf_del: "Are you sure you want to delete", title_locked: "🔒 Locked", title_unlocked: "🔓 Unlocked", title_warn: "⚠️ Warning", btn_ok: "OK", btn_cancel: "Cancel", btn_yes: "Yes", btn_no: "No", btn_lock: "🔒 Lock Timetable", btn_unlock: "🔓 Unlock Timetable", alert_swap_fail: "Cannot move here due to rule violation! (Teacher conflict or 5-day subject spread rule)", btn_all_overview: "📋 All Details (Teacher / Class / Subject)", mod_all_t: "📋 All Teaching Assignments (Editable)", mod_edit_rule_t: "✏️ Edit Teaching Rule", mod_all_d: "View all teachers, classes, subjects, and period counts together. Click Edit (✏️) on any row to modify.", ph_search_all: "🔍 Search teacher, class, or subject...", col_action: "Action", lbl_subj_short: "Subject:", prt_tip: "💡 In the print dialog, choose your installed <b>Printer</b> or <b>Save as PDF</b> under Destination. (Enable Background graphics for colors.)" 
+                appTitle: "School Timetable V2.0", sch_details: "🏢 School Details", sch_name_ph: "Enter School Name Here", yr_ph: "Year (e.g. 2027)", trm_def: "-- Term --", t1: "Term 1", t2: "Term 2", t3: "Term 3", main_settings: "⚙️ Main Settings", int_time: "Interval After:", aft_4: "4 Periods", aft_5: "5 Periods", btn_gen: "⚡ Auto Generate Timetable", btn_att: "📅 Teacher Attendance", btn_rel: "👨‍🏫 Relief Assignment", btn_ct: "👑 Class Teachers", btn_sum: "📊 Workload Summary", btn_prt: "🖨️ Print Timetables", btn_data: "⚙️ Manage Data / Backup", basic_data: "👨‍🏫 Add Basic Data", grd_ph: "e.g., 6, 7-A", sub_ph: "e.g., Mathematics", tea_ph: "e.g., Nimal", hon_mr: "Mr.", hon_mrs: "Mrs./Ms.", lbl_grd: "Grade:", lbl_sub: "Subject:", lbl_tea: "Teacher:", lbl_is_ct: "Class Teacher?", btn_add_cls: "+ Add Grade", btn_add_sub: "+ Add Subject", btn_add_tea: "+ Add Teacher", teach_const: "🛑 Teacher Constraints", lbl_day: "Day:", lbl_per: "Period:", all_day: "Free All Day", p1: "Period 1", p2: "Period 2", p3: "Period 3", p4: "Period 4", p5: "Period 5", p6: "Period 6", p7: "Period 7", p8: "Period 8", btn_add_const: "+ Add Constraint", teach_rules: "⚙️ Teaching Rules", lbl_type: "Type:", type_core: "Core Subject", type_basket: "Basket Subject", lbl_pcount: "Periods Count:", btn_add_rule: "+ Add Rule", btn_add_to_b: "+ Add to Basket", btn_add_b_rule: "+ Add Basket Rule", added_rules: "Added Rules List", def_sch: "Your School Name", tt_title: "School Timetable", v_tea: "🧑‍🏫 By Teacher", v_cls: "📚 By Class", v_day: "🏫 By Day", v_all: "🌐 Master View", v_sum: "📊 Summary", sum_tea_all: "🧑‍🏫 Teacher Summary Timetable (All 5 Days)", sum_cls_all: "📚 Class Summary Timetable (All 5 Days)", sum_tea_day: "📅 Teacher Summary by Day", lbl_total: "Total", btn_prt_sum_t: "📊 Teacher Summary Timetable (All 5 Days)", btn_prt_sum_c: "📊 Class Summary Timetable (All 5 Days)", mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", int_txt: "Interval", att_txt: "Registration", emp_txt: "- Empty -", per_txt: "Periods", grd_txt: "Grade", period_short: "P", yr_txt: "Year", cls_tt: "Timetable", tea_tt: "- Timetable", sel_classes: "-- Select Classes --", sel_default: "-- Select --", opt_custom: "✏️ Custom...", opt_sec_none: "- (Single)", opt_custom_sub: "✏️ Enter Custom Subject...", all_day_short: "Full Day", lbl_double: "Double Periods", lbl_global_override: "⚙️ Custom Rule Overrides (Outside Standard Rules)", opt_split_dbl: "Allow splitting Doubles if needed to fill all 40 slots", opt_relax_day: "Allow same-day repeat if needed to fill all 40 slots", opt_manual_relax: "Relax 5-day spread rule during manual swaps", lbl_auto_dbl_hint: "Double periods are assigned automatically", lbl_custom_rule: "⚙️ Custom Rule Override", lbl_dbl_cnt: "Doubles Count:", lbl_allow_sameday: "Allow non-consecutive same-day", mod_att_t: "📅 Teacher Attendance", mod_att_d: "Mark absent teachers today. Useful for assigning reliefs.", mod_ct_t: "👑 Class Teachers", mod_ct_d: "Assign or change class teachers easily from the list below.", mod_sum_t: "📊 Workload Summary", mod_sum_d: "Total period count for teachers and classes.", mod_sum_tea: "🧑‍🏫 Teacher Periods", mod_sum_cls: "📚 Class Periods", mod_rel_t: "👨‍🏫 Relief Assignment", mod_rel_warn: "⚠️ Relief Required (Absent Teachers)", mod_rel_man: "Manual Relief Assignment:", mod_rel_stat: "Checking data...", btn_add_rel: "+ Assign Relief", mod_rel_list: "Assigned Relief List", btn_prt_rel: "🖨️ Print Relief List / PDF", mod_prt_t: "🖨️ Print Menu", mod_prt_leg: "Print Layout", mod_prt_1: "Show 1 per page (A4)", mod_prt_2: "Show 2 per page", mod_prt_4: "Show 4 per page", mod_prt_desc: "Select the type of timetable to print:", btn_prt_m: "🏫 Full Master Timetable", btn_prt_c: "📚 All Class Timetables", btn_prt_t: "🧑‍🏫 All Teacher Timetables", mod_dat_t: "⚙️ Data Management", btn_backup: "💾 Backup Data", btn_restore: "📂 Restore Data", btn_clear: "⚠️ Clear All Data", success_msg: "Timetable Generated<br>Successfully!", load_msg: "Processing system. Please wait.", err_rule: "Please add rules first!", err_fill: "Please fill all details!", alert_no_data: "No Data", excel_desc: "For bulk data, use the Excel method below.", btn_excel_up: "📊 Upload Data via Excel", btn_excel_down: "📥 Download Excel Template", load_msg_title: "Generating Timetable...", load_msg_sub: "Please wait while we process.", tt_pattern: "Timetable Pattern:", pat_std: "Standard (8 periods/day)", pat_mus: "Muslim Schools (Mon-Thu 9, Fri 6 - Last 3 Blocked)", unassigned_title: "Conflicting / Unassigned Cards", unassigned_hint: "Click a card, then click a highlighted green slot to place it", att_time: "Registration Time", p9: "Period 9", btn_time_set: "⏰ Set Period Times", mod_time_t: "⏰ Period Times", btn_save_time: "💾 Save Changes", lbl_join_sub: "Join Subjects:", sel_subs: "-- Select Subjects --", btn_join_sub: "+ Join Subjects", msg_sel_2_sub: "Please select 2 or more subjects.", msg_join_succ: "Subjects joined successfully!", msg_join_ext: "This subject combination already exists!", alert_lock_success: "Timetable successfully locked. Manual changes are disabled.", alert_unlock_success: "Timetable unlocked. You can now drag and drop cards.", alert_locked_warn: "Timetable is locked. Please unlock it first.", alert_drag_fail: "Cannot swap! The teacher is busy in another class or blocked during this period.", msg_backup_succ: "Backup saved successfully!", msg_save_err: "Error occurred while saving!", msg_invalid_backup: "Invalid Backup file!", msg_err_read: "Error reading file!", msg_excel_err: "SheetJS library is not loaded properly.", msg_imp_succ: "Data imported successfully!", msg_imp_fail: "No valid data found to import.", prompt_edit: "Enter new value for", conf_del: "Are you sure you want to delete", title_locked: "🔒 Locked", title_unlocked: "🔓 Unlocked", title_warn: "⚠️ Warning", btn_ok: "OK", btn_cancel: "Cancel", btn_yes: "Yes", btn_no: "No", btn_lock: "🔒 Lock Timetable", btn_unlock: "🔓 Unlock Timetable", alert_swap_fail: "Cannot move here due to rule violation! (Teacher conflict or 5-day subject spread rule)", btn_all_overview: "📋 All Details (Teacher / Class / Subject)", mod_all_t: "📋 All Teaching Assignments (Editable)", mod_edit_rule_t: "✏️ Edit Teaching Rule", mod_all_d: "View all teachers, classes, subjects, and period counts together. Click Edit (✏️) on any row to modify.", ph_search_all: "🔍 Search teacher, class, or subject...", col_action: "Action", lbl_subj_short: "Subject:", prt_tip: "💡 In the print dialog, choose your installed <b>Printer</b> or <b>Save as PDF</b> under Destination. (Enable Background graphics for colors.)" 
             },
             ta: {
-                appTitle: "School Timetable V2.0", sch_details: "🏢 பாடசாலை விவரங்கள்", sch_name_ph: "பாடசாலை பெயரை உள்ளிடவும்", yr_ph: "ஆண்டு (உ-ம்: 2027)", trm_def: "-- தவணை --", t1: "1ஆம் தவணை", t2: "2ஆம் தவணை", t3: "3ஆம் தவணை", main_settings: "⚙️ பிரதான அமைப்புகள்", int_time: "இடைவேளை:", aft_4: "4 பாடங்களுக்குப் பிறகு", aft_5: "5 பாடங்களுக்குப் பிறகு", btn_gen: "⚡ அட்டவணையை உருவாக்கு", btn_att: "📅 ஆசிரியர் வரவு", btn_rel: "👨‍🏫 மாற்று ஏற்பாடு (Relief)", btn_ct: "👑 வகுப்பு ஆசிரியர்கள்", btn_sum: "📊 பணிச்சுமை சுருக்கம்", btn_prt: "🖨️ அச்சிடு", btn_data: "⚙️ தரவு நிர்வகிப்பு / காப்பு", basic_data: "👨‍🏫 அடிப்படை தரவு", grd_ph: "உ-ம்: 6, 7-A", sub_ph: "உ-ம்: கணிதம்", tea_ph: "உ-ம்: நிமல்", hon_mr: "திரு.", hon_mrs: "திருமதி.", lbl_grd: "தரம்:", lbl_sub: "பாடம்:", lbl_tea: "ஆசிரியர்:", lbl_is_ct: "வகுப்பு ஆசிரியரா?", btn_add_cls: "+ தரம் சேர்", btn_add_sub: "+ பாடம் சேர்", btn_add_tea: "+ ஆசிரியர் சேர்", teach_const: "🛑 ஆசிரியர் கட்டுப்பாடுகள்", lbl_day: "நாள்:", lbl_per: "பாடம்:", all_day: "முழு நாள் இலவசம்", p1: "பாடம் 1", p2: "பாடம் 2", p3: "பாடம் 3", p4: "பாடம் 4", p5: "பாடம் 5", p6: "பாடம் 6", p7: "பாடம் 7", p8: "பாடம் 8", btn_add_const: "+ கட்டுப்பாடு சேர்", teach_rules: "⚙️ கற்பித்தல் விதிகள்", lbl_type: "வகை:", type_core: "பிரதான பாடம்", type_basket: "தொகுதி பாடம்", lbl_pcount: "பாடங்களின் எண்ணிக்கை:", btn_add_rule: "+ விதி சேர்", btn_add_to_b: "+ தொகுதிக்கு சேர்", btn_add_b_rule: "+ தொகுதி விதி சேர்", added_rules: "சேர்க்கப்பட்ட விதிகள்", def_sch: "உங்கள் பாடசாலை பெயர்", tt_title: "நேர அட்டவணை", v_tea: "🧑‍🏫 ஆசிரியர் வாரியாக", v_cls: "📚 வகுப்பு வாரியாக", v_day: "🏫 நாள் வாரியாக", v_all: "🌐 பிரதான பார்வை", v_sum: "📊 சுருக்கம் (Summary)", sum_tea_all: "🧑‍🏫 ஆசிரியர் சுருக்க அட்டவணை (5 நாட்கள்)", sum_cls_all: "📚 வகுப்பு சுருக்க அட்டவணை (5 நாட்கள்)", sum_tea_day: "📅 நாள் வாரியான ஆசிரியர் சுருக்கம்", lbl_total: "மொத்தம்", btn_prt_sum_t: "📊 ஆசிரியர் சுருக்க அட்டவணை (Teacher Summary)", btn_prt_sum_c: "📊 வகுப்பு சுருக்க அட்டவணை (Class Summary)", mon: "திங்கள்", tue: "செவ்வாய்", wed: "புதன்", thu: "வியாழன்", fri: "வெள்ளி", int_txt: "இடைவேளை", att_txt: "வருகை பதிவு", emp_txt: "- காலி -", per_txt: "பாடங்கள்", grd_txt: "தரம்", period_short: "பா:", yr_txt: "ஆண்டு", cls_tt: "நேர அட்டவணை", tea_tt: "- அட்டவணை", sel_classes: "-- வகுப்புகளைத் தேர்ந்தெடுக்கவும் --", sel_default: "-- தேர்ந்தெடுக்கவும் --", opt_custom: "✏️ மற்றவை...", opt_sec_none: "- (தனி)", opt_custom_sub: "✏️ வேறு பாடத்தை உள்ளிடவும்...", all_day_short: "முழு நாள்", lbl_double: "இரட்டைப் பாடங்கள் (Double)", mod_att_t: "📅 ஆசிரியர் வரவு", mod_att_d: "இன்று வராத ஆசிரியர்களைக் குறிக்கவும். மாற்று ஏற்பாட்டுக்கு இது உதவும்.", mod_ct_t: "👑 வகுப்பு ஆசிரியர்கள்", mod_ct_d: "வகுப்பு ஆசிரியர்களை மாற்ற அல்லது நியமிக்க கீழே உள்ள பட்டியலைப் பயன்படுத்தவும்.", mod_sum_t: "📊 பணிச்சுமை சுருக்கம்", mod_sum_d: "ஆசிரியர் மற்றும் வகுப்புகளுக்கான மொத்த பாடங்களின் எண்ணிக்கை.", mod_sum_tea: "🧑‍🏫 ஆசிரியர் பாடங்கள்", mod_sum_cls: "📚 வகுப்பு பாடங்கள்", mod_rel_t: "👨‍🏫 மாற்று ஏற்பாடு (Relief)", mod_rel_warn: "⚠️ மாற்று தேவைப்படும் வகுப்புகள்", mod_rel_man: "கையால் மாற்று ஏற்பாடு செய்தல்:", mod_rel_stat: "தரவை சரிபார்க்கிறது...", btn_add_rel: "+ மாற்று சேர்", mod_rel_list: "வழங்கப்பட்ட மாற்று பட்டியல்", btn_prt_rel: "🖨️ மாற்று பட்டியலை அச்சிடு / PDF", mod_prt_t: "🖨️ அச்சு மெனு", mod_prt_leg: "பக்க அமைப்பு (Print Layout)", mod_prt_1: "1 பக்கத்தில் காட்டவும்", mod_prt_2: "2 பக்கத்தில் காட்டவும்", mod_prt_4: "4 பக்கத்தில் காட்டவும்", mod_prt_desc: "அச்சிட வேண்டிய அட்டவணை வகையைத் தேர்ந்தெடுக்கவும்:", btn_prt_m: "🏫 பிரதான நேர அட்டவணை", btn_prt_c: "📚 அனைத்து வகுப்பு அட்டவணைகள்", btn_prt_t: "🧑‍🏫 அனைத்து ஆசிரியர் அட்டவணைகள்", mod_dat_t: "⚙️ தரவு நிர்வகிப்பு", btn_backup: "💾 தரவைச் சேமி (Backup)", btn_restore: "📂 தரவை மீட்டெடு (Restore)", btn_clear: "⚠️ அனைத்து தரவையும் அழி", success_msg: "நேர அட்டவணை வெற்றிகரமாக<br>உருவாக்கப்பட்டது!", load_msg: "முறைமை செயலாக்கப்படுகிறது. காத்திருக்கவும்.", err_rule: "தயவுசெய்து விதிகளை முதலில் சேர்க்கவும்!", err_fill: "அனைத்து தரவையும் உள்ளிடவும்!", alert_no_data: "தரவு இல்லை", excel_desc: "அதிக தரவுகள் இருந்தால், கீழே உள்ள Excel முறையைப் பயன்படுத்தவும்.", btn_excel_up: "📊 Excel மூலம் தரவை ஏற்றவும்", btn_excel_down: "📥 Excel Template", load_msg_title: "நேர அட்டவணை உருவாக்கப்படுகிறது...", load_msg_sub: "தயவுசெய்து காத்திருக்கவும்.", tt_pattern: "நேர அட்டவணை முறை:", pat_std: "சாதாரண (நாளொன்றுக்கு 8)", pat_mus: "முஸ்லிம் பாடசாலைகள் (திங்-வியா 9, வெள்ளி 6 - கடைசி 3 Block)", unassigned_title: "முரண்பட்ட / ஒதுக்கப்படாத அட்டைகள்", unassigned_hint: "அட்டையை கிளிக் செய்து பச்சை நிற இடத்தில் வைக்கவும்", att_time: "வருகை பதிவு நேரம்", p9: "பாடம் 9", btn_time_set: "⏰ பாட நேரங்களை அமைக்கவும்", mod_time_t: "⏰ பாட நேரங்கள்", btn_save_time: "💾 மாற்றங்களைச் சேமிக்க", lbl_join_sub: "பாடங்களை இணைக்க:", sel_subs: "-- பாடங்களைத் தேர்ந்தெடுக்கவும் --", btn_join_sub: "+ பாடங்களை இணைக்க", msg_sel_2_sub: "தயவுசெய்து 2 அல்லது அதற்கு மேற்பட்ட பாடங்களைத் தேர்ந்தெடுக்கவும்.", msg_join_succ: "பாடங்கள் வெற்றிகரமாக இணைக்கப்பட்டன!", msg_join_ext: "இந்த பாட சேர்க்கை ஏற்கனவே உள்ளது!", alert_lock_success: "நேர அட்டவணை பூட்டப்பட்டது. மாற்றங்கள் செய்ய முடியாது.", alert_unlock_success: "நேர அட்டவணை திறக்கப்பட்டது. நீங்கள் மாற்றலாம்.", alert_locked_warn: "நேர அட்டவணை பூட்டப்பட்டுள்ளது. தயவுசெய்து திறக்கவும்.", alert_drag_fail: "மாற்ற முடியாது! ஆசிரியர் வேறு வகுப்பில் உள்ளார் அல்லது தடை செய்யப்பட்டுள்ளார்.", msg_backup_succ: "காப்பு வெற்றிகரமாக சேமிக்கப்பட்டது!", msg_save_err: "சேமிப்பதில் பிழை!", msg_invalid_backup: "தவறான காப்பு கோப்பு!", msg_err_read: "கோப்பை படிப்பதில் பிழை!", msg_excel_err: "SheetJS சரியாக ஏற்றப்படவில்லை.", msg_imp_succ: "தரவு வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது!", msg_imp_fail: "இறக்குமதி செய்ய தரவு இல்லை.", prompt_edit: "புதிய மதிப்பை உள்ளிடவும்", conf_del: "இதை அழிக்க விரும்புகிறீர்களா", title_locked: "🔒 பூட்டப்பட்டது", title_unlocked: "🔓 திறக்கப்பட்டது", title_warn: "⚠️ எச்சரிக்கை", btn_ok: "சரி", btn_cancel: "ரத்துசெய்", btn_yes: "ஆம்", btn_no: "இல்லை", btn_lock: "🔒 அட்டவணையை பூட்டு", btn_unlock: "🔓 அட்டவணையை திற", alert_swap_fail: "விதி மீறல் காரணமாக இங்கு மாற்ற முடியாது! (ஆசிரியர் முரண்பாடு அல்லது 5-நாள் பாடம் பிரிப்பு விதி)", btn_all_overview: "📋 அனைத்து விவரங்கள் (ஆசிரியர் / வகுப்பு / பாடம்)", mod_all_t: "📋 அனைத்து கற்பித்தல் விவரங்கள் (திருத்தலாம்)", mod_edit_rule_t: "✏️ கற்பித்தல் விதியைத் திருத்துக", mod_all_d: "ஆசிரியர்கள், வகுப்புகள், பாடங்கள் மற்றும் பாட எண்ணிக்கையை ஒன்றாகப் பார்க்கலாம். திருத்த Edit (✏️) ஐ அழுத்தவும்.", ph_search_all: "🔍 ஆசிரியர், வகுப்பு அல்லது பாடத்தைத் தேடுங்கள்...", col_action: "செயல்", lbl_subj_short: "பாடம்:", prt_tip: "💡 அச்சு சாளரத்தில் உங்கள் <b>Printer</b> அல்லது <b>Save as PDF</b> ஐத் தேர்ந்தெடுக்கலாம். (வண்ணங்களுக்கு Background graphics ஐ இயக்கவும்.)" 
+                appTitle: "School Timetable V2.0", sch_details: "🏢 பாடசாலை விவரங்கள்", sch_name_ph: "பாடசாலை பெயரை உள்ளிடவும்", yr_ph: "ஆண்டு (உ-ம்: 2027)", trm_def: "-- தவணை --", t1: "1ஆம் தவணை", t2: "2ஆம் தவணை", t3: "3ஆம் தவணை", main_settings: "⚙️ பிரதான அமைப்புகள்", int_time: "இடைவேளை:", aft_4: "4 பாடங்களுக்குப் பிறகு", aft_5: "5 பாடங்களுக்குப் பிறகு", btn_gen: "⚡ அட்டவணையை உருவாக்கு", btn_att: "📅 ஆசிரியர் வரவு", btn_rel: "👨‍🏫 மாற்று ஏற்பாடு (Relief)", btn_ct: "👑 வகுப்பு ஆசிரியர்கள்", btn_sum: "📊 பணிச்சுமை சுருக்கம்", btn_prt: "🖨️ அச்சிடு", btn_data: "⚙️ தரவு நிர்வகிப்பு / காப்பு", basic_data: "👨‍🏫 அடிப்படை தரவு", grd_ph: "உ-ம்: 6, 7-A", sub_ph: "உ-ம்: கணிதம்", tea_ph: "உ-ம்: நிமல்", hon_mr: "திரு.", hon_mrs: "திருமதி.", lbl_grd: "தரம்:", lbl_sub: "பாடம்:", lbl_tea: "ஆசிரியர்:", lbl_is_ct: "வகுப்பு ஆசிரியரா?", btn_add_cls: "+ தரம் சேர்", btn_add_sub: "+ பாடம் சேர்", btn_add_tea: "+ ஆசிரியர் சேர்", teach_const: "🛑 ஆசிரியர் கட்டுப்பாடுகள்", lbl_day: "நாள்:", lbl_per: "பாடம்:", all_day: "முழு நாள் இலவசம்", p1: "பாடம் 1", p2: "பாடம் 2", p3: "பாடம் 3", p4: "பாடம் 4", p5: "பாடம் 5", p6: "பாடம் 6", p7: "பாடம் 7", p8: "பாடம் 8", btn_add_const: "+ கட்டுப்பாடு சேர்", teach_rules: "⚙️ கற்பித்தல் விதிகள்", lbl_type: "வகை:", type_core: "பிரதான பாடம்", type_basket: "தொகுதி பாடம்", lbl_pcount: "பாடங்களின் எண்ணிக்கை:", btn_add_rule: "+ விதி சேர்", btn_add_to_b: "+ தொகுதிக்கு சேர்", btn_add_b_rule: "+ தொகுதி விதி சேர்", added_rules: "சேர்க்கப்பட்ட விதிகள்", def_sch: "உங்கள் பாடசாலை பெயர்", tt_title: "நேர அட்டவணை", v_tea: "🧑‍🏫 ஆசிரியர் வாரியாக", v_cls: "📚 வகுப்பு வாரியாக", v_day: "🏫 நாள் வாரியாக", v_all: "🌐 பிரதான பார்வை", v_sum: "📊 சுருக்கம் (Summary)", sum_tea_all: "🧑‍🏫 ஆசிரியர் சுருக்க அட்டவணை (5 நாட்கள்)", sum_cls_all: "📚 வகுப்பு சுருக்க அட்டவணை (5 நாட்கள்)", sum_tea_day: "📅 நாள் வாரியான ஆசிரியர் சுருக்கம்", lbl_total: "மொத்தம்", btn_prt_sum_t: "📊 ஆசிரியர் சுருக்க அட்டவணை (Teacher Summary)", btn_prt_sum_c: "📊 வகுப்பு சுருக்க அட்டவணை (Class Summary)", mon: "திங்கள்", tue: "செவ்வாய்", wed: "புதன்", thu: "வியாழன்", fri: "வெள்ளி", int_txt: "இடைவேளை", att_txt: "வருகை பதிவு", emp_txt: "- காலி -", per_txt: "பாடங்கள்", grd_txt: "தரம்", period_short: "பா:", yr_txt: "ஆண்டு", cls_tt: "நேர அட்டவணை", tea_tt: "- அட்டவணை", sel_classes: "-- வகுப்புகளைத் தேர்ந்தெடுக்கவும் --", sel_default: "-- தேர்ந்தெடுக்கவும் --", opt_custom: "✏️ மற்றவை...", opt_sec_none: "- (தனி)", opt_custom_sub: "✏️ வேறு பாடத்தை உள்ளிடவும்...", all_day_short: "முழு நாள்", lbl_double: "இரட்டைப் பாடங்கள் (Double)", lbl_global_override: "⚙️ சிறப்பு விதி மாற்றங்கள் (Custom Override)", opt_split_dbl: "40 பாடங்களை நிரப்ப தேவைப்பட்டால் இரட்டைப் பாடங்களைப் பிரிக்கவும்", opt_relax_day: "40 பாடங்களை நிரப்ப தேவைப்பட்டால் ஒரே நாளில் மீண்டும் அனுமதிக்கவும்", opt_manual_relax: "கையால் மாற்றும்போது 5-நாள் விதியைத் தளர்த்தவும்", lbl_auto_dbl_hint: "இரட்டைப் பாடங்கள் தானாகவே ஒதுக்கப்படும்", lbl_custom_rule: "⚙️ சிறப்பு விதி (Custom)", lbl_dbl_cnt: "இரட்டை எண்ணிக்கை:", lbl_allow_sameday: "ஒரே நாளில் பிரித்து வைக்க அனுமதி", mod_att_t: "📅 ஆசிரியர் வரவு", mod_att_d: "இன்று வராத ஆசிரியர்களைக் குறிக்கவும். மாற்று ஏற்பாட்டுக்கு இது உதவும்.", mod_ct_t: "👑 வகுப்பு ஆசிரியர்கள்", mod_ct_d: "வகுப்பு ஆசிரியர்களை மாற்ற அல்லது நியமிக்க கீழே உள்ள பட்டியலைப் பயன்படுத்தவும்.", mod_sum_t: "📊 பணிச்சுமை சுருக்கம்", mod_sum_d: "ஆசிரியர் மற்றும் வகுப்புகளுக்கான மொத்த பாடங்களின் எண்ணிக்கை.", mod_sum_tea: "🧑‍🏫 ஆசிரியர் பாடங்கள்", mod_sum_cls: "📚 வகுப்பு பாடங்கள்", mod_rel_t: "👨‍🏫 மாற்று ஏற்பாடு (Relief)", mod_rel_warn: "⚠️ மாற்று தேவைப்படும் வகுப்புகள்", mod_rel_man: "கையால் மாற்று ஏற்பாடு செய்தல்:", mod_rel_stat: "தரவை சரிபார்க்கிறது...", btn_add_rel: "+ மாற்று சேர்", mod_rel_list: "வழங்கப்பட்ட மாற்று பட்டியல்", btn_prt_rel: "🖨️ மாற்று பட்டியலை அச்சிடு / PDF", mod_prt_t: "🖨️ அச்சு மெனு", mod_prt_leg: "பக்க அமைப்பு (Print Layout)", mod_prt_1: "1 பக்கத்தில் காட்டவும்", mod_prt_2: "2 பக்கத்தில் காட்டவும்", mod_prt_4: "4 பக்கத்தில் காட்டவும்", mod_prt_desc: "அச்சிட வேண்டிய அட்டவணை வகையைத் தேர்ந்தெடுக்கவும்:", btn_prt_m: "🏫 பிரதான நேர அட்டவணை", btn_prt_c: "📚 அனைத்து வகுப்பு அட்டவணைகள்", btn_prt_t: "🧑‍🏫 அனைத்து ஆசிரியர் அட்டவணைகள்", mod_dat_t: "⚙️ தரவு நிர்வகிப்பு", btn_backup: "💾 தரவைச் சேமி (Backup)", btn_restore: "📂 தரவை மீட்டெடு (Restore)", btn_clear: "⚠️ அனைத்து தரவையும் அழி", success_msg: "நேர அட்டவணை வெற்றிகரமாக<br>உருவாக்கப்பட்டது!", load_msg: "முறைமை செயலாக்கப்படுகிறது. காத்திருக்கவும்.", err_rule: "தயவுசெய்து விதிகளை முதலில் சேர்க்கவும்!", err_fill: "அனைத்து தரவையும் உள்ளிடவும்!", alert_no_data: "தரவு இல்லை", excel_desc: "அதிக தரவுகள் இருந்தால், கீழே உள்ள Excel முறையைப் பயன்படுத்தவும்.", btn_excel_up: "📊 Excel மூலம் தரவை ஏற்றவும்", btn_excel_down: "📥 Excel Template", load_msg_title: "நேர அட்டவணை உருவாக்கப்படுகிறது...", load_msg_sub: "தயவுசெய்து காத்திருக்கவும்.", tt_pattern: "நேர அட்டவணை முறை:", pat_std: "சாதாரண (நாளொன்றுக்கு 8)", pat_mus: "முஸ்லிம் பாடசாலைகள் (திங்-வியா 9, வெள்ளி 6 - கடைசி 3 Block)", unassigned_title: "முரண்பட்ட / ஒதுக்கப்படாத அட்டைகள்", unassigned_hint: "அட்டையை கிளிக் செய்து பச்சை நிற இடத்தில் வைக்கவும்", att_time: "வருகை பதிவு நேரம்", p9: "பாடம் 9", btn_time_set: "⏰ பாட நேரங்களை அமைக்கவும்", mod_time_t: "⏰ பாட நேரங்கள்", btn_save_time: "💾 மாற்றங்களைச் சேமிக்க", lbl_join_sub: "பாடங்களை இணைக்க:", sel_subs: "-- பாடங்களைத் தேர்ந்தெடுக்கவும் --", btn_join_sub: "+ பாடங்களை இணைக்க", msg_sel_2_sub: "தயவுசெய்து 2 அல்லது அதற்கு மேற்பட்ட பாடங்களைத் தேர்ந்தெடுக்கவும்.", msg_join_succ: "பாடங்கள் வெற்றிகரமாக இணைக்கப்பட்டன!", msg_join_ext: "இந்த பாட சேர்க்கை ஏற்கனவே உள்ளது!", alert_lock_success: "நேர அட்டவணை பூட்டப்பட்டது. மாற்றங்கள் செய்ய முடியாது.", alert_unlock_success: "நேர அட்டவணை திறக்கப்பட்டது. நீங்கள் மாற்றலாம்.", alert_locked_warn: "நேர அட்டவணை பூட்டப்பட்டுள்ளது. தயவுசெய்து திறக்கவும்.", alert_drag_fail: "மாற்ற முடியாது! ஆசிரியர் வேறு வகுப்பில் உள்ளார் அல்லது தடை செய்யப்பட்டுள்ளார்.", msg_backup_succ: "காப்பு வெற்றிகரமாக சேமிக்கப்பட்டது!", msg_save_err: "சேமிப்பதில் பிழை!", msg_invalid_backup: "தவறான காப்பு கோப்பு!", msg_err_read: "கோப்பை படிப்பதில் பிழை!", msg_excel_err: "SheetJS சரியாக ஏற்றப்படவில்லை.", msg_imp_succ: "தரவு வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது!", msg_imp_fail: "இறக்குமதி செய்ய தரவு இல்லை.", prompt_edit: "புதிய மதிப்பை உள்ளிடவும்", conf_del: "இதை அழிக்க விரும்புகிறீர்களா", title_locked: "🔒 பூட்டப்பட்டது", title_unlocked: "🔓 திறக்கப்பட்டது", title_warn: "⚠️ எச்சரிக்கை", btn_ok: "சரி", btn_cancel: "ரத்துசெய்", btn_yes: "ஆம்", btn_no: "இல்லை", btn_lock: "🔒 அட்டவணையை பூட்டு", btn_unlock: "🔓 அட்டவணையை திற", alert_swap_fail: "விதி மீறல் காரணமாக இங்கு மாற்ற முடியாது! (ஆசிரியர் முரண்பாடு அல்லது 5-நாள் பாடம் பிரிப்பு விதி)", btn_all_overview: "📋 அனைத்து விவரங்கள் (ஆசிரியர் / வகுப்பு / பாடம்)", mod_all_t: "📋 அனைத்து கற்பித்தல் விவரங்கள் (திருத்தலாம்)", mod_edit_rule_t: "✏️ கற்பித்தல் விதியைத் திருத்துக", mod_all_d: "ஆசிரியர்கள், வகுப்புகள், பாடங்கள் மற்றும் பாட எண்ணிக்கையை ஒன்றாகப் பார்க்கலாம். திருத்த Edit (✏️) ஐ அழுத்தவும்.", ph_search_all: "🔍 ஆசிரியர், வகுப்பு அல்லது பாடத்தைத் தேடுங்கள்...", col_action: "செயல்", lbl_subj_short: "பாடம்:", prt_tip: "💡 அச்சு சாளரத்தில் உங்கள் <b>Printer</b> அல்லது <b>Save as PDF</b> ஐத் தேர்ந்தெடுக்கலாம். (வண்ணங்களுக்கு Background graphics ஐ இயக்கவும்.)" 
             }
         };
 
@@ -1430,7 +1482,13 @@
                 year: document.getElementById('yearInput').value,
                 term: document.getElementById('termInput').value,
                 interval: document.getElementById('intervalSetting').value,
-                ttPattern: document.getElementById('ttPattern').value
+                ttPattern: document.getElementById('ttPattern').value,
+                globalOverrides: {
+                    enabled: !!(document.getElementById('toggleGlobalOverride') && document.getElementById('toggleGlobalOverride').checked),
+                    allowSplitDoubles: !!(document.getElementById('optAllowSplitDoubles') && document.getElementById('optAllowSplitDoubles').checked),
+                    allowSameDayRelax: !!(document.getElementById('optAllowSameDayRelax') && document.getElementById('optAllowSameDayRelax').checked),
+                    manualFreeMove: !!(document.getElementById('optManualFreeMove') && document.getElementById('optManualFreeMove').checked)
+                }
             };
             localStorage.setItem('smartSoftTimetableData', JSON.stringify(data));
         }
@@ -1446,6 +1504,7 @@
 
             const saved = localStorage.getItem('smartSoftTimetableData');
             if (saved) {
+              try {
                 const data = JSON.parse(saved);
                 classes = data.classes || [];
                 masterTeachers = data.masterTeachers || [];
@@ -1476,6 +1535,13 @@
                 if(data.term) { document.getElementById('termInput').value = data.term; }
                 if(data.interval) { document.getElementById('intervalSetting').value = data.interval; }
                 if(data.ttPattern) { document.getElementById('ttPattern').value = data.ttPattern; }
+                if(data.globalOverrides) {
+                    if(document.getElementById('toggleGlobalOverride')) document.getElementById('toggleGlobalOverride').checked = !!data.globalOverrides.enabled;
+                    if(document.getElementById('optAllowSplitDoubles')) document.getElementById('optAllowSplitDoubles').checked = !!data.globalOverrides.allowSplitDoubles;
+                    if(document.getElementById('optAllowSameDayRelax')) document.getElementById('optAllowSameDayRelax').checked = !!data.globalOverrides.allowSameDayRelax;
+                    if(document.getElementById('optManualFreeMove')) document.getElementById('optManualFreeMove').checked = !!data.globalOverrides.manualFreeMove;
+                    toggleGlobalOverridePanel(true);
+                }
                 updatePattern();
 
                 let isCorrupt = false;
@@ -1495,6 +1561,10 @@
                     saveData(); 
                 }
 
+              } catch (e) {
+                console.error("Corrupt localStorage reset:", e);
+                initEmptyTimetable();
+              }
             } else {
                 initEmptyTimetable();
             }
@@ -2583,18 +2653,96 @@
             document.getElementById('basketRuleDiv').style.display = type === 'basket' ? 'block' : 'none';
         }
 
+        function toggleGlobalOverridePanel(skipSave) {
+            let chk = document.getElementById('toggleGlobalOverride');
+            let panel = document.getElementById('globalOverridePanel');
+            if (chk && panel) {
+                panel.style.display = chk.checked ? 'block' : 'none';
+                if (!chk.checked) {
+                    if (document.getElementById('optAllowSplitDoubles')) document.getElementById('optAllowSplitDoubles').checked = false;
+                    if (document.getElementById('optAllowSameDayRelax')) document.getElementById('optAllowSameDayRelax').checked = false;
+                    if (document.getElementById('optManualFreeMove')) document.getElementById('optManualFreeMove').checked = false;
+                }
+            }
+            if (!skipSave) saveData();
+        }
+
+        function toggleRuleCustomBox(mode) {
+            let chkId = mode === 'Edit' ? 'editRuleCustom' : `rCustom${mode}`;
+            let boxId = `rCustomBox${mode}`;
+            let perId = mode === 'Edit' ? 'editRulePeriods' : `rPeriods${mode}`;
+            let dblId = mode === 'Edit' ? 'editRuleDoubles' : `rCustomDoubles${mode}`;
+            let chk = document.getElementById(chkId);
+            let box = document.getElementById(boxId);
+            if (!chk || !box) return;
+            box.style.display = chk.checked ? 'block' : 'none';
+            if (chk.checked) {
+                let p = parseInt(document.getElementById(perId)?.value) || 0;
+                let autoDist = getAutoDistribution(p);
+                let dblEl = document.getElementById(dblId);
+                if (dblEl && (!dblEl.value || dblEl.value === '0')) {
+                    dblEl.value = autoDist.doubles;
+                }
+            }
+            updateAutoDistHint(mode);
+        }
+
+        function updateAutoDistHint(mode) {
+            let perId = mode === 'Edit' ? 'editRulePeriods' : `rPeriods${mode}`;
+            let chkId = mode === 'Edit' ? 'editRuleCustom' : `rCustom${mode}`;
+            let dblId = mode === 'Edit' ? 'editRuleDoubles' : `rCustomDoubles${mode}`;
+            let hintId = `autoDistHint${mode}`;
+            let hintEl = document.getElementById(hintId);
+            if (!hintEl) return;
+
+            let p = parseInt(document.getElementById(perId)?.value) || 0;
+            if (p <= 0) {
+                hintEl.innerHTML = `⚡ ${t('lbl_auto_dbl_hint')}`;
+                hintEl.style.color = '#059669';
+                return;
+            }
+            let isCustom = !!(document.getElementById(chkId)?.checked);
+            let dist;
+            if (isCustom) {
+                let maxD = Math.floor(p / 2);
+                let dEl = document.getElementById(dblId);
+                let d = Math.max(0, Math.min(maxD, parseInt(dEl?.value) || 0));
+                if (dEl) dEl.max = maxD;
+                dist = { doubles: d, singles: p - (d * 2) };
+                hintEl.style.color = '#b45309';
+                hintEl.innerHTML = currentLang === 'si'
+                    ? `⚙️ අභිරුචි: යුගල ${dist.doubles} + තනි ${dist.singles}`
+                    : (currentLang === 'ta' ? `⚙️ சிறப்பு: இரட்டை ${dist.doubles} + தனி ${dist.singles}` : `⚙️ Custom: ${dist.doubles} Double + ${dist.singles} Single`);
+            } else {
+                dist = getAutoDistribution(p);
+                hintEl.style.color = '#059669';
+                hintEl.innerHTML = currentLang === 'si'
+                    ? `⚡ ස්වයංක්‍රීය: යුගල ${dist.doubles} + තනි ${dist.singles}`
+                    : (currentLang === 'ta' ? `⚡ தானியங்கி: இரட்டை ${dist.doubles} + தனி ${dist.singles}` : `⚡ Auto: ${dist.doubles} Double + ${dist.singles} Single`);
+            }
+        }
+
         async function addCoreRule() {
             const rClasses = getSelectedRuleClasses();
             const rSubject = document.getElementById('rSubCore').value;
             const rTeacher = document.getElementById('rTeacherCore').value;
             const rPeriods = parseInt(document.getElementById('rPeriodsCore').value);
-            const rDouble = document.getElementById('rIsDoubleCore').checked;
+            const rCustom = !!(document.getElementById('rCustomCore')?.checked);
+            const rCustomDoubles = rCustom ? Math.max(0, Math.min(Math.floor(rPeriods / 2), parseInt(document.getElementById('rCustomDoublesCore')?.value) || 0)) : null;
+            const rAllowSameDay = rCustom ? !!(document.getElementById('rAllowSameDayCore')?.checked) : false;
             
             if(!rClasses || !rSubject || !rTeacher || !rPeriods) return await customAlert(t('err_fill'));
-            teachingRules.push({ id: Date.now(), grade: rClasses, subject: rSubject, teacher: rTeacher, periods: rPeriods, type: 'core', isDouble: rDouble });
+            teachingRules.push({
+                id: Date.now(), grade: rClasses, subject: rSubject, teacher: rTeacher, periods: rPeriods,
+                type: 'core', isDouble: rCustom ? (rCustomDoubles > 0) : false,
+                customMode: rCustom, customDoubles: rCustomDoubles, allowSameDay: rAllowSameDay
+            });
             
             document.getElementById('rPeriodsCore').value = ""; 
-            document.getElementById('rIsDoubleCore').checked = false;
+            if (document.getElementById('rCustomCore')) document.getElementById('rCustomCore').checked = false;
+            if (document.getElementById('rAllowSameDayCore')) document.getElementById('rAllowSameDayCore').checked = false;
+            if (document.getElementById('rCustomDoublesCore')) document.getElementById('rCustomDoublesCore').value = 0;
+            toggleRuleCustomBox('Core');
             document.querySelectorAll('#rClassOptionsDropdown input').forEach(cb => cb.checked = false);
             updateMultiClassDisplay();
             document.getElementById('rSubCore').value = '';
@@ -2615,17 +2763,26 @@
             if(tempBasketArr.length === 0) return await customAlert(t('err_fill'));
             const rClasses = getSelectedRuleClasses();
             const rPeriods = parseInt(document.getElementById('rPeriodsBasket').value);
-            const rDouble = document.getElementById('rIsDoubleBasket').checked;
+            const rCustom = !!(document.getElementById('rCustomBasket')?.checked);
+            const rCustomDoubles = rCustom ? Math.max(0, Math.min(Math.floor(rPeriods / 2), parseInt(document.getElementById('rCustomDoublesBasket')?.value) || 0)) : null;
+            const rAllowSameDay = rCustom ? !!(document.getElementById('rAllowSameDayBasket')?.checked) : false;
             
             if(!rClasses || !rPeriods) return await customAlert(t('err_fill'));
             
             let combinedSubject = tempBasketArr.map(i => i.subject).join(' / ') + (currentLang==='si' ? " (කාණ්ඩ)" : " (Basket)");
             let combinedTeacher = tempBasketArr.map(i => i.tea).join(', ');
-            teachingRules.push({ id: Date.now(), grade: rClasses, subject: combinedSubject, teacher: combinedTeacher, periods: rPeriods, type: 'basket', isDouble: rDouble });
+            teachingRules.push({
+                id: Date.now(), grade: rClasses, subject: combinedSubject, teacher: combinedTeacher, periods: rPeriods,
+                type: 'basket', isDouble: rCustom ? (rCustomDoubles > 0) : false,
+                customMode: rCustom, customDoubles: rCustomDoubles, allowSameDay: rAllowSameDay
+            });
             
             tempBasketArr = []; document.getElementById('tempBasketItems').innerHTML = ""; 
             document.getElementById('rPeriodsBasket').value = ""; 
-            document.getElementById('rIsDoubleBasket').checked = false;
+            if (document.getElementById('rCustomBasket')) document.getElementById('rCustomBasket').checked = false;
+            if (document.getElementById('rAllowSameDayBasket')) document.getElementById('rAllowSameDayBasket').checked = false;
+            if (document.getElementById('rCustomDoublesBasket')) document.getElementById('rCustomDoublesBasket').value = 0;
+            toggleRuleCustomBox('Basket');
             document.querySelectorAll('#rClassOptionsDropdown input').forEach(cb => cb.checked = false);
             updateMultiClassDisplay(); 
             document.getElementById('rSubBasket').value = '';
@@ -2644,7 +2801,13 @@
             document.getElementById('editRuleId').value = rule.id;
             document.getElementById('editRuleType').value = rule.type || 'core';
             document.getElementById('editRulePeriods').value = rule.periods;
-            document.getElementById('editRuleDouble').checked = !!rule.isDouble;
+            let isCust = !!rule.customMode;
+            document.getElementById('editRuleCustom').checked = isCust;
+            let effDist = getRuleDistribution(rule);
+            document.getElementById('editRuleDoubles').value = isCust && rule.customDoubles !== null && rule.customDoubles !== undefined ? rule.customDoubles : effDist.doubles;
+            document.getElementById('editRuleAllowSameDay').checked = !!rule.allowSameDay;
+            document.getElementById('rCustomBoxEdit').style.display = isCust ? 'block' : 'none';
+            updateAutoDistHint('Edit');
 
             // Populate Classes checkboxes
             let selectedClasses = rule.grade ? rule.grade.split(',').map(x => x.trim()).filter(Boolean) : [];
@@ -2732,7 +2895,10 @@
             let checkedClasses = Array.from(document.querySelectorAll('#editRuleClassesBox input:checked')).map(cb => cb.value);
             let rClasses = checkedClasses.join(', ');
             let rPeriods = parseInt(document.getElementById('editRulePeriods').value);
-            let rDouble = document.getElementById('editRuleDouble').checked;
+            let rCustom = !!(document.getElementById('editRuleCustom')?.checked);
+            let rCustomDoubles = rCustom ? Math.max(0, Math.min(Math.floor(rPeriods / 2), parseInt(document.getElementById('editRuleDoubles')?.value) || 0)) : null;
+            let rAllowSameDay = rCustom ? !!(document.getElementById('editRuleAllowSameDay')?.checked) : false;
+            let rDouble = rCustom ? (rCustomDoubles > 0) : false;
             let rType = document.getElementById('editRuleType').value;
 
             if (!rClasses || !rPeriods) return await customAlert(t('err_fill'));
@@ -2753,6 +2919,9 @@
             teachingRules[idx].grade = rClasses;
             teachingRules[idx].periods = rPeriods;
             teachingRules[idx].isDouble = rDouble;
+            teachingRules[idx].customMode = rCustom;
+            teachingRules[idx].customDoubles = rCustomDoubles;
+            teachingRules[idx].allowSameDay = rAllowSameDay;
 
             saveData();
             renderRules();
@@ -2763,7 +2932,10 @@
         function renderRules() {
             let html = "";
             teachingRules.forEach(r => {
-                let doubleBadge = r.isDouble ? `<span style="background:#10b981; color:white; padding:1px 4px; border-radius:3px; font-size:9px; margin-left:4px;">Double</span>` : "";
+                let rDist = getRuleDistribution(r);
+                let doubleBadge = r.customMode
+                    ? `<span style="background:#d97706; color:white; padding:1px 4px; border-radius:3px; font-size:9px; margin-left:4px;" title="Custom Override">⚙️ ${rDist.doubles}D+${rDist.singles}S</span>`
+                    : (rDist.doubles > 0 ? `<span style="background:#10b981; color:white; padding:1px 4px; border-radius:3px; font-size:9px; margin-left:4px;" title="Auto Double">⚡${rDist.doubles}D</span>` : "");
                 html += `<div class="rule-item">
                             <div style="flex:1; min-width:0; padding-right:6px;"><b style="color:#1e40af;">${r.grade}</b> | ${r.subject} ${doubleBadge}<br>
                             <span style="color:#6b7280; font-size:10px;">${r.teacher} (${t('period_short')} ${r.periods})</span></div>
@@ -2813,40 +2985,51 @@
             let sub = (rule.subject || "").toLowerCase();
             let grd = (rule.grade || "").toLowerCase();
             let isCoreMain = /සිංහල|sinhala|ගණිත|math|විද්‍යා|science|ඉංග්‍රීසි|english/i.test(sub);
-            let isAL = /(^|[^0-9])(12|13)([^0-9]|$)|a\/l|al|උසස්\s*පෙළ|උ\/පෙ/i.test(grd);
+            let isAL = /(^|[^0-9])(12|13)([^0-9]|$)|a\/l|\bal\b|උසස්\s*පෙළ|උ\/පෙ/i.test(grd);
             return isCoreMain || isAL;
         }
 
-        function getRequiredDistribution(periods, isDoubleFlag) {
-            if (periods >= 10) return { doubles: 5, singles: 0, strict: true };
+        // Automatic Standard Double-Period Distribution (Sri Lankan School Rules)
+        function getAutoDistribution(periods) {
+            if (periods >= 10) return { doubles: 5, singles: Math.max(0, periods - 10), strict: true };
             if (periods === 9) return { doubles: 4, singles: 1, strict: true };
             if (periods === 8) return { doubles: 3, singles: 2, strict: true };
             if (periods === 7) return { doubles: 2, singles: 3, strict: true }; // 2 consecutive doubles + 3 singles = 5 days
             if (periods === 6) return { doubles: 1, singles: 4, strict: true }; // 1 consecutive double + 4 singles = 5 days
             if (periods === 5) return { doubles: 0, singles: 5, strict: true }; // 5 singles = 5 days
-            if (periods === 4) {
-                return isDoubleFlag ? { doubles: 2, singles: 0, strict: true } : { doubles: 0, singles: 4, strict: true };
-            }
-            if (periods === 3) return { doubles: 1, singles: 1, strict: true };
-            if (periods === 2) {
-                return isDoubleFlag ? { doubles: 1, singles: 0, strict: true } : { doubles: 0, singles: 2, strict: true };
-            }
+            if (periods === 4) return { doubles: 0, singles: 4, strict: true }; // 4 singles on 4 days
+            if (periods === 3) return { doubles: 1, singles: 1, strict: true }; // 1 consecutive double + 1 single
+            if (periods === 2) return { doubles: 0, singles: 2, strict: true }; // 2 singles on 2 days
             if (periods === 1) return { doubles: 0, singles: 1, strict: true };
-            return { doubles: 0, singles: periods, strict: false };
+            return { doubles: 0, singles: Math.max(0, periods), strict: false };
+        }
+
+        function getRuleDistribution(rule) {
+            let p = parseInt(rule.periods) || 0;
+            if (rule.customMode && rule.customDoubles !== null && rule.customDoubles !== undefined) {
+                let d = Math.max(0, Math.min(Math.floor(p / 2), parseInt(rule.customDoubles) || 0));
+                return { doubles: d, singles: p - (d * 2), strict: !rule.allowSameDay };
+            }
+            if (!rule.customMode && rule.isDouble && (p === 2 || p === 4)) {
+                return { doubles: p / 2, singles: 0, strict: true };
+            }
+            return getAutoDistribution(p);
         }
 
         function runDeepSwapAlgorithm() {
             const startTime = performance.now();
             const MAX_ITERATIONS = 10000;
             const MAX_TIME_MS = 3000; // Strict 3-second cap for up to 10,000 iterations
-            const CHUNK_MS = 45;      // Smooth UI progress updates without freezing browser
+            const STRICT_TIME_MS = 2000;
+            const CHUNK_MS = 45;
 
             const _pat = document.getElementById('ttPattern').value;
             const _intv = parseInt(document.getElementById('intervalSetting').value) || 4;
             const numDays = days.length; // 5
             const maxPD = days.map(d => (_pat === 'muslim') ? (d === 'Friday' ? 6 : 9) : 8);
+            const weeklyCapacity = maxPD.reduce((a, b) => a + b, 0); // 40 (Standard) or 42 (Muslim)
 
-            // Build O(1) numeric index maps for maximum execution speed
+            // Build O(1) numeric index maps
             const classIdxMap = {};
             classes.forEach((c, idx) => classIdxMap[c] = idx);
             const numClasses = classes.length;
@@ -2867,24 +3050,33 @@
             solverSubjects.forEach((s, idx) => subjIdxMap[s] = idx);
             const numSubjects = solverSubjects.length;
 
-            // Pre-compute teacher blocked 3D array: teacherBlocked[tIdx][dIdx][p]
+            // Pre-compute teacher blocked 3D array & blocked counts
             const teacherBlocked = Array.from({ length: numTeachers }, () =>
                 Array.from({ length: numDays }, () => new Uint8Array(10))
             );
+            const teacherBlockedCount = new Int32Array(numTeachers);
             const dayIdxMap = { 'Monday': 0, 'Tuesday': 1, 'Wednesday': 2, 'Thursday': 3, 'Friday': 4 };
             teacherConstraints.forEach(tc => {
                 let tIdx = teacherIdxMap[tc.teacher];
                 let dIdx = dayIdxMap[tc.day];
                 if (tIdx === undefined || dIdx === undefined) return;
                 if (tc.period === 'All') {
-                    for (let p = 1; p <= 9; p++) teacherBlocked[tIdx][dIdx][p] = 1;
+                    for (let p = 1; p <= maxPD[dIdx]; p++) {
+                        if (!teacherBlocked[tIdx][dIdx][p]) {
+                            teacherBlocked[tIdx][dIdx][p] = 1;
+                            teacherBlockedCount[tIdx]++;
+                        }
+                    }
                 } else {
                     let p = parseInt(tc.period);
-                    if (p >= 1 && p <= 9) teacherBlocked[tIdx][dIdx][p] = 1;
+                    if (p >= 1 && p <= maxPD[dIdx] && !teacherBlocked[tIdx][dIdx][p]) {
+                        teacherBlocked[tIdx][dIdx][p] = 1;
+                        teacherBlockedCount[tIdx]++;
+                    }
                 }
             });
 
-            // Compute teacher workload & class load for Fail-First (MRV + Degree) ordering
+            // Compute teacher workload & class load
             const teacherLoad = new Int32Array(numTeachers);
             const classLoad = new Int32Array(numClasses);
             teachingRules.forEach(r => {
@@ -2909,13 +3101,23 @@
                     let tNames = rule.teacher ? rule.teacher.split(',').map(x => x.trim()).filter(x => teacherIdxMap[x] !== undefined) : [];
                     let tIdxs = tNames.map(x => teacherIdxMap[x]);
                     let sIdx = subjIdxMap[rule.subject];
-                    let dist = getRequiredDistribution(rule.periods, rule.isDouble);
+                    let dist = getRuleDistribution(rule);
                     let isPrio = isPriorityRule(rule);
+                    let ruleAllowSameDay = !!rule.allowSameDay;
 
                     let maxTLoad = 0;
-                    tIdxs.forEach(ti => { if (teacherLoad[ti] > maxTLoad) maxTLoad = teacherLoad[ti]; });
+                    tIdxs.forEach(ti => {
+                        let effLoad = teacherLoad[ti] + teacherBlockedCount[ti];
+                        if (effLoad > maxTLoad) maxTLoad = effLoad;
+                    });
                     let maxCLoad = 0;
-                    cIdxs.forEach(ci => { if (classLoad[ci] > maxCLoad) maxCLoad = classLoad[ci]; });
+                    let isFullClass = false;
+                    cIdxs.forEach(ci => {
+                        if (classLoad[ci] > maxCLoad) maxCLoad = classLoad[ci];
+                        if (classLoad[ci] >= weeklyCapacity) isFullClass = true;
+                    });
+
+                    let fullClassBoost = isFullClass ? 80 : 0;
 
                     for (let i = 0; i < dist.doubles; i++) {
                         blocks.push({
@@ -2923,7 +3125,8 @@
                             classes: cNames, cIdxs, sIdx, subject: rule.subject,
                             teacher: rule.teacher, teachersArr: tNames, tIdxs,
                             type: rule.type, duration: 2, isPriority: isPrio,
-                            difficulty: (cIdxs.length * 45) + 35 + maxTLoad * 1.6 + maxCLoad,
+                            allowSameDay: ruleAllowSameDay,
+                            difficulty: fullClassBoost + (cIdxs.length * 50) + 60 + maxTLoad * 2 + maxCLoad,
                             isClassTeacherAnchor: false, day: -1, period: 0
                         });
                     }
@@ -2933,7 +3136,8 @@
                             classes: cNames, cIdxs, sIdx, subject: rule.subject,
                             teacher: rule.teacher, teachersArr: tNames, tIdxs,
                             type: rule.type, duration: 1, isPriority: isPrio,
-                            difficulty: (cIdxs.length * 45) + maxTLoad * 1.6 + maxCLoad,
+                            allowSameDay: ruleAllowSameDay,
+                            difficulty: fullClassBoost + (cIdxs.length * 50) + maxTLoad * 2 + maxCLoad,
                             isClassTeacherAnchor: false, day: -1, period: 0
                         });
                     }
@@ -2941,7 +3145,6 @@
                 return blocks;
             }
 
-            // Fast Solver State Factory
             function createState() {
                 const classGrid = Array.from({ length: numDays }, () =>
                     Array.from({ length: 10 }, () => new Array(numClasses).fill(null))
@@ -2955,14 +3158,14 @@
                 return { classGrid, teacherBusy, subjDayCount };
             }
 
-            // STRICT RULE: A subject can NEVER appear as two separate blocks on the same day.
-            // If 2 periods fall on the same day (e.g. 6, 7, 8, 9, 10 period subjects), they MUST be a consecutive duration=2 block (never crossing interval).
-            function canPlace(st, b, dIdx, pStart) {
+            function canPlace(st, b, dIdx, pStart, relaxSameDayGlobal) {
                 let pEnd = pStart + b.duration - 1;
                 if (pEnd > maxPD[dIdx]) return false;
                 if (b.duration === 2 && pStart === _intv) return false;
-                for (let i = 0; i < b.cIdxs.length; i++) {
-                    if (st.subjDayCount[b.cIdxs[i]][dIdx][b.sIdx] > 0) return false;
+                if (!relaxSameDayGlobal && !b.allowSameDay) {
+                    for (let i = 0; i < b.cIdxs.length; i++) {
+                        if (st.subjDayCount[b.cIdxs[i]][dIdx][b.sIdx] > 0) return false;
+                    }
                 }
                 for (let p = pStart; p <= pEnd; p++) {
                     for (let i = 0; i < b.cIdxs.length; i++) {
@@ -2976,7 +3179,8 @@
                 return true;
             }
 
-            function placeBlock(st, b, dIdx, pStart) {
+            function placeBlock(st, b, dIdx, pStart, trail) {
+                if (trail) trail.push({ op: 'place', blk: b, dIdx, pStart });
                 b.day = dIdx;
                 b.period = pStart;
                 let pEnd = pStart + b.duration - 1;
@@ -2993,10 +3197,11 @@
                 }
             }
 
-            function removeBlock(st, b) {
+            function removeBlock(st, b, trail) {
                 if (b.day < 0) return;
                 let dIdx = b.day;
                 let pStart = b.period;
+                if (trail) trail.push({ op: 'remove', blk: b, dIdx, pStart });
                 let pEnd = pStart + b.duration - 1;
                 for (let p = pStart; p <= pEnd; p++) {
                     for (let i = 0; i < b.cIdxs.length; i++) {
@@ -3015,18 +3220,36 @@
                 b.period = 0;
             }
 
-            function getValidSlots(st, b, randomize) {
+            // 100% ATOMIC ROLLBACK: Unwinds every single recursive move in exact reverse order so NO block can ever be overwritten or lost!
+            function rollbackTrail(st, trail, mark) {
+                while (trail.length > mark) {
+                    let act = trail.pop();
+                    if (act.op === 'place') {
+                        removeBlock(st, act.blk, null);
+                    } else {
+                        placeBlock(st, act.blk, act.dIdx, act.pStart, null);
+                    }
+                }
+            }
+
+            function isAlignedDoubleStart(p) {
+                if (_intv === 4) return (p === 1 || p === 3 || p === 5 || p === 7);
+                return (p === 1 || p === 3 || p === 6 || p === 8);
+            }
+
+            function getValidSlots(st, b, relaxSameDayGlobal, randomize) {
                 let slots = [];
                 for (let dIdx = 0; dIdx < numDays; dIdx++) {
                     let mp = maxPD[dIdx];
                     let pLimit = mp - b.duration + 1;
                     for (let p = 1; p <= pLimit; p++) {
-                        if (canPlace(st, b, dIdx, p)) {
-                            let score = randomize ? (Math.random() * 5) : (Math.random() * 1.5);
+                        if (canPlace(st, b, dIdx, p, relaxSameDayGlobal)) {
+                            let score = randomize ? (Math.random() * 4) : (Math.random() * 1.2);
+                            if (b.duration === 2 && isAlignedDoubleStart(p)) score += 6;
                             for (let i = 0; i < b.tIdxs.length; i++) {
                                 let ti = b.tIdxs[i];
-                                if (p > 1 && st.teacherBusy[dIdx][p - 1][ti] > 0) score += 2.5;
-                                if (p + b.duration <= mp && st.teacherBusy[dIdx][p + b.duration][ti] > 0) score += 2.5;
+                                if (p > 1 && st.teacherBusy[dIdx][p - 1][ti] > 0) score += 2.2;
+                                if (p + b.duration <= mp && st.teacherBusy[dIdx][p + b.duration][ti] > 0) score += 2.2;
                             }
                             slots.push({ dIdx, p, score });
                         }
@@ -3036,12 +3259,11 @@
                 return slots;
             }
 
-            function getConflictingBlockers(st, b, dIdx, pStart, unlockAnchors, visitedSet) {
+            function getConflictingBlockers(st, b, dIdx, pStart, relaxSameDayGlobal, unlockAnchors, visitedSet) {
                 let pEnd = pStart + b.duration - 1;
                 if (pEnd > maxPD[dIdx]) return null;
                 if (b.duration === 2 && pStart === _intv) return null;
 
-                // Hard constraint: teacher blocked times can NEVER be violated
                 for (let p = pStart; p <= pEnd; p++) {
                     for (let i = 0; i < b.tIdxs.length; i++) {
                         if (teacherBlocked[b.tIdxs[i]][dIdx][p]) return null;
@@ -3050,19 +3272,19 @@
 
                 let blockers = new Set();
 
-                // Same-day subject conflict (strictly enforced)
-                for (let i = 0; i < b.cIdxs.length; i++) {
-                    let ci = b.cIdxs[i];
-                    if (st.subjDayCount[ci][dIdx][b.sIdx] > 0) {
-                        let mp = maxPD[dIdx];
-                        for (let p = 1; p <= mp; p++) {
-                            let existing = st.classGrid[dIdx][p][ci];
-                            if (existing && existing.sIdx === b.sIdx) blockers.add(existing);
+                if (!relaxSameDayGlobal && !b.allowSameDay) {
+                    for (let i = 0; i < b.cIdxs.length; i++) {
+                        let ci = b.cIdxs[i];
+                        if (st.subjDayCount[ci][dIdx][b.sIdx] > 0) {
+                            let mp = maxPD[dIdx];
+                            for (let p = 1; p <= mp; p++) {
+                                let existing = st.classGrid[dIdx][p][ci];
+                                if (existing && existing.sIdx === b.sIdx) blockers.add(existing);
+                            }
                         }
                     }
                 }
 
-                // Class & Teacher slot conflicts
                 for (let p = pStart; p <= pEnd; p++) {
                     for (let i = 0; i < b.cIdxs.length; i++) {
                         let existing = st.classGrid[dIdx][p][b.cIdxs[i]];
@@ -3088,7 +3310,8 @@
 
             let totalIterations = 0;
 
-            function tryEjectionChain(st, targetBlock, depth, maxDepth, visitedSet, unlockAnchors, deadline) {
+            // Transactional FET-Style Recursive Ejection Chain (100% Atomic Undo Trail - ZERO lost blocks!)
+            function tryEjectionChain(st, targetBlock, depth, maxDepth, visitedSet, relaxSameDayGlobal, unlockAnchors, deadline, trail) {
                 if (depth > maxDepth || totalIterations >= MAX_ITERATIONS) return false;
                 if (performance.now() > deadline) return false;
                 totalIterations++;
@@ -3097,87 +3320,130 @@
                 for (let dIdx = 0; dIdx < numDays; dIdx++) {
                     let pLimit = maxPD[dIdx] - targetBlock.duration + 1;
                     for (let p = 1; p <= pLimit; p++) {
-                        let blockers = getConflictingBlockers(st, targetBlock, dIdx, p, unlockAnchors, visitedSet);
+                        let blockers = getConflictingBlockers(st, targetBlock, dIdx, p, relaxSameDayGlobal, unlockAnchors, visitedSet);
                         if (!blockers || blockers.length === 0) continue;
                         if (blockers.length > (depth === 0 ? 3 : 2)) continue;
-                        candidates.push({
-                            dIdx, p, blockers,
-                            cost: blockers.length * 10 + Math.random() * 2
-                        });
+
+                        let classSlotsEmpty = true;
+                        for (let pp = p; pp < p + targetBlock.duration; pp++) {
+                            for (let ci = 0; ci < targetBlock.cIdxs.length; ci++) {
+                                if (st.classGrid[dIdx][pp][targetBlock.cIdxs[ci]] !== null) {
+                                    classSlotsEmpty = false; break;
+                                }
+                            }
+                            if (!classSlotsEmpty) break;
+                        }
+
+                        let cost = blockers.length * 10 - (classSlotsEmpty ? 8 : 0) + Math.random() * 1.5;
+                        candidates.push({ dIdx, p, blockers, cost });
                     }
                 }
 
                 candidates.sort((a, b) => a.cost - b.cost);
-                let branchLimit = depth === 0 ? 16 : (depth === 1 ? 7 : 3);
+                let branchLimit = depth === 0 ? 28 : (depth === 1 ? 10 : 4);
                 if (candidates.length > branchLimit) candidates.length = branchLimit;
 
                 for (let c = 0; c < candidates.length; c++) {
                     let cand = candidates[c];
-                    let saved = cand.blockers.map(blk => ({ blk, dIdx: blk.day, p: blk.period }));
+                    let mark = trail.length;
 
-                    for (let i = 0; i < cand.blockers.length; i++) removeBlock(st, cand.blockers[i]);
-                    placeBlock(st, targetBlock, cand.dIdx, cand.p);
+                    for (let i = 0; i < cand.blockers.length; i++) removeBlock(st, cand.blockers[i], trail);
+                    placeBlock(st, targetBlock, cand.dIdx, cand.p, trail);
                     visitedSet.add(targetBlock.uid);
 
                     let allOk = true;
                     for (let i = 0; i < cand.blockers.length; i++) {
                         let blk = cand.blockers[i];
-                        let direct = getValidSlots(st, blk, false);
+                        let direct = getValidSlots(st, blk, relaxSameDayGlobal, false);
                         if (direct.length > 0) {
-                            placeBlock(st, blk, direct[0].dIdx, direct[0].p);
-                        } else if (!tryEjectionChain(st, blk, depth + 1, maxDepth, visitedSet, unlockAnchors, deadline)) {
+                            placeBlock(st, blk, direct[0].dIdx, direct[0].p, trail);
+                        } else if (!tryEjectionChain(st, blk, depth + 1, maxDepth, visitedSet, relaxSameDayGlobal, unlockAnchors, deadline, trail)) {
                             allOk = false;
                             break;
                         }
                     }
 
+                    visitedSet.delete(targetBlock.uid);
+
                     if (allOk) {
-                        visitedSet.delete(targetBlock.uid);
                         return true;
                     }
 
-                    visitedSet.delete(targetBlock.uid);
-                    removeBlock(st, targetBlock);
-                    for (let i = 0; i < cand.blockers.length; i++) {
-                        if (cand.blockers[i].day >= 0) removeBlock(st, cand.blockers[i]);
-                    }
-                    for (let i = 0; i < saved.length; i++) {
-                        placeBlock(st, saved[i].blk, saved[i].dIdx, saved[i].p);
-                    }
+                    // Exact atomic rollback of ALL moves made in this branch (including all recursive children)
+                    rollbackTrail(st, trail, mark);
                 }
                 return false;
             }
 
-            function tabuRepair(st, failedBlocks, unlockAnchors, maxIters, deadline) {
+            // Tabu Min-Conflicts + LNS (Ruin & Recreate) Repair
+            function tabuRepair(st, allBlocks, failedBlocks, relaxSameDayGlobal, unlockAnchors, maxIters, deadline) {
                 let tabuUntil = new Map();
                 let iter = 0;
+                let stagnant = 0;
+                let bestLocalCount = failedBlocks.length;
+                let stuckSkipCount = 0;
 
                 while (failedBlocks.length > 0 && iter < maxIters && totalIterations < MAX_ITERATIONS && performance.now() < deadline) {
                     iter++;
                     totalIterations++;
+
                     let fIdx = (iter % 3 === 0) ? Math.floor(Math.random() * failedBlocks.length) : 0;
                     let b = failedBlocks[fIdx];
 
-                    let direct = getValidSlots(st, b, true);
+                    // 1. Direct placement
+                    let direct = getValidSlots(st, b, relaxSameDayGlobal, true);
                     if (direct.length > 0) {
-                        placeBlock(st, b, direct[0].dIdx, direct[0].p);
+                        placeBlock(st, b, direct[0].dIdx, direct[0].p, null);
                         failedBlocks.splice(fIdx, 1);
+                        stuckSkipCount = 0;
+                        if (failedBlocks.length < bestLocalCount) { bestLocalCount = failedBlocks.length; stagnant = 0; }
                         continue;
                     }
 
+                    // 2. Transactional Deep Ejection Chain (depth up to 4)
                     let vis = new Set();
-                    if (tryEjectionChain(st, b, 0, 3, vis, unlockAnchors, deadline)) {
+                    let trail = [];
+                    if (tryEjectionChain(st, b, 0, 4, vis, relaxSameDayGlobal, unlockAnchors, deadline, trail)) {
                         failedBlocks.splice(fIdx, 1);
+                        stuckSkipCount = 0;
+                        if (failedBlocks.length < bestLocalCount) { bestLocalCount = failedBlocks.length; stagnant = 0; }
                         continue;
                     }
 
+                    stagnant++;
+
+                    // 3. Large Neighborhood Search (Ruin & Recreate around conflicting class/teacher)
+                    if (stagnant > 0 && stagnant % 25 === 0) {
+                        let related = allBlocks.filter(x =>
+                            x.day >= 0 &&
+                            (unlockAnchors || !x.isClassTeacherAnchor) &&
+                            (x.cIdxs.some(ci => b.cIdxs.includes(ci)) || x.tIdxs.some(ti => b.tIdxs.includes(ti)))
+                        );
+                        if (related.length > 0) {
+                            let ruinCount = Math.min(related.length, 6 + Math.floor(Math.random() * 5));
+                            for (let r = 0; r < ruinCount; r++) {
+                                let pick = related.splice(Math.floor(Math.random() * related.length), 1)[0];
+                                removeBlock(st, pick, null);
+                                failedBlocks.push(pick);
+                            }
+                            failedBlocks.sort((x, y) => (y.duration - x.duration) || (y.difficulty - x.difficulty));
+                            let idxB = failedBlocks.indexOf(b);
+                            if (idxB > 0) {
+                                failedBlocks.splice(idxB, 1);
+                                failedBlocks.unshift(b);
+                            }
+                            continue;
+                        }
+                    }
+
+                    // 4. Tabu Min-Conflicts Perturbation
                     let bestCand = null;
                     let bestCost = 999999;
 
                     for (let dIdx = 0; dIdx < numDays; dIdx++) {
                         let pLimit = maxPD[dIdx] - b.duration + 1;
                         for (let p = 1; p <= pLimit; p++) {
-                            let blockers = getConflictingBlockers(st, b, dIdx, p, unlockAnchors, null);
+                            let blockers = getConflictingBlockers(st, b, dIdx, p, relaxSameDayGlobal, unlockAnchors, null);
                             if (!blockers || blockers.length === 0) continue;
 
                             let tabuPenalty = 0;
@@ -3192,16 +3458,24 @@
                         }
                     }
 
-                    if (!bestCand) break;
+                    if (!bestCand) {
+                        // Rotate stuck block to end instead of aborting other blocks
+                        failedBlocks.splice(fIdx, 1);
+                        failedBlocks.push(b);
+                        stuckSkipCount++;
+                        if (stuckSkipCount >= failedBlocks.length) break;
+                        continue;
+                    }
 
+                    stuckSkipCount = 0;
                     for (let k = 0; k < bestCand.blockers.length; k++) {
                         let blk = bestCand.blockers[k];
-                        removeBlock(st, blk);
+                        removeBlock(st, blk, null);
                         failedBlocks.push(blk);
                     }
-                    placeBlock(st, b, bestCand.dIdx, bestCand.p);
+                    placeBlock(st, b, bestCand.dIdx, bestCand.p, null);
                     failedBlocks.splice(fIdx, 1);
-                    tabuUntil.set(b.uid, iter + 7 + Math.floor(Math.random() * 6));
+                    tabuUntil.set(b.uid, iter + 6 + Math.floor(Math.random() * 6));
                 }
             }
 
@@ -3246,31 +3520,244 @@
                 return cleanTT;
             }
 
+            function cloneSolverState(st, allBlocks, failedBlocks) {
+                let newSt = createState();
+                let blockMap = new Map();
+                let newAll = allBlocks.map(b => {
+                    let nb = Object.assign({}, b);
+                    blockMap.set(b.uid, nb);
+                    return nb;
+                });
+                newAll.forEach(nb => {
+                    if (nb.day >= 0) {
+                        placeBlock(newSt, nb, nb.day, nb.period, null);
+                    }
+                });
+                let newFailed = failedBlocks.map(fb => blockMap.get(fb.uid)).filter(Boolean);
+                return { st: newSt, allBlocks: newAll, failedBlocks: newFailed };
+            }
+
+            // Ground-Truth Grid Audit: Scans the actual final timetable cells for every class!
+            function auditTimetableGrid(tt) {
+                let fullClassesWithEmpty = [];
+                let underFilledClasses = [];
+                let totalEmptyInFullClasses = 0;
+
+                classes.forEach((c, ci) => {
+                    let filled = 0;
+                    let emptyList = [];
+                    days.forEach((d, dIdx) => {
+                        for (let p = 1; p <= maxPD[dIdx]; p++) {
+                            if (tt[d] && tt[d][p] && tt[d][p][c]) {
+                                filled++;
+                            } else {
+                                emptyList.push(`${getDayName(d)} ${t('period_short')}${p}`);
+                            }
+                        }
+                    });
+
+                    let expected = classLoad[ci];
+                    if (expected >= weeklyCapacity && filled < weeklyCapacity) {
+                        totalEmptyInFullClasses += (weeklyCapacity - filled);
+                        fullClassesWithEmpty.push({ cls: c, filled, expected, missing: weeklyCapacity - filled, emptyList });
+                    } else if (expected > 0 && expected < weeklyCapacity && filled < weeklyCapacity) {
+                        underFilledClasses.push({ cls: c, filled, expected, missingFrom40: weeklyCapacity - expected, unplaced: Math.max(0, expected - filled) });
+                    }
+                });
+
+                return { fullClassesWithEmpty, underFilledClasses, totalEmptyInFullClasses };
+            }
+
+            // Root-Cause Analyzer
+            function buildDiagnosticReasons(tt, failedBlocks, audit) {
+                let reasons = [];
+
+                solverTeachers.forEach((tea, ti) => {
+                    let avail = weeklyCapacity - teacherBlockedCount[ti];
+                    if (teacherLoad[ti] > avail) {
+                        reasons.push(`🧑‍🏫 <b>${tea}</b>: කාලච්ඡේද <b>${teacherLoad[ti]}</b>ක් පවරා ඇති නමුත් සතියේ නිදහස් කාලච්ඡේද ඇත්තේ <b>${avail}</b>ක් පමණි (අවහිර කළ කාලච්ඡේද: ${teacherBlockedCount[ti]}).`);
+                    }
+                });
+
+                classes.forEach((c, ci) => {
+                    let assigned = classLoad[ci];
+                    if (assigned > weeklyCapacity) {
+                        reasons.push(`📚 <b>${c} ${t('grd_txt')}</b>: සතියේ උපරිම කාලච්ඡේද ${weeklyCapacity} ඉක්මවා කාලච්ඡේද <b>${assigned}</b>ක් යොදා ඇත (වැඩිපුර ${assigned - weeklyCapacity}ක්).`);
+                    }
+                });
+
+                if (audit && audit.fullClassesWithEmpty.length > 0) {
+                    audit.fullClassesWithEmpty.forEach(fc => {
+                        reasons.push(`🚨 <b>${fc.cls} ${t('grd_txt')}</b>: කාලච්ඡේද ${fc.expected}ක් යොදා ඇතත් පිරී ඇත්තේ <b>${fc.filled}/${weeklyCapacity}</b> පමණි! හිස් තැන්: ${fc.emptyList.slice(0, 6).join(', ')}`);
+                    });
+                }
+
+                failedBlocks.forEach(fb => {
+                    let tNames = fb.teacher ? fb.teacher.split(',').map(x => x.trim()).filter(Boolean) : [];
+                    let specificWhy = [];
+                    let sampleCls = fb.classes[0];
+                    let emptySlots = [];
+                    days.forEach((d, dIdx) => {
+                        for (let p = 1; p <= maxPD[dIdx]; p++) {
+                            if (!tt[d][p][sampleCls]) emptySlots.push({ d, dIdx, p });
+                        }
+                    });
+
+                    if (emptySlots.length === 0) {
+                        specificWhy.push(`${sampleCls} පන්තියේ සියලුම කොටු (${weeklyCapacity}/${weeklyCapacity}) දැනටමත් පිරී ඇත`);
+                    } else {
+                        let clashReasons = new Set();
+                        emptySlots.forEach(es => {
+                            let hasSameSubj = false;
+                            for (let p = 1; p <= maxPD[es.dIdx]; p++) {
+                                if (tt[es.d][p][sampleCls] && tt[es.d][p][sampleCls].subject === fb.subject) hasSameSubj = true;
+                            }
+                            if (hasSameSubj && !fb.allowSameDay) {
+                                clashReasons.add(`${getDayName(es.d)} දින මෙම විෂය දැනටමත් යෙදී ඇත`);
+                            }
+                            if (fb.duration === 2) {
+                                let nextEmpty = (es.p + 1 <= maxPD[es.dIdx]) && (es.p !== _intv) && !tt[es.d][es.p + 1][sampleCls];
+                                if (!nextEmpty) {
+                                    clashReasons.add(`${getDayName(es.d)} ${t('period_short')}${es.p} අසල එකළඟ හිස් කොටු 2ක් නොමැත`);
+                                }
+                            }
+                            tNames.forEach(tea => {
+                                let ti = teacherIdxMap[tea];
+                                if (ti !== undefined && teacherBlocked[ti][es.dIdx][es.p]) {
+                                    clashReasons.add(`${getDayName(es.d)} ${t('period_short')}${es.p} හිදී ${tea} අවහිර කර ඇත`);
+                                } else {
+                                    for (let oc of classes) {
+                                        let ocell = tt[es.d][es.p][oc];
+                                        if (ocell && ocell.teacher && ocell.teacher.split(',').map(x => x.trim()).includes(tea)) {
+                                            clashReasons.add(`${getDayName(es.d)} ${t('period_short')}${es.p} හිදී ${tea} වෙනත් පන්තියක (${oc}) කාර්යබහුලයි`);
+                                            break;
+                                        }
+                                    }
+                                }
+                            });
+                        });
+                        if (clashReasons.size > 0) specificWhy = Array.from(clashReasons).slice(0, 3);
+                    }
+
+                    let durTag = fb.duration === 2 ? ' [යුගල 2P]' : ' [තනි 1P]';
+                    let reasonDetail = specificWhy.length > 0 ? `<br><span style="color:#7f1d1d; font-weight:normal; font-size:11px;">↳ හේතුව: ${specificWhy.join(' | ')}</span>` : '';
+                    reasons.push(`📌 <b>${fb.gradeStr}</b> | ${fb.subject}${durTag} (${fb.teacher})${reasonDetail}`);
+                });
+
+                return reasons;
+            }
+
             let bestTimetable = null;
             let bestFailedBlocks = [];
+            let bestSolverSnapshot = null;
             let minUnassignedCount = 999999;
             let bestQualityScore = -999999;
             let restartCount = 0;
+            let autoRelaxNote = "";
+
+            const strictDeadline = startTime + STRICT_TIME_MS;
             const hardDeadline = startTime + MAX_TIME_MS;
 
+            // Guaranteed 40/40 Final Fill Pass (Runs ONLY if strict phase couldn't reach 0 conflicts)
+            function runGuaranteedFillPass() {
+                if (minUnassignedCount === 0 || !bestSolverSnapshot) return;
+
+                let cloned = cloneSolverState(bestSolverSnapshot.st, bestSolverSnapshot.allBlocks, bestSolverSnapshot.failedBlocks);
+                let st = cloned.st;
+                let allBlocks = cloned.allBlocks;
+                let failedBlocks = cloned.failedBlocks;
+                let fillDeadline = Math.max(hardDeadline, performance.now() + 700);
+
+                // Pass A: Deep Persistent Tabu + LNS with unlocked anchors (still strict 5-day + doubles)
+                if (failedBlocks.length > 0) {
+                    tabuRepair(st, allBlocks, failedBlocks, false, true, 350, fillDeadline);
+                }
+
+                // Pass B: Split ONLY failing doubles into 2 singles to guarantee 40/40 fill
+                let splitCount = 0;
+                if (failedBlocks.length > 0) {
+                    let nextFailed = [];
+                    let nextUid = allBlocks.length + 5000;
+                    failedBlocks.forEach(fb => {
+                        if (fb.duration === 2) {
+                            splitCount++;
+                            for (let k = 0; k < 2; k++) {
+                                let nb = Object.assign({}, fb, { uid: nextUid++, duration: 1, day: -1, period: 0 });
+                                allBlocks.push(nb);
+                                nextFailed.push(nb);
+                            }
+                        } else {
+                            nextFailed.push(fb);
+                        }
+                    });
+                    if (splitCount > 0) {
+                        failedBlocks = nextFailed;
+                        tabuRepair(st, allBlocks, failedBlocks, false, true, 300, fillDeadline);
+                    }
+                }
+
+                // Pass C: Relax same-day spread ONLY for remaining blocks to guarantee 40/40 full fill
+                let sameDayRelaxed = false;
+                if (failedBlocks.length > 0) {
+                    sameDayRelaxed = true;
+                    tabuRepair(st, allBlocks, failedBlocks, true, true, 350, fillDeadline);
+                }
+
+                let newUnassigned = failedBlocks.reduce((sum, b) => sum + b.duration, 0);
+                if (newUnassigned < minUnassignedCount) {
+                    minUnassignedCount = newUnassigned;
+                    bestTimetable = snapshotTimetable(st);
+                    bestFailedBlocks = failedBlocks.map(fb => ({
+                        classes: fb.classes,
+                        gradeStr: fb.gradeStr,
+                        subject: fb.subject,
+                        teacher: fb.teacher,
+                        type: fb.type,
+                        duration: fb.duration,
+                        allowSameDay: fb.allowSameDay
+                    }));
+                    if (minUnassignedCount === 0 && (splitCount > 0 || sameDayRelaxed)) {
+                        let notes = [];
+                        if (splitCount > 0) notes.push(`යුගල කාලච්ඡේද ${splitCount}ක් තනි කාලච්ඡේද ලෙස වෙන් කරන ලදී`);
+                        if (sameDayRelaxed) notes.push(`සමහර විෂයයන් සඳහා දින 5 නීතිය ලිහිල් කරන ලදී`);
+                        autoRelaxNote = notes.join(' සහ ');
+                    }
+                }
+            }
+
             function finishGeneration() {
-                document.getElementById('loadingOverlay').style.display = 'none';
+                try {
+                    if (minUnassignedCount > 0) {
+                        runGuaranteedFillPass();
+                    }
+                    if (!bestTimetable) {
+                        initEmptyTimetable();
+                        bestTimetable = generatedTimetable;
+                    }
+                } catch (err) {
+                    console.error("Finish pass error:", err);
+                } finally {
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                }
+
                 generatedTimetable = bestTimetable;
-                unassignedPool = bestFailedBlocks;
+                unassignedPool = bestFailedBlocks || [];
                 renderUnassignedCards();
 
-                if (minUnassignedCount > 0) {
-                    let logMap = {};
-                    bestFailedBlocks.forEach(fb => {
-                        let key = `${fb.gradeStr}|${fb.subject}|${fb.teacher}`;
-                        if (!logMap[key]) logMap[key] = { grade: fb.gradeStr, subject: fb.subject, teacher: fb.teacher, count: 0 };
-                        logMap[key].count += fb.duration;
-                    });
-                    let bestUnassignedLog = Object.values(logMap).map(item =>
-                        `📌 ${item.grade} | ${item.subject} (${item.teacher}) ➔ කාලච්ඡේද ${item.count} ක් ඉතිරි විය.`
-                    );
-                    let conflictMsg = `පහත විෂයයන් දින 5ට බෙදීමේ හා එකළඟ කාලච්ඡේද නීති වලට යටත්ව ස්ථාපනය කළ නොහැකි විය! කාලච්ඡේද ${minUnassignedCount} ක් දකුණු පැත්තේ පහතින් ඇති කාඩ්පත් කොටසේ දක්වා ඇත.<br><br><div style="max-height:160px; overflow-y:auto; font-size:12px; text-align:left; background:#fef2f2; padding:10px; border:1px solid #fca5a5; border-radius:4px; margin-top:10px; font-weight:bold; color:#b91c1c; line-height:1.6;">${bestUnassignedLog.join('<br>')}</div><br>දකුණු පැත්තේ පහතින් ඇති එම කාඩ්පතක් මත ක්ලික් කර කොළ පැහැති කොටුවකට අතින් දමන්න.`;
-                    customAlert(conflictMsg, "⚠️ ගැටුම් වාර්තාව (Conflicts)");
+                // Ground-truth audit of the actual rendered grid!
+                let audit = auditTimetableGrid(bestTimetable);
+                let reasons = buildDiagnosticReasons(bestTimetable, bestFailedBlocks, audit);
+
+                if (minUnassignedCount > 0 || audit.totalEmptyInFullClasses > 0) {
+                    // NEVER show Success Animation if ANY unassigned block or empty slot in a 40-period class exists!
+                    let conflictMsg = `කාලසටහනේ හිස් කාලච්ඡේද පවතින බැවින් සම්පූර්ණ වී නොමැත (ඉතිරි කාලච්ඡේද: <b>${Math.max(minUnassignedCount, audit.totalEmptyInFullClasses)}</b>). එයට නිශ්චිත හේතු පහත දැක්වේ:<br><div style="max-height:210px; overflow-y:auto; font-size:11.5px; text-align:left; background:#fef2f2; padding:10px; border:1px solid #fca5a5; border-radius:4px; margin-top:8px; color:#b91c1c; line-height:1.55;">${reasons.join('<br><hr style="border:0; border-top:1px dashed #fecaca; margin:5px 0;">')}</div><div style="margin-top:8px; font-size:11px; color:#374151;">දකුණු පස පහළින් ඇති ඉතිරි කාඩ්පතක් මත ක්ලික් කර කොළ පැහැති කොටුවකට අතින් දමන්න.</div>`;
+                    customAlert(conflictMsg, "⚠️ හිස් කාලච්ඡේද හේතු වාර්තාව");
+                } else if (audit.underFilledClasses.length > 0) {
+                    // Do NOT falsely pretend 40/40 is full when user entered < 40 periods for some classes!
+                    let listHtml = audit.underFilledClasses.map(u =>
+                        `📌 <b>${u.cls} ${t('grd_txt')}</b>: ඇතුළත් කර ඇත්තේ <b>${u.expected}/${weeklyCapacity}</b> (හිස් කාලච්ඡේද ${u.missingFrom40}ක් පවතින්නේ එම නීති ඇතුළත් කර නොමැති නිසාය)`
+                    ).join('<br>');
+                    customAlert(`ඇතුළත් කළ සියලුම නීති ස්ථාපනය වී ඇත. නමුත් පහත පන්තිවලට සම්පූර්ණ කාලච්ඡේද <b>${weeklyCapacity}</b> ඇතුළත් කර නොමැති බැවින් හිස් කාලච්ඡේද පවතී:<br><div style="max-height:180px; overflow-y:auto; font-size:11.5px; text-align:left; background:#fffbeb; padding:10px; border:1px solid #f59e0b; border-radius:4px; margin-top:8px; color:#92400e; line-height:1.6;">${listHtml}</div>${autoRelaxNote ? `<div style="margin-top:6px; font-size:11px; color:#047857;">(${autoRelaxNote})</div>` : ''}`, "⚠️ පන්ති කාලච්ඡේද අඩුයි (< " + weeklyCapacity + ")");
                 } else {
                     showSuccessAnimation();
                 }
@@ -3280,7 +3767,8 @@
             }
 
             function runChunk() {
-                const chunkDeadline = Math.min(hardDeadline, performance.now() + CHUNK_MS);
+              try {
+                const chunkDeadline = Math.min(strictDeadline, performance.now() + CHUNK_MS);
 
                 while (totalIterations < MAX_ITERATIONS && performance.now() < chunkDeadline) {
                     if (minUnassignedCount === 0 && restartCount >= 5) break;
@@ -3298,15 +3786,15 @@
                         if (ctIdx === undefined) return;
 
                         let ctBlocks = allBlocks.filter(b => b.day < 0 && b.cIdxs.includes(cIdx) && b.tIdxs.includes(ctIdx));
-                        ctBlocks.sort((a, b) => ((b.isPriority ? 20 : 0) + b.duration * 5) - ((a.isPriority ? 20 : 0) + a.duration * 5));
+                        ctBlocks.sort((a, b) => (b.duration * 30 + (b.isPriority ? 10 : 0)) - (a.duration * 30 + (a.isPriority ? 10 : 0)));
 
                         for (let dIdx = 0; dIdx < numDays; dIdx++) {
                             if (st.classGrid[dIdx][1][cIdx] !== null) continue;
                             for (let i = 0; i < ctBlocks.length; i++) {
                                 let b = ctBlocks[i];
                                 if (b.day >= 0) continue;
-                                if (canPlace(st, b, dIdx, 1)) {
-                                    placeBlock(st, b, dIdx, 1);
+                                if (canPlace(st, b, dIdx, 1, false)) {
+                                    placeBlock(st, b, dIdx, 1, null);
                                     b.isClassTeacherAnchor = true;
                                     break;
                                 }
@@ -3314,50 +3802,53 @@
                         }
                     });
 
-                    // Step 2: Dynamic MRV + Fail-First Heuristic Scheduling (Doubles & High-Difficulty First)
-                    let unplaced = allBlocks.filter(b => b.day < 0);
+                    // Step 2: Two-Stage MRV + Fail-First Scheduling (Doubles First, Singles Second)
                     let failedBlocks = [];
+                    for (let durPass = 2; durPass >= 1; durPass--) {
+                        let unplaced = allBlocks.filter(b => b.day < 0 && b.duration === durPass);
 
-                    while (unplaced.length > 0) {
-                        let bestIdx = 0;
-                        let bestMetric = 999999;
-                        let bestSlots = [];
+                        while (unplaced.length > 0) {
+                            let bestIdx = 0;
+                            let bestMetric = 999999;
+                            let bestSlots = [];
 
-                        for (let i = 0; i < unplaced.length; i++) {
-                            let b = unplaced[i];
-                            let slots = getValidSlots(st, b, restartCount > 1);
-                            let metric = slots.length * 10 - (b.difficulty * 0.05) - (b.duration === 2 ? 6 : 0);
-                            if (metric < bestMetric) {
-                                bestMetric = metric;
-                                bestIdx = i;
-                                bestSlots = slots;
-                                if (slots.length === 0) break;
+                            for (let i = 0; i < unplaced.length; i++) {
+                                let b = unplaced[i];
+                                let slots = getValidSlots(st, b, false, restartCount > 1);
+                                let metric = slots.length * 10 - (b.difficulty * 0.04);
+                                if (metric < bestMetric) {
+                                    bestMetric = metric;
+                                    bestIdx = i;
+                                    bestSlots = slots;
+                                    if (slots.length === 0) break;
+                                }
                             }
-                        }
 
-                        let chosen = unplaced.splice(bestIdx, 1)[0];
-                        if (bestSlots.length > 0) {
-                            let pickIdx = (restartCount > 1 && bestSlots.length > 1 && Math.random() < 0.35) ? 1 : 0;
-                            placeBlock(st, chosen, bestSlots[pickIdx].dIdx, bestSlots[pickIdx].p);
-                        } else {
-                            let vis = new Set();
-                            let chainDeadline = Math.min(hardDeadline, performance.now() + 35);
-                            if (!tryEjectionChain(st, chosen, 0, 3, vis, false, chainDeadline)) {
-                                failedBlocks.push(chosen);
+                            let chosen = unplaced.splice(bestIdx, 1)[0];
+                            if (bestSlots.length > 0) {
+                                let pickIdx = (restartCount > 1 && bestSlots.length > 1 && Math.random() < 0.3) ? 1 : 0;
+                                placeBlock(st, chosen, bestSlots[pickIdx].dIdx, bestSlots[pickIdx].p, null);
+                            } else {
+                                let vis = new Set();
+                                let trail = [];
+                                let chainDeadline = Math.min(strictDeadline, performance.now() + 45);
+                                if (!tryEjectionChain(st, chosen, 0, 4, vis, false, false, chainDeadline, trail)) {
+                                    failedBlocks.push(chosen);
+                                }
                             }
                         }
                     }
 
-                    // Step 3: Deep Tabu-Guided Ejection Repair (Strict 5-day + Consecutive Double Rule)
-                    if (failedBlocks.length > 0 && totalIterations < MAX_ITERATIONS && performance.now() < hardDeadline) {
-                        let repairDeadline = Math.min(hardDeadline, performance.now() + 90);
-                        tabuRepair(st, failedBlocks, false, 150, repairDeadline);
+                    // Step 3: Deep FET-Style Tabu + LNS Repair (Strict Rules)
+                    if (failedBlocks.length > 0 && totalIterations < MAX_ITERATIONS && performance.now() < strictDeadline) {
+                        let repairDeadline = Math.min(strictDeadline, performance.now() + 140);
+                        tabuRepair(st, allBlocks, failedBlocks, false, false, 220, repairDeadline);
                     }
 
-                    // Step 4: Unlock Class Teacher Period 1 Anchors (STILL keeping strict 5-day + consecutive double rule!)
-                    if (failedBlocks.length > 0 && totalIterations < MAX_ITERATIONS && performance.now() < hardDeadline) {
-                        let repairDeadline = Math.min(hardDeadline, performance.now() + 110);
-                        tabuRepair(st, failedBlocks, true, 180, repairDeadline);
+                    // Step 4: Unlock Class Teacher Period 1 Anchors (Strict 5-day + Consecutive Double still enforced)
+                    if (failedBlocks.length > 0 && totalIterations < MAX_ITERATIONS && performance.now() < strictDeadline) {
+                        let repairDeadline = Math.min(strictDeadline, performance.now() + 160);
+                        tabuRepair(st, allBlocks, failedBlocks, false, true, 260, repairDeadline);
                     }
 
                     // Step 5: Fast Hill-Climbing Polish when 0 conflicts achieved
@@ -3367,38 +3858,46 @@
                         for (let step = 0; step < 50 && placedBlocks.length > 0; step++) {
                             let rb = placedBlocks[Math.floor(Math.random() * placedBlocks.length)];
                             let oldD = rb.day, oldP = rb.period;
-                            removeBlock(st, rb);
-                            let newSlots = getValidSlots(st, rb, false);
+                            removeBlock(st, rb, null);
+                            let newSlots = getValidSlots(st, rb, false, false);
                             if (newSlots.length > 0) {
-                                placeBlock(st, rb, newSlots[0].dIdx, newSlots[0].p);
+                                placeBlock(st, rb, newSlots[0].dIdx, newSlots[0].p, null);
                                 let newScore = evaluateQuality(st);
                                 if (newScore >= curScore) {
                                     curScore = newScore;
                                 } else {
-                                    removeBlock(st, rb);
-                                    placeBlock(st, rb, oldD, oldP);
+                                    removeBlock(st, rb, null);
+                                    placeBlock(st, rb, oldD, oldP, null);
                                 }
                             } else {
-                                placeBlock(st, rb, oldD, oldP);
+                                placeBlock(st, rb, oldD, oldP, null);
                             }
                         }
                     }
 
-                    let unassignedCount = failedBlocks.reduce((sum, b) => sum + b.duration, 0);
+                    // Verify actual unplaced blocks (never trust failedBlocks blindly!)
+                    let actualFailed = allBlocks.filter(b => b.day < 0);
+                    let unassignedCount = actualFailed.reduce((sum, b) => sum + b.duration, 0);
                     let qualityScore = evaluateQuality(st);
 
                     if (unassignedCount < minUnassignedCount || (unassignedCount === minUnassignedCount && qualityScore > bestQualityScore)) {
                         minUnassignedCount = unassignedCount;
                         bestQualityScore = qualityScore;
                         bestTimetable = snapshotTimetable(st);
-                        bestFailedBlocks = failedBlocks.map(fb => ({
+                        bestFailedBlocks = actualFailed.map(fb => ({
                             classes: fb.classes,
                             gradeStr: fb.gradeStr,
                             subject: fb.subject,
                             teacher: fb.teacher,
                             type: fb.type,
-                            duration: fb.duration
+                            duration: fb.duration,
+                            allowSameDay: fb.allowSameDay
                         }));
+                        if (unassignedCount > 0) {
+                            bestSolverSnapshot = cloneSolverState(st, allBlocks, actualFailed);
+                        } else {
+                            bestSolverSnapshot = null;
+                        }
                     }
                 }
 
@@ -3410,11 +3909,16 @@
                     loadSub.innerText = `${t('load_msg_sub')} (${totalIterations} / ${MAX_ITERATIONS} | ${sec}s | Conflicts: ${confTxt})`;
                 }
 
-                if ((minUnassignedCount === 0 && restartCount >= 5) || totalIterations >= MAX_ITERATIONS || performance.now() >= hardDeadline) {
+                if ((minUnassignedCount === 0 && restartCount >= 5) || totalIterations >= MAX_ITERATIONS || performance.now() >= strictDeadline) {
                     finishGeneration();
                 } else {
                     setTimeout(runChunk, 0);
                 }
+              } catch (err) {
+                console.error("Solver error:", err);
+                document.getElementById('loadingOverlay').style.display = 'none';
+                customAlert("කාලසටහන සැකසීමේදී තාක්ෂණික දෝෂයක් මතු විය: " + (err && err.message ? err.message : err), "⚠️ දෝෂයකි");
+              }
             }
 
             runChunk();
@@ -3488,12 +3992,15 @@
                     }
                 }
                 
-                for (let c of block.classes) {
-                    let dayCount = 0;
-                    for (let p=1; p<=maxPD; p++) {
-                        if (generatedTimetable[tDay][p][c] && generatedTimetable[tDay][p][c].subject === block.subject) dayCount++;
+                let manualRelax = !!(document.getElementById('optManualFreeMove') && document.getElementById('optManualFreeMove').checked);
+                if (!manualRelax && !block.allowSameDay) {
+                    for (let c of block.classes) {
+                        let dayCount = 0;
+                        for (let p=1; p<=maxPD; p++) {
+                            if (generatedTimetable[tDay][p][c] && generatedTimetable[tDay][p][c].subject === block.subject) dayCount++;
+                        }
+                        if (dayCount > 0) return false; // STRICT SPREAD
                     }
-                    if (dayCount > 0) return false; // STRICT SPREAD
                 }
                 return true;
             } else {
@@ -3529,8 +4036,9 @@
                     }
                 }
 
+                let manualRelax = !!(document.getElementById('optManualFreeMove') && document.getElementById('optManualFreeMove').checked);
                 // Check STRICT SPREAD for Source moving to Target Day
-                if (sCell && sDay !== tDay) {
+                if (!manualRelax && sCell && sDay !== tDay) {
                     for(let c of sJoinedClasses) {
                         let dayCount = 0;
                         let maxTPD = getMaxPeriods(tDay);
@@ -3543,7 +4051,7 @@
                 }
 
                 // Check STRICT SPREAD for Target moving to Source Day
-                if (tCell && sDay !== tDay) {
+                if (!manualRelax && tCell && sDay !== tDay) {
                     for(let c of tJoinedClasses) {
                         let dayCount = 0;
                         let maxSPD = getMaxPeriods(sDay);

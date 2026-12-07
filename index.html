@@ -415,20 +415,39 @@
             .layout-2 h3.main-title { font-size: 12px; margin: 0 0 4px 0; text-align: center; color: #000; }
             .layout-2 table th, .layout-2 table td { border: 1px solid #000 !important; color: #000 !important; padding: 2px !important; font-size: 9px !important; border-radius: 0 !important; }
 
-            /* 4 per A4 Landscape sheet */
+            /* 4 per A4 Landscape sheet - Full Fit Without Bottom Clipping */
             .layout-4 {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                grid-template-rows: 1fr 1fr;
-                gap: 5mm;
-                height: 190mm;
+                grid-template-rows: repeat(2, minmax(0, 1fr));
+                gap: 3mm;
+                height: 192mm;
+                max-height: 192mm;
+                overflow: hidden;
             }
-            .layout-4 .timetable-box { height: 100%; overflow: hidden; }
-            .layout-4 table { flex: 1; height: 100% !important; }
-            .layout-4 h2.school-title { font-size: 11px; margin: 0 0 1px 0; text-align: center; color: #000; }
-            .layout-4 .print-term-info { text-align: center; font-weight: bold; font-size: 8px; margin-bottom: 1px; color: #000; }
-            .layout-4 h3.main-title { font-size: 9.5px; margin: 0 0 2px 0; text-align: center; color: #000; }
-            .layout-4 table th, .layout-4 table td { border: 1px solid #000 !important; color: #000 !important; padding: 1px !important; font-size: 7.5px !important; border-radius: 0 !important; }
+            .layout-4 .timetable-box {
+                height: 100%;
+                max-height: 100%;
+                min-height: 0;
+                overflow: visible !important;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+            .layout-4 table {
+                flex: 1 1 auto;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+            }
+            .layout-4 h2.school-title { font-size: 10px; line-height: 1.05; margin: 0; text-align: center; color: #000; flex-shrink: 0; }
+            .layout-4 .print-term-info { text-align: center; font-weight: bold; font-size: 7.5px; line-height: 1.05; margin: 0; color: #000; flex-shrink: 0; }
+            .layout-4 h3.main-title { font-size: 8.5px; line-height: 1.05; margin: 0 0 1px 0; text-align: center; color: #000; flex-shrink: 0; }
+            .layout-4 table th, .layout-4 table td { border: 1px solid #000 !important; color: #000 !important; padding: 0.5px 1px !important; font-size: 7px !important; line-height: 1.02 !important; border-radius: 0 !important; height: auto !important; }
+            .layout-4 thead th { padding: 1.5px 1px !important; }
+            .layout-4 tr.period-row td:first-child div:first-child { font-size: 7px !important; line-height: 1 !important; }
+            .layout-4 tr.period-row td:first-child div:last-child { font-size: 5.8px !important; line-height: 1 !important; }
+            .layout-4 .interval, .layout-4 .attendance-row { padding: 0.5px 2px !important; font-size: 6.5px !important; line-height: 1 !important; }
 
             table {
                 min-width: 100% !important;
@@ -544,10 +563,22 @@
                 text-align: center;
             }
 
-            .layout-2 .card { font-size: 8.5px !important; line-height: 1.1 !important; }
-            .layout-2 .card span { font-size: 7.5px !important; }
-            .layout-4 .card { font-size: 7px !important; line-height: 1.05 !important; padding: 1px !important; }
-            .layout-4 .card span { font-size: 6px !important; }
+            /* Print Card Font Sizes Scaled to Fit Cards Cleanly */
+            .layout-1 .card { font-size: 14px !important; line-height: 1.25 !important; padding: 3px !important; }
+            .layout-1 .card .card-subj { font-size: 15px !important; line-height: 1.2 !important; }
+            .layout-1 .card span:not(.card-subj) { font-size: 12.5px !important; line-height: 1.15 !important; margin-top: 2px !important; }
+
+            .layout-master .card { font-size: 12px !important; line-height: 1.2 !important; }
+            .layout-master .card .card-subj { font-size: 12.5px !important; line-height: 1.15 !important; }
+            .layout-master .card span:not(.card-subj) { font-size: 10.5px !important; line-height: 1.1 !important; }
+
+            .layout-2 .card { font-size: 11px !important; line-height: 1.2 !important; padding: 2px !important; }
+            .layout-2 .card .card-subj { font-size: 11.5px !important; line-height: 1.15 !important; }
+            .layout-2 .card span:not(.card-subj) { font-size: 9.5px !important; line-height: 1.1 !important; }
+
+            .layout-4 .card { font-size: 8px !important; line-height: 1.02 !important; padding: 0.5px 1px !important; min-height: 0 !important; height: auto !important; }
+            .layout-4 .card .card-subj { font-size: 8.5px !important; line-height: 1.02 !important; margin: 0 !important; padding: 0 !important; }
+            .layout-4 .card span:not(.card-subj) { font-size: 7px !important; line-height: 1.0 !important; margin-top: 0.5px !important; padding: 0 !important; }
 
             td.cell-empty { background-color: #ffffff !important; border: 1px solid #000 !important; }
             td.blocked-cell { background-color: #000000 !important; background: #000000 !important; border: 1px solid #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -558,7 +589,7 @@
             .day-header { background: #d1d5db !important; color: #000 !important; border: 1px solid #000 !important; padding: 3px !important; }
 
             .print-footer { text-align: center; font-size: 9px; font-weight: bold; color: #000; margin-top: 3px; border-top: 1px solid #000; padding-top: 2px; }
-            .layout-4 .print-footer { font-size: 7px; margin-top: 2px; padding-top: 1px; }
+            .layout-4 .print-footer { font-size: 6.5px; line-height: 1.05; margin-top: 1px; padding-top: 1px; flex-shrink: 0; }
             .print-footer span { color: #059669 !important; }
 
             /* Summary Print Table (fits all 5 days cleanly on A4 landscape) */

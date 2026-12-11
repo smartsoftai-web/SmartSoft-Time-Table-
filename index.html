@@ -168,9 +168,46 @@
         
         td.cell-empty { background-color: #f8fafc; border: 1px solid #e2e8f0; } 
         
-        .attendance-row { background: linear-gradient(to right, #bfdbfe, #93c5fd) !important; color: #1e3a8a !important; font-weight: bold; padding: 4px !important; font-size: 10px; letter-spacing: 1px; border: 1px solid #60a5fa !important; text-transform: uppercase;}
-        .interval { background: linear-gradient(to right, #6b7280, #4b5563) !important; color: white !important; font-weight: bold; padding: 4px !important; font-size: 11px; letter-spacing: 2px; border: 1px solid #374151 !important; text-transform: uppercase;}
-        .day-header { background: linear-gradient(to right, #4b5563, #374151) !important; color: white !important; font-weight: bold; padding: 4px; font-size: 12px; text-align: center; border: 1px solid #1f2937 !important;}
+        tr.special-row td.attendance-row, .attendance-row {
+            background: linear-gradient(to right, #bfdbfe, #93c5fd) !important;
+            color: #1e3a8a !important;
+            font-weight: bold;
+            padding: 4px !important;
+            font-size: 10.5px;
+            letter-spacing: 1px;
+            border-top: 1.5px solid #1d4ed8 !important;
+            border-bottom: 1.5px solid #1d4ed8 !important;
+            border-left: 1px solid #1d4ed8 !important;
+            border-right: 1px solid #1d4ed8 !important;
+            text-align: center !important;
+            text-transform: uppercase;
+        }
+        tr.special-row td.interval, .interval {
+            background: linear-gradient(to right, #6b7280, #4b5563) !important;
+            color: white !important;
+            font-weight: bold;
+            padding: 4px !important;
+            font-size: 11px;
+            letter-spacing: 2px;
+            border-top: 1.5px solid #111827 !important;
+            border-bottom: 1.5px solid #111827 !important;
+            border-left: 1px solid #111827 !important;
+            border-right: 1px solid #111827 !important;
+            text-align: center !important;
+            text-transform: uppercase;
+        }
+        tr.special-row td.day-header, .day-header {
+            background: linear-gradient(to right, #4b5563, #374151) !important;
+            color: white !important;
+            font-weight: bold;
+            padding: 4px;
+            font-size: 12px;
+            text-align: center !important;
+            border-top: 1.5px solid #111827 !important;
+            border-bottom: 1.5px solid #111827 !important;
+            border-left: 1px solid #111827 !important;
+            border-right: 1px solid #111827 !important;
+        }
         
         /* Timetable Cards */
         .card { padding: 4px; border-radius: 4px; font-size: 11px; font-weight: 700; width: 100%; height: 100%; min-height: 38px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; line-height: 1.1; border: 1px solid rgba(0,0,0,0.3); box-shadow: 1px 1px 3px rgba(0,0,0,0.2); color: #111827; box-sizing: border-box; position: relative; overflow: hidden;}
@@ -325,13 +362,17 @@
         
         #printArea { display: none; }
 
-        /* PERFECT PDF / PRINT SETTINGS */
+        /* PERFECT PDF / PRINT SETTINGS - STRICT A4 LANDSCAPE BALANCED FIT */
         @media print {
-            @page { size: A4 landscape; margin: 8mm; }
+            @page {
+                size: A4 landscape;
+                margin: 6mm;
+            }
             html, body {
                 background-color: #ffffff !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                width: 100% !important;
                 height: auto !important;
                 min-height: 0 !important;
                 overflow: visible !important;
@@ -342,21 +383,30 @@
                 color-adjust: exact !important;
                 box-shadow: none !important;
                 text-shadow: none !important;
+                box-sizing: border-box !important;
             }
             .layout, .modal-overlay, .success-overlay, .loading-overlay { display: none !important; }
             #printArea {
                 display: block !important;
                 width: 100% !important;
-                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
                 overflow: visible !important;
             }
 
+            /* Each print-page fills exact A4 Landscape printable area (285mm x 195mm) */
             .print-page {
                 page-break-after: always;
                 break-after: page;
-                width: 100%;
-                box-sizing: border-box;
-                overflow: visible !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 193mm !important;
+                max-height: 193mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
             }
             .print-page:last-child {
                 page-break-after: auto;
@@ -366,86 +416,119 @@
             .timetable-box {
                 break-inside: avoid;
                 page-break-inside: avoid;
-                display: flex;
-                flex-direction: column;
-                width: 100%;
-                box-sizing: border-box;
-            }
-
-            /* 1 per A4 Landscape sheet */
-            .layout-1 {
-                display: flex;
-                flex-direction: column;
-                height: 190mm;
-            }
-            .layout-1 .timetable-box {
-                width: 100%;
-                height: 100%;
-            }
-            .layout-1 table { flex: 1; height: 100% !important; }
-            .layout-1 h2.school-title { font-size: 20px; color: #000; margin: 0 0 2px 0; text-align: center; }
-            .layout-1 .print-term-info { text-align: center; font-weight: bold; font-size: 13px; margin-bottom: 3px; color: #000; }
-            .layout-1 h3.main-title { font-size: 15px; color: #000; margin: 0 0 6px 0; text-align: center; }
-            .layout-1 table th, .layout-1 table td { border: 1px solid #000 !important; color: #000 !important; padding: 3px !important; border-radius: 0 !important; font-size: 11px !important; }
-
-            /* Master view (auto height across pages if needed) */
-            .layout-master {
-                display: block;
-                height: auto !important;
-            }
-            .layout-master .timetable-box {
-                height: auto !important;
-                break-inside: auto;
-                page-break-inside: auto;
-                margin-bottom: 6mm;
-            }
-            .layout-master table { height: auto !important; }
-            .layout-master h2.school-title { font-size: 18px; color: #000; margin: 0 0 2px 0; text-align: center; }
-            .layout-master .print-term-info { text-align: center; font-weight: bold; font-size: 12px; margin-bottom: 3px; color: #000; }
-            .layout-master h3.main-title { font-size: 14px; color: #000; margin: 0 0 6px 0; text-align: center; }
-            .layout-master table th, .layout-master table td { border: 1px solid #000 !important; color: #000 !important; padding: 3px 2px !important; border-radius: 0 !important; font-size: 10px !important; }
-
-            /* 2 per A4 Landscape sheet */
-            .layout-2 {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 8mm;
-                align-items: stretch;
-                height: 190mm;
-            }
-            .layout-2 .timetable-box { height: 100%; }
-            .layout-2 table { flex: 1; height: 100% !important; }
-            .layout-2 h2.school-title { font-size: 14px; margin: 0 0 1px 0; text-align: center; color: #000; }
-            .layout-2 .print-term-info { text-align: center; font-weight: bold; font-size: 10px; margin-bottom: 2px; color: #000; }
-            .layout-2 h3.main-title { font-size: 12px; margin: 0 0 4px 0; text-align: center; color: #000; }
-            .layout-2 table th, .layout-2 table td { border: 1px solid #000 !important; color: #000 !important; padding: 2px !important; font-size: 9px !important; border-radius: 0 !important; }
-
-            /* 4 per A4 Landscape sheet */
-            .layout-4 {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                grid-template-rows: 1fr 1fr;
-                gap: 5mm;
-                height: 190mm;
-            }
-            .layout-4 .timetable-box { height: 100%; overflow: hidden; }
-            .layout-4 table { flex: 1; height: 100% !important; }
-            .layout-4 h2.school-title { font-size: 11px; margin: 0 0 1px 0; text-align: center; color: #000; }
-            .layout-4 .print-term-info { text-align: center; font-weight: bold; font-size: 8px; margin-bottom: 1px; color: #000; }
-            .layout-4 h3.main-title { font-size: 9.5px; margin: 0 0 2px 0; text-align: center; color: #000; }
-            .layout-4 table th, .layout-4 table td { border: 1px solid #000 !important; color: #000 !important; padding: 1px !important; font-size: 7.5px !important; border-radius: 0 !important; }
-
-            table {
-                min-width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
                 width: 100% !important;
+                max-width: 100% !important;
+                height: 100% !important;
+                max-height: 100% !important;
+                min-width: 0 !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .timetable-box table {
+                flex: 1 1 auto !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                height: 100% !important;
                 border-collapse: collapse !important;
                 border-spacing: 0 !important;
                 table-layout: fixed !important;
+                margin: 0 !important;
             }
+
             thead { display: table-header-group; }
             tr { break-inside: avoid; page-break-inside: avoid; }
             tr.period-row { height: auto !important; }
             tr.special-row { height: auto !important; }
+
+            /* 1 per A4 Landscape sheet */
+            .layout-1 {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            .layout-1 h2.school-title { font-size: 18px !important; color: #000; margin: 0 0 1px 0 !important; text-align: center; line-height: 1.15; flex-shrink: 0; }
+            .layout-1 .print-term-info { text-align: center; font-weight: bold; font-size: 11.5px !important; margin: 0 0 2px 0 !important; color: #000; line-height: 1.15; flex-shrink: 0; }
+            .layout-1 h3.main-title { font-size: 14px !important; color: #000; margin: 0 0 4px 0 !important; text-align: center; line-height: 1.15; flex-shrink: 0; }
+            .layout-1 table th, .layout-1 table td {
+                border: 1px solid #000 !important;
+                color: #000 !important;
+                padding: 2px !important;
+                border-radius: 0 !important;
+                font-size: 11px !important;
+                overflow: hidden !important;
+            }
+            .layout-1 thead th:first-child, .layout-1 tr.period-row td:first-child {
+                width: 54px !important;
+                min-width: 54px !important;
+                max-width: 54px !important;
+            }
+
+            /* 2 per A4 Landscape sheet (Side-by-Side balanced columns) */
+            .layout-2 {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+                grid-template-rows: minmax(0, 1fr) !important;
+                column-gap: 5mm !important;
+                align-items: stretch !important;
+            }
+            .layout-2 h2.school-title { font-size: 13px !important; margin: 0 0 1px 0 !important; text-align: center; color: #000; line-height: 1.1; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .layout-2 .print-term-info { text-align: center; font-weight: bold; font-size: 9.5px !important; margin: 0 0 1px 0 !important; color: #000; line-height: 1.1; flex-shrink: 0; }
+            .layout-2 h3.main-title { font-size: 11px !important; margin: 0 0 3px 0 !important; text-align: center; color: #000; line-height: 1.1; flex-shrink: 0; }
+            .layout-2 table th, .layout-2 table td {
+                border: 1px solid #000 !important;
+                color: #000 !important;
+                padding: 1.5px !important;
+                font-size: 8.5px !important;
+                border-radius: 0 !important;
+                overflow: hidden !important;
+            }
+            .layout-2 thead th:first-child, .layout-2 tr.period-row td:first-child {
+                width: 42px !important;
+                min-width: 42px !important;
+                max-width: 42px !important;
+                font-size: 8px !important;
+            }
+            .layout-2 thead th:first-child div:last-child,
+            .layout-2 tr.period-row td:first-child div:last-child {
+                font-size: 6.5px !important;
+                line-height: 1.05 !important;
+            }
+
+            /* 4 per A4 Landscape sheet (2x2 balanced grid fitting exact 193mm height) */
+            .layout-4 {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+                grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important;
+                column-gap: 4mm !important;
+                row-gap: 3mm !important;
+                align-items: stretch !important;
+            }
+            .layout-4 h2.school-title { font-size: 10px !important; margin: 0 !important; text-align: center; color: #000; line-height: 1.08; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .layout-4 .print-term-info { text-align: center; font-weight: bold; font-size: 7.5px !important; margin: 0 !important; color: #000; line-height: 1.08; flex-shrink: 0; }
+            .layout-4 h3.main-title { font-size: 8.8px !important; margin: 0 0 1.5px 0 !important; text-align: center; color: #000; line-height: 1.08; flex-shrink: 0; }
+            .layout-4 table th, .layout-4 table td {
+                border: 1px solid #000 !important;
+                color: #000 !important;
+                padding: 0.5px 1px !important;
+                font-size: 7.2px !important;
+                border-radius: 0 !important;
+                overflow: hidden !important;
+            }
+            .layout-4 thead th:first-child, .layout-4 tr.period-row td:first-child {
+                width: 34px !important;
+                min-width: 34px !important;
+                max-width: 34px !important;
+                font-size: 7px !important;
+            }
+            .layout-4 thead th:first-child div:last-child,
+            .layout-4 tr.period-row td:first-child div:last-child {
+                display: none !important;
+            }
 
             /* Remove sticky positioning & shadows in print to prevent grey lines */
             thead th, thead th:first-child, tr.period-row td:first-child {
@@ -455,24 +538,18 @@
                 color: #000 !important;
                 border: 1px solid #000 !important;
             }
-            thead th:first-child, tr.period-row td:first-child {
-                width: 48px !important;
-                min-width: 48px !important;
-                max-width: 48px !important;
-            }
-            .layout-4 thead th:first-child, .layout-4 tr.period-row td:first-child {
-                width: 34px !important;
-                min-width: 34px !important;
-                max-width: 34px !important;
-            }
 
-            /* Clean cells: NO inner card borders, NO 3D effects, larger readable font without clipping or overlap */
+            /* Clean cells: NO inner card borders, NO 3D effects, balanced font without clipping or overlap */
             #printArea td {
                 overflow: hidden !important;
                 vertical-align: middle !important;
             }
+            #printArea td[rowspan="2"] {
+                vertical-align: middle !important;
+                height: 100% !important;
+            }
             .card {
-                padding: 2px 3px !important;
+                padding: 1px 2px !important;
                 margin: 0 !important;
                 box-shadow: none !important;
                 text-shadow: none !important;
@@ -490,16 +567,15 @@
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
-                gap: 1px !important;
+                gap: 0.5px !important;
                 overflow: hidden !important;
                 white-space: normal !important;
                 overflow-wrap: break-word !important;
                 word-wrap: break-word !important;
                 word-break: break-word !important;
-                box-sizing: border-box !important;
                 border-radius: 0 !important;
-                font-size: 13.5px !important;
-                line-height: 1.2 !important;
+                font-size: 12px !important;
+                line-height: 1.15 !important;
             }
             .card::before, .card::after { display: none !important; content: none !important; }
 
@@ -523,13 +599,17 @@
                 background-color: #f3f4f6 !important;
                 background-image: none !important;
                 color: #000000 !important;
+                border-top: 1.5px solid #000000 !important;
+                border-bottom: 1.5px solid #000000 !important;
+                border-left: 1px solid #000000 !important;
+                border-right: 1px solid #000000 !important;
             }
             #printArea:not(.print-colorful) td.blocked-cell {
                 background: #000000 !important;
                 background-color: #000000 !important;
             }
 
-            /* Colorful Print Mode (Optional): Keep subject colors flat (still no 3D glossy gradients/shadows) */
+            /* Colorful Print Mode (Optional): Keep subject colors flat */
             #printArea.print-colorful td[data-print-bg] {
                 background-color: var(--print-bg) !important;
                 background-image: none !important;
@@ -546,69 +626,117 @@
                 white-space: normal !important;
                 overflow-wrap: break-word !important;
                 word-break: break-word !important;
-                overflow: visible !important;
+                overflow: hidden !important;
                 display: block !important;
                 width: 100% !important;
                 font-weight: bold !important;
                 text-align: center;
                 border: none !important;
-                line-height: 1.18 !important;
+                line-height: 1.14 !important;
             }
             .card span {
                 color: #000 !important;
                 border-top: none !important;
                 border: none !important;
-                margin-top: 1px !important;
+                margin-top: 0.5px !important;
                 padding-top: 0 !important;
                 white-space: normal !important;
                 overflow-wrap: break-word !important;
                 word-break: break-word !important;
-                overflow: visible !important;
+                overflow: hidden !important;
                 display: block !important;
                 width: 100% !important;
                 text-align: center;
-                line-height: 1.15 !important;
+                line-height: 1.12 !important;
             }
 
-            /* Layout 1 (1 per A4 page): Large, crisp text */
-            .layout-1 .card { font-size: 14px !important; line-height: 1.2 !important; padding: 3px 4px !important; }
-            .layout-1 .card-subj { font-size: 14.5px !important; }
-            .layout-1 .card span { font-size: 12px !important; }
+            /* Layout 1 (1 per A4 Landscape page): Large, balanced text */
+            .layout-1 .card { font-size: 13.5px !important; line-height: 1.16 !important; padding: 2px 3px !important; }
+            .layout-1 .card-subj { font-size: 14px !important; }
+            .layout-1 .card span { font-size: 11.5px !important; }
 
-            /* Layout Master: Clear, readable text across columns */
-            .layout-master .card { font-size: 11px !important; line-height: 1.15 !important; padding: 2px !important; }
-            .layout-master .card-subj { font-size: 11.5px !important; }
-            .layout-master .card span { font-size: 9.5px !important; }
+            /* Layout 2 (2 per A4 Landscape page): Balanced readable font inside half-sheet */
+            .layout-2 .card { font-size: 10px !important; line-height: 1.12 !important; padding: 1px 2px !important; }
+            .layout-2 .card-subj { font-size: 10.5px !important; }
+            .layout-2 .card span { font-size: 8.8px !important; }
 
-            /* Layout 2 (2 per A4 page): Increased font without clipping or overlap */
-            .layout-2 .card { font-size: 10.5px !important; line-height: 1.15 !important; padding: 2px !important; }
-            .layout-2 .card-subj { font-size: 11px !important; }
-            .layout-2 .card span { font-size: 9.2px !important; }
-
-            /* Layout 4 (4 per A4 page): Increased readable font fitted cleanly inside cell */
-            .layout-4 .card { font-size: 8.5px !important; line-height: 1.1 !important; padding: 1px 2px !important; gap: 0 !important; }
-            .layout-4 .card-subj { font-size: 9px !important; line-height: 1.08 !important; }
-            .layout-4 .card span { font-size: 7.5px !important; margin-top: 0.5px !important; line-height: 1.05 !important; }
+            /* Layout 4 (4 per A4 Landscape page): Compact, sharp font fitted inside quarter-sheet without clipping */
+            .layout-4 .card { font-size: 8px !important; line-height: 1.05 !important; padding: 0.5px 1px !important; gap: 0 !important; }
+            .layout-4 .card-subj { font-size: 8.4px !important; line-height: 1.04 !important; }
+            .layout-4 .card span { font-size: 7px !important; margin-top: 0 !important; line-height: 1.02 !important; }
 
             td.cell-empty { background-color: #ffffff !important; border: 1px solid #000 !important; }
             td.blocked-cell { background-color: #000000 !important; background: #000000 !important; border: 1px solid #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
             .unassigned-tray { display: none !important; }
 
-            .interval { background: #d1d5db !important; color: #000 !important; border: 1px solid #000 !important; letter-spacing: normal; text-transform: none; padding: 2px !important; }
-            .attendance-row { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #000 !important; padding: 2px !important; }
-            .day-header { background: #d1d5db !important; color: #000 !important; border: 1px solid #000 !important; padding: 3px !important; }
+            #printArea tr.special-row td.interval,
+            #printArea td.interval,
+            .interval {
+                background: #d1d5db !important;
+                background-color: #d1d5db !important;
+                color: #000 !important;
+                font-weight: bold !important;
+                text-align: center !important;
+                border-top: 1.5px solid #000 !important;
+                border-bottom: 1.5px solid #000 !important;
+                border-left: 1px solid #000 !important;
+                border-right: 1px solid #000 !important;
+                letter-spacing: normal;
+                text-transform: none;
+                padding: 2px !important;
+                font-size: 9.5px !important;
+                overflow: visible !important;
+            }
+            #printArea tr.special-row td.attendance-row,
+            #printArea td.attendance-row,
+            .attendance-row {
+                background: #e2e8f0 !important;
+                background-color: #e2e8f0 !important;
+                color: #000 !important;
+                font-weight: bold !important;
+                text-align: center !important;
+                border-top: 1.5px solid #000 !important;
+                border-bottom: 1.5px solid #000 !important;
+                border-left: 1px solid #000 !important;
+                border-right: 1px solid #000 !important;
+                padding: 2px !important;
+                font-size: 9px !important;
+                overflow: visible !important;
+            }
+            #printArea tr.special-row td.day-header,
+            #printArea td.day-header,
+            .day-header {
+                background: #d1d5db !important;
+                background-color: #d1d5db !important;
+                color: #000 !important;
+                font-weight: bold !important;
+                text-align: center !important;
+                border-top: 1.5px solid #000 !important;
+                border-bottom: 1.5px solid #000 !important;
+                border-left: 1px solid #000 !important;
+                border-right: 1px solid #000 !important;
+                padding: 2px !important;
+                overflow: visible !important;
+            }
 
-            .print-footer { text-align: center; font-size: 9px; font-weight: bold; color: #000; margin-top: 3px; border-top: 1px solid #000; padding-top: 2px; }
-            .layout-4 .print-footer { font-size: 7px; margin-top: 2px; padding-top: 1px; }
+            .layout-2 .interval, .layout-2 .attendance-row { padding: 1px !important; font-size: 7.5px !important; }
+            .layout-4 .interval, .layout-4 .attendance-row { padding: 0.5px !important; font-size: 6.5px !important; line-height: 1.05 !important; }
+
+            .print-footer { text-align: center; font-size: 8.5px !important; font-weight: bold; color: #000; margin-top: 2px !important; border-top: 1px solid #000; padding-top: 1.5px !important; flex-shrink: 0; line-height: 1.1; }
+            .layout-2 .print-footer { font-size: 7.5px !important; margin-top: 1.5px !important; padding-top: 1px !important; }
+            .layout-4 .print-footer { font-size: 6.5px !important; margin-top: 1px !important; padding-top: 1px !important; }
             .print-footer span { color: #059669 !important; }
 
-            /* Summary Print Table (fits all 5 days cleanly on A4 landscape) */
+            /* Summary Print Table (fits cleanly in A4 landscape) */
             .layout-summary {
-                display: block;
+                display: block !important;
                 height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
             }
             .layout-summary .timetable-box {
                 height: auto !important;
+                max-height: none !important;
                 break-inside: auto;
                 page-break-inside: auto;
             }
@@ -5407,10 +5535,12 @@
             try { updateUnlockAllCardsBtn(); } catch(e) {}
         }
 
-        function getPrintCellHTML(cellData, d, p, c, colspan=1) {
+        function getPrintCellHTML(cellData, d, p, c, colspan=1, rowspan=1) {
             let colStr = colspan > 1 ? ` colspan="${colspan}"` : "";
+            let rowStr = rowspan > 1 ? ` rowspan="${rowspan}"` : "";
+            let spanStr = colStr + rowStr;
             if(!generatedTimetable || !generatedTimetable[d] || !generatedTimetable[d][p] || typeof generatedTimetable[d][p][c] === 'undefined') {
-                return `<td class="cell-empty"${colStr}></td>`;
+                return `<td class="cell-empty"${spanStr}></td>`;
             }
             let relief = reliefAssignments.find(r => r.day === d && r.period === p && r.grade === c);
             let relBadge = currentLang === 'si' ? 'සහන' : (currentLang === 'ta' ? 'மாற்று' : 'Relief');
@@ -5418,23 +5548,23 @@
             if (cellData) {
                 if (relief) {
                     let subInfo = cellData.subject ? `${cellData.subject} - ` : '';
-                    return `<td${colStr} data-print-bg="1" style="--print-bg:#f5f3ff;"><div class="card relief-card"><span class="card-subj">${relief.reliefTeacher}</span><span class="relief-text">(${subInfo}${relBadge})</span></div></td>`;
+                    return `<td${spanStr} data-print-bg="1" style="--print-bg:#f5f3ff;"><div class="card relief-card"><span class="card-subj">${relief.reliefTeacher}</span><span class="relief-text">(${subInfo}${relBadge})</span></div></td>`;
                 } else {
                     let isTeacherAbsent = false;
                     if(cellData.teacher) {
                         cellData.teacher.split(',').forEach(tea => { if(isTeacherAbsentOnDay(tea.trim(), d)) isTeacherAbsent = true; });
                     }
                     if (isTeacherAbsent) {
-                        return `<td class="cell-empty"${colStr}></td>`;
+                        return `<td class="cell-empty"${spanStr}></td>`;
                     }
                     let color = getSubjectColor(cellData.subject || '');
-                    return `<td${colStr} data-print-bg="1" style="--print-bg:${color};"><div class="card" data-print-bg="1" style="--print-bg:${color};"><span class="card-subj">${cellData.subject || '-'}</span><span>(${cellData.teacher || '-'})</span></div></td>`;
+                    return `<td${spanStr} data-print-bg="1" style="--print-bg:${color};"><div class="card" data-print-bg="1" style="--print-bg:${color};"><span class="card-subj">${cellData.subject || '-'}</span><span>(${cellData.teacher || '-'})</span></div></td>`;
                 }
             } else {
                 if (relief) {
-                    return `<td${colStr} data-print-bg="1" style="--print-bg:#f5f3ff;"><div class="card relief-card"><span class="card-subj">${relief.reliefTeacher}</span><span class="relief-text">(${relBadge})</span></div></td>`;
+                    return `<td${spanStr} data-print-bg="1" style="--print-bg:#f5f3ff;"><div class="card relief-card"><span class="card-subj">${relief.reliefTeacher}</span><span class="relief-text">(${relBadge})</span></div></td>`;
                 }
-                return `<td class="cell-empty"${colStr}></td>`;
+                return `<td class="cell-empty"${spanStr}></td>`;
             }
         }
 
@@ -5507,6 +5637,7 @@
                 let colSpan = classes.length + 1;
                 days.forEach(d => {
                     let maxPD = getMaxPeriods(d);
+                    let skipMaster = {};
                     let tbl = `<div class="print-page layout-1"><div class="timetable-box">`;
                     tbl += `<h2 class="school-title">${schoolName}</h2>${termHtml}<h3 class="main-title">${t('v_all')} - ${getDayName(d)}</h3>`;
                     tbl += `<table><thead><tr><th>${t('per_txt')}</th>` + classes.map(c => `<th>${c}</th>`).join('') + `</tr></thead><tbody>`;
@@ -5517,11 +5648,14 @@
                         } else {
                             for (let i = 0; i < classes.length; i++) {
                                 let c = classes[i];
+                                if (skipMaster[`${p}_${c}`]) continue;
                                 let cell = generatedTimetable[d] && generatedTimetable[d][p] ? generatedTimetable[d][p][c] : null;
                                 let span = 1;
                                 if (cell && cell.subject) {
                                     while (i + 1 < classes.length) {
-                                        let nCell = generatedTimetable[d][p][classes[i+1]];
+                                        let nextC = classes[i + 1];
+                                        if (skipMaster[`${p}_${nextC}`]) break;
+                                        let nCell = generatedTimetable[d][p][nextC];
                                         if (nCell && nCell.subject === cell.subject && nCell.teacher === cell.teacher) {
                                             span++;
                                             i++;
@@ -5530,7 +5664,32 @@
                                         }
                                     }
                                 }
-                                tbl += getPrintCellHTML(cell, d, p, c, span);
+                                // Check if this exact block is a 2-period consecutive double (not crossing registration p===1 or interval p===intervalPos)
+                                let rSpan = 1;
+                                if (cell && cell.subject && p < maxPD && p !== 1 && p !== intervalPos) {
+                                    let relNow = reliefAssignments.find(r => r.day === d && r.period === p && r.grade === c);
+                                    let relNext = reliefAssignments.find(r => r.day === d && r.period === (p + 1) && r.grade === c);
+                                    let isAbsNow = cell.teacher && cell.teacher.split(',').some(tx => isTeacherAbsentOnDay(tx.trim(), d));
+                                    if (!relNow && !relNext && !isAbsNow) {
+                                        let allColsMatchNext = true;
+                                        for (let k = i - span + 1; k <= i; k++) {
+                                            let colC = classes[k];
+                                            let nextRowCell = generatedTimetable[d][p + 1] ? generatedTimetable[d][p + 1][colC] : null;
+                                            let colRelNext = reliefAssignments.find(r => r.day === d && r.period === (p + 1) && r.grade === colC);
+                                            if (!nextRowCell || colRelNext || nextRowCell.subject !== cell.subject || nextRowCell.teacher !== cell.teacher) {
+                                                allColsMatchNext = false;
+                                                break;
+                                            }
+                                        }
+                                        if (allColsMatchNext) {
+                                            rSpan = 2;
+                                            for (let k = i - span + 1; k <= i; k++) {
+                                                skipMaster[`${p + 1}_${classes[k]}`] = true;
+                                            }
+                                        }
+                                    }
+                                }
+                                tbl += getPrintCellHTML(cell, d, p, c, span, rSpan);
                             }
                         }
                         tbl += `</tr>`;
@@ -5545,17 +5704,31 @@
                 if (type === 'classes') {
                     let colSpan = days.length + 1;
                     classes.forEach(c => {
+                        let skipClassCell = {};
                         let tbl = `<div class="timetable-box"><h2 class="school-title">${schoolName}</h2>${termHtml}<h3 class="main-title">${formatClassTimetableTitle(c)}</h3>`;
                         tbl += `<table><thead><tr><th>${t('per_txt')}</th>` + days.map(d=>`<th>${getDayName(d)}</th>`).join('') + `</tr></thead><tbody>`;
                         for(let p=1; p<=weekMax; p++) {
                             tbl += `<tr class="period-row"><td><div style="font-weight:bold;">${t('period_short')} ${p}</div><div style="font-size:8px; font-weight:normal;">${periodTimes[p] || ""}</div></td>`;
                             days.forEach(d => {
+                                if (skipClassCell[`${d}_${p}`]) return;
                                 let maxPD = getMaxPeriods(d);
                                 if(p > maxPD) {
                                     tbl += `<td class="blocked-cell"></td>`;
                                 } else {
                                     let cell = generatedTimetable[d] && generatedTimetable[d][p] ? generatedTimetable[d][p][c] : null;
-                                    tbl += getPrintCellHTML(cell, d, p, c);
+                                    let rSpan = 1;
+                                    // Merge 2 consecutive periods ONLY when same subject & teacher, no relief/absence, and NOT separated by Registration (p===1) or Interval (p===intervalPos)
+                                    if (cell && cell.subject && p < maxPD && p !== 1 && p !== intervalPos) {
+                                        let nextCell = generatedTimetable[d][p + 1] ? generatedTimetable[d][p + 1][c] : null;
+                                        let rel1 = reliefAssignments.find(r => r.day === d && r.period === p && r.grade === c);
+                                        let rel2 = reliefAssignments.find(r => r.day === d && r.period === (p + 1) && r.grade === c);
+                                        let isAbs = cell.teacher && cell.teacher.split(',').some(tx => isTeacherAbsentOnDay(tx.trim(), d));
+                                        if (nextCell && !rel1 && !rel2 && !isAbs && nextCell.subject === cell.subject && nextCell.teacher === cell.teacher) {
+                                            rSpan = 2;
+                                            skipClassCell[`${d}_${p + 1}`] = true;
+                                        }
+                                    }
+                                    tbl += getPrintCellHTML(cell, d, p, c, 1, rSpan);
                                 }
                             });
                             tbl += `</tr>`;
@@ -5572,27 +5745,27 @@
 
                     let colSpan = days.length + 1;
                     allTeachers.forEach(tea => {
-                        let tbl = `<div class="timetable-box"><h2 class="school-title">${schoolName}</h2>${termHtml}<h3 class="main-title">${tea} ${t('tea_tt')}</h3>`;
-                        tbl += `<table><thead><tr><th>${t('per_txt')}</th>` + days.map(d=>`<th>${getDayName(d)}</th>`).join('') + `</tr></thead><tbody>`;
-                        for(let p=1; p<=weekMax; p++) {
-                            tbl += `<tr class="period-row"><td><div style="font-weight:bold;">${t('period_short')} ${p}</div><div style="font-size:8px; font-weight:normal;">${periodTimes[p] || ""}</div></td>`;
-                            days.forEach(d => {
-                                let assignedClasses = []; let assignedSubject = ""; let color = "#ffffff";
-                                let isRelief = false; let relGrade = "";
-                                
-                                let maxPD = getMaxPeriods(d);
-                                if(p > maxPD) {
-                                    tbl += `<td class="blocked-cell"></td>`;
-                                    return;
-                                }
+                        let skipTeaCell = {};
+                        // Precompute each (day, period) slot for this teacher so we can cleanly detect 2-period consecutive blocks
+                        let teaGrid = {};
+                        days.forEach(d => {
+                            teaGrid[d] = {};
+                            let maxPD = getMaxPeriods(d);
+                            for (let p = 1; p <= maxPD; p++) {
+                                let assignedClasses = [];
+                                let assignedSubject = "";
+                                let color = "#ffffff";
+                                let isRelief = false;
+                                let relGrade = "";
+
                                 if (!isTeacherAbsentOnDay(tea, d)) {
                                     classes.forEach(c => {
                                         let cell = generatedTimetable[d] && generatedTimetable[d][p] ? generatedTimetable[d][p][c] : null;
-                                        if(cell && cell.teacher) {
+                                        if (cell && cell.teacher) {
                                             let cellTeachers = cell.teacher.split(',').map(x => x.trim());
-                                            if(cellTeachers.includes(tea)) {
-                                                assignedClasses.push(c); 
-                                                assignedSubject = cell.subject || ''; 
+                                            if (cellTeachers.includes(tea)) {
+                                                assignedClasses.push(c);
+                                                assignedSubject = cell.subject || '';
                                                 color = getSubjectColor(cell.subject || '');
                                             }
                                         }
@@ -5600,21 +5773,55 @@
                                 }
 
                                 let relief = reliefAssignments.find(r => r.day === d && r.period === p && r.reliefTeacher === tea);
-                                if(relief) {
+                                if (relief) {
                                     relGrade = relief.grade;
                                     let baseCell = generatedTimetable[d] && generatedTimetable[d][p] ? generatedTimetable[d][p][relief.grade] : null;
                                     assignedSubject = baseCell ? (baseCell.subject || '') : "";
                                     isRelief = true;
                                 }
 
-                                if(isRelief) {
+                                teaGrid[d][p] = {
+                                    isRelief,
+                                    relGrade,
+                                    assignedClasses,
+                                    classesKey: assignedClasses.join(','),
+                                    assignedSubject,
+                                    color
+                                };
+                            }
+                        });
+
+                        let tbl = `<div class="timetable-box"><h2 class="school-title">${schoolName}</h2>${termHtml}<h3 class="main-title">${tea} ${t('tea_tt')}</h3>`;
+                        tbl += `<table><thead><tr><th>${t('per_txt')}</th>` + days.map(d=>`<th>${getDayName(d)}</th>`).join('') + `</tr></thead><tbody>`;
+                        for(let p=1; p<=weekMax; p++) {
+                            tbl += `<tr class="period-row"><td><div style="font-weight:bold;">${t('period_short')} ${p}</div><div style="font-size:8px; font-weight:normal;">${periodTimes[p] || ""}</div></td>`;
+                            days.forEach(d => {
+                                if (skipTeaCell[`${d}_${p}`]) return;
+                                let maxPD = getMaxPeriods(d);
+                                if(p > maxPD) {
+                                    tbl += `<td class="blocked-cell"></td>`;
+                                    return;
+                                }
+                                let slot = teaGrid[d][p];
+                                let rSpan = 1;
+                                // Merge 2 consecutive periods ONLY when same subject & same classes, not relief, and NOT separated by Registration (p===1) or Interval (p===intervalPos)
+                                if (!slot.isRelief && slot.assignedClasses.length > 0 && p < maxPD && p !== 1 && p !== intervalPos) {
+                                    let nextSlot = teaGrid[d][p + 1];
+                                    if (nextSlot && !nextSlot.isRelief && nextSlot.assignedSubject === slot.assignedSubject && nextSlot.classesKey === slot.classesKey) {
+                                        rSpan = 2;
+                                        skipTeaCell[`${d}_${p + 1}`] = true;
+                                    }
+                                }
+                                let rowSpanAttr = rSpan > 1 ? ` rowspan="${rSpan}"` : "";
+
+                                if(slot.isRelief) {
                                     let relLabel = currentLang === 'si' ? 'සහන කාලච්ඡේදය' : (currentLang === 'ta' ? 'மாற்றுப் பாடம்' : 'Relief Period');
-                                    let relGradeLabel = formatGradeLabel(relGrade);
-                                    let subText = assignedSubject ? `${assignedSubject} - ${relGradeLabel}` : relGradeLabel;
-                                    tbl += `<td data-print-bg="1" style="--print-bg:#fef2f2;"><div class="card relief-card"><span class="card-subj">${relLabel}</span><span class="relief-text">${subText}</span></div></td>`;
-                                } else if(assignedClasses.length > 0) {
-                                    let formattedGrades = assignedClasses.map(gc => formatGradeLabel(gc)).join(', ');
-                                    tbl += `<td data-print-bg="1" style="--print-bg:${color};"><div class="card" data-print-bg="1" style="--print-bg:${color};"><span class="card-subj">${assignedSubject}</span><span>${formattedGrades}</span></div></td>`;
+                                    let relGradeLabel = formatGradeLabel(slot.relGrade);
+                                    let subText = slot.assignedSubject ? `${slot.assignedSubject} - ${relGradeLabel}` : relGradeLabel;
+                                    tbl += `<td${rowSpanAttr} data-print-bg="1" style="--print-bg:#fef2f2;"><div class="card relief-card"><span class="card-subj">${relLabel}</span><span class="relief-text">${subText}</span></div></td>`;
+                                } else if(slot.assignedClasses.length > 0) {
+                                    let formattedGrades = slot.assignedClasses.map(gc => formatGradeLabel(gc)).join(', ');
+                                    tbl += `<td${rowSpanAttr} data-print-bg="1" style="--print-bg:${slot.color};"><div class="card" data-print-bg="1" style="--print-bg:${slot.color};"><span class="card-subj">${slot.assignedSubject}</span><span>${formattedGrades}</span></div></td>`;
                                 } else {
                                     tbl += `<td class="cell-empty"></td>`;
                                 }

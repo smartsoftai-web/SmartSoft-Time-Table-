@@ -466,9 +466,13 @@
                 max-width: 34px !important;
             }
 
-            /* Clean cells: NO inner card borders, NO 3D effects, and Plain Text by default */
+            /* Clean cells: NO inner card borders, NO 3D effects, larger readable font without clipping or overlap */
+            #printArea td {
+                overflow: hidden !important;
+                vertical-align: middle !important;
+            }
             .card {
-                padding: 2px !important;
+                padding: 2px 3px !important;
                 margin: 0 !important;
                 box-shadow: none !important;
                 text-shadow: none !important;
@@ -478,16 +482,24 @@
                 border: none !important;
                 outline: none !important;
                 color: #000 !important;
+                width: 100% !important;
+                max-width: 100% !important;
                 height: 100% !important;
                 min-height: 0 !important;
                 display: flex !important;
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
-                overflow: visible !important;
+                gap: 1px !important;
+                overflow: hidden !important;
                 white-space: normal !important;
+                overflow-wrap: break-word !important;
                 word-wrap: break-word !important;
+                word-break: break-word !important;
+                box-sizing: border-box !important;
                 border-radius: 0 !important;
+                font-size: 13.5px !important;
+                line-height: 1.2 !important;
             }
             .card::before, .card::after { display: none !important; content: none !important; }
 
@@ -532,27 +544,51 @@
             }
             .card-subj {
                 white-space: normal !important;
+                overflow-wrap: break-word !important;
+                word-break: break-word !important;
                 overflow: visible !important;
                 display: block !important;
+                width: 100% !important;
                 font-weight: bold !important;
                 text-align: center;
                 border: none !important;
+                line-height: 1.18 !important;
             }
             .card span {
                 color: #000 !important;
                 border-top: none !important;
                 border: none !important;
-                margin-top: 1px;
+                margin-top: 1px !important;
                 padding-top: 0 !important;
                 white-space: normal !important;
+                overflow-wrap: break-word !important;
+                word-break: break-word !important;
                 overflow: visible !important;
+                display: block !important;
+                width: 100% !important;
                 text-align: center;
+                line-height: 1.15 !important;
             }
 
-            .layout-2 .card { font-size: 8.5px !important; line-height: 1.1 !important; }
-            .layout-2 .card span { font-size: 7.5px !important; }
-            .layout-4 .card { font-size: 7px !important; line-height: 1.05 !important; padding: 1px !important; }
-            .layout-4 .card span { font-size: 6px !important; }
+            /* Layout 1 (1 per A4 page): Large, crisp text */
+            .layout-1 .card { font-size: 14px !important; line-height: 1.2 !important; padding: 3px 4px !important; }
+            .layout-1 .card-subj { font-size: 14.5px !important; }
+            .layout-1 .card span { font-size: 12px !important; }
+
+            /* Layout Master: Clear, readable text across columns */
+            .layout-master .card { font-size: 11px !important; line-height: 1.15 !important; padding: 2px !important; }
+            .layout-master .card-subj { font-size: 11.5px !important; }
+            .layout-master .card span { font-size: 9.5px !important; }
+
+            /* Layout 2 (2 per A4 page): Increased font without clipping or overlap */
+            .layout-2 .card { font-size: 10.5px !important; line-height: 1.15 !important; padding: 2px !important; }
+            .layout-2 .card-subj { font-size: 11px !important; }
+            .layout-2 .card span { font-size: 9.2px !important; }
+
+            /* Layout 4 (4 per A4 page): Increased readable font fitted cleanly inside cell */
+            .layout-4 .card { font-size: 8.5px !important; line-height: 1.1 !important; padding: 1px 2px !important; gap: 0 !important; }
+            .layout-4 .card-subj { font-size: 9px !important; line-height: 1.08 !important; }
+            .layout-4 .card span { font-size: 7.5px !important; margin-top: 0.5px !important; line-height: 1.05 !important; }
 
             td.cell-empty { background-color: #ffffff !important; border: 1px solid #000 !important; }
             td.blocked-cell { background-color: #000000 !important; background: #000000 !important; border: 1px solid #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -1011,7 +1047,7 @@
                                 <option value="13">13</option>
                                 <option value="custom" data-i18n="opt_custom">✏️ වෙනත්...</option>
                             </select>
-                            <select id="inSectionSelect" style="flex:1; font-weight:bold; color:#047857;">
+                            <select id="inSectionSelect" onchange="toggleCustomClassInput()" style="flex:1; font-weight:bold; color:#047857;">
                                 <option value="" data-i18n="opt_sec_none">- (තනි)</option>
                                 <option value="A">A</option>
                                 <option value="B">B</option>
@@ -1020,6 +1056,10 @@
                                 <option value="E">E</option>
                                 <option value="F">F</option>
                                 <option value="G">G</option>
+                                <option value="H">H</option>
+                                <option value="I">I</option>
+                                <option value="J">J</option>
+                                <option value="custom" data-i18n="opt_custom">✏️ වෙනත්...</option>
                             </select>
                         </div>
                         <input type="text" id="inClass" data-i18n-ph="grd_ph" placeholder="උදා: 12-කලා, 13-විද්‍යා" style="display:none;" onkeydown="if(event.key==='Enter') addMasterClassMain()">
@@ -1330,6 +1370,25 @@
         let currentLang = localStorage.getItem('smartSoftLang') || 'si';
 
         function t(key) { return langDict[currentLang][key] || key; }
+
+        function formatGradeLabel(g) {
+            if (!g) return '';
+            if (currentLang === 'en' || currentLang === 'ta') {
+                return `${t('grd_txt')} ${g}`;
+            }
+            return `${g} ${t('grd_txt')}`;
+        }
+
+        function formatClassTimetableTitle(g) {
+            if (!g) return '';
+            if (currentLang === 'en') {
+                return `Grade ${g} ${t('cls_tt')}`;
+            }
+            if (currentLang === 'ta') {
+                return `தரம் ${g} ${t('cls_tt')}`;
+            }
+            return `${g} ${t('cls_tt')}`;
+        }
 
         function getLocalizedHonorific(honVal) {
             if (honVal === 'මහත්මිය' || honVal === 'mrs') return t('hon_mrs');
@@ -1817,7 +1876,7 @@
 
                 html += `<div class="rule-item" style="justify-content:space-between; padding:8px; border-color:#fbcfe8; background:#fdf2f8; gap:8px;">
                             <div style="line-height:1.3;">
-                                <span style="font-weight:bold; color:#be185d; font-size:13px;">${c} ${t('grd_txt')}</span><br>
+                                <span style="font-weight:bold; color:#be185d; font-size:13px;">${formatGradeLabel(c)}</span><br>
                                 <span style="font-size:10.5px; color:#374151; font-weight:bold;">${t('lbl_subj_short')} <span style="color:#1d4ed8;">${ctSubject}</span></span>
                             </div>
                             <div style="display:flex; gap:5px; align-items:center;">
@@ -1968,7 +2027,7 @@
             document.getElementById('teacherSummary').innerHTML = tHtml || `<span style='font-size:11px;color:gray;'>${t('alert_no_data')}</span>`;
 
             let cHtml = "";
-            for(let c in classSum) { cHtml += `<div class="rule-item"><span>${c} ${t('grd_txt')}</span> <b>${classSum[c]} ${t('per_txt')}</b></div>`; }
+            for(let c in classSum) { cHtml += `<div class="rule-item"><span>${formatGradeLabel(c)}</span> <b>${classSum[c]} ${t('per_txt')}</b></div>`; }
             document.getElementById('classSummary').innerHTML = cHtml || `<span style='font-size:11px;color:gray;'>${t('alert_no_data')}</span>`;
         }
         
@@ -2085,7 +2144,7 @@
                                 let doneLabel = currentLang === 'si' ? `✔️ සහන යොදා ඇත (${relief.reliefTeacher})` : (currentLang === 'ta' ? `✔️ ஒதுக்கப்பட்டது (${relief.reliefTeacher})` : `✔️ Assigned (${relief.reliefTeacher})`);
                                 html += `<div class="rule-item" style="border-color:#d1d5db; background:#f3f4f6; padding:4px; opacity:0.6; pointer-events:none; user-select:none;">
                                     <div style="line-height:1.2;">
-                                        <span style="color:#6b7280; font-size:11px; text-decoration:line-through;"><b>${t('period_short')}${p} - ${c} ${t('grd_txt')}</b></span>
+                                        <span style="color:#6b7280; font-size:11px; text-decoration:line-through;"><b>${t('period_short')}${p} - ${formatGradeLabel(c)}</b></span>
                                         <span style="color:#059669; font-size:10px; font-weight:bold; margin-left:4px;">${doneLabel}</span><br>
                                         <span style="font-size:9px; color:#9ca3af;">${cell.subject} (${tea})</span>
                                     </div>
@@ -2094,7 +2153,7 @@
                             } else {
                                 html += `<div class="rule-item" style="border-color:#fca5a5; background:#fff; padding:4px;">
                                     <div style="line-height:1.2;">
-                                        <span style="color:#b91c1c; font-size:11px;"><b>${t('period_short')}${p} - ${c} ${t('grd_txt')}</b></span><br>
+                                        <span style="color:#b91c1c; font-size:11px;"><b>${t('period_short')}${p} - ${formatGradeLabel(c)}</b></span><br>
                                         <span style="font-size:9px; color:gray;">${cell.subject} (${tea})</span>
                                     </div>
                                     <button class="btn-small" style="width:auto; padding:4px 6px; background:#ef4444; border-color:#dc2626;" onclick="setupManualRelief('${d}', ${p}, '${c}')">+</button>
@@ -2262,7 +2321,7 @@
 
                         listHtml += `<div class="rule-item" style="background:#ffffff; border-color:#ddd6fe; padding:5px 7px; margin-bottom:4px; align-items:center;">
                             <div style="line-height:1.35; flex:1; min-width:0; padding-right:6px;">
-                                <div><span style="background:#7c3aed; color:#fff; padding:1px 5px; border-radius:3px; font-size:10px; font-weight:bold;">#${idx + 1}</span> <b style="color:#1e3a8a; font-size:12px;">${item.name}</b> <span style="font-size:10.5px; color:#6d28d9; font-weight:bold;">(${pLabel})</span>${item.teachesClass ? `<span style="background:#dcfce7; color:#15803d; border:1px solid #86efac; padding:0 4px; border-radius:3px; font-size:9.5px; font-weight:bold; margin-left:4px;">⭐ ${c} ${t('grd_txt')}</span>` : ''}</div>
+                                <div><span style="background:#7c3aed; color:#fff; padding:1px 5px; border-radius:3px; font-size:10px; font-weight:bold;">#${idx + 1}</span> <b style="color:#1e3a8a; font-size:12px;">${item.name}</b> <span style="font-size:10.5px; color:#6d28d9; font-weight:bold;">(${pLabel})</span>${item.teachesClass ? `<span style="background:#dcfce7; color:#15803d; border:1px solid #86efac; padding:0 4px; border-radius:3px; font-size:9.5px; font-weight:bold; margin-left:4px;">⭐ ${formatGradeLabel(c)}</span>` : ''}</div>
                                 <div style="font-size:10.5px; color:#047857;">🕒 ${freeCountLabel}</div>
                                 <div style="font-size:10.5px; color:#374151;">📚 ${t('lbl_subj_short')} <b>${item.subjects}</b></div>
                             </div>
@@ -2445,7 +2504,7 @@
             reliefAssignments.forEach(r => {
                 html += `<div class="rule-item" style="background:#f5f3ff; border-color:#ddd6fe; display:block;">
                             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-                                <div><b>${getDayName(r.day)} | ${t('period_short')} ${r.period} | ${r.grade} ${t('grd_txt')}</b><br>
+                                <div><b>${getDayName(r.day)} | ${t('period_short')} ${r.period} | ${formatGradeLabel(r.grade)}</b><br>
                                 <span style="color:#7c3aed; font-weight:bold;">${r.reliefTeacher}</span></div>
                                 <button class="btn-wa" onclick="sendWhatsApp('${r.reliefTeacher}', '${r.day}', ${r.period}, '${r.grade}')">📱 WA</button>
                                 <button class="btn-delete" onclick="deleteRelief('${r.day}', ${r.period}, '${r.grade}')">X</button>
@@ -2514,7 +2573,7 @@
                     let ctName = classTeacherMap[c] ? ` <span style="font-size:9px; color:#be185d;">(👑 ${classTeacherMap[c]})</span>` : '';
                     let safeC = JSON.stringify(c).replace(/"/g, '&quot;');
                     cHtml += `<div class="rule-item" style="padding:4px 6px;">
-                        <span><b style="color:#1e40af;">${c}</b> ${t('grd_txt')}${ctName}</span>
+                        <span><b style="color:#1e40af;">${formatGradeLabel(c)}</b>${ctName}</span>
                         <div style="display:flex; gap:4px;">
                             <button class="btn-small" style="background:#f59e0b; border-color:#d97706; width:auto; padding:2px 6px; font-size:10px;" onclick="editItem('class', ${safeC})" title="Edit">✏️</button>
                             <button class="btn-delete" style="padding:2px 6px;" onclick="deleteItem('class', ${safeC})" title="Delete">❌</button>
@@ -2574,7 +2633,7 @@
 
         function renderDataModal() {
             let cHtml = '';
-            classes.forEach(c => cHtml += `<div class="rule-item"><span>${c} ${t('grd_txt')}</span><div><button class="btn-small" style="background:#f59e0b;" onclick="editItem('class', '${c}')">✏️</button> <button class="btn-delete" onclick="deleteItem('class', '${c}')">❌</button></div></div>`);
+            classes.forEach(c => cHtml += `<div class="rule-item"><span>${formatGradeLabel(c)}</span><div><button class="btn-small" style="background:#f59e0b;" onclick="editItem('class', '${c}')">✏️</button> <button class="btn-delete" onclick="deleteItem('class', '${c}')">❌</button></div></div>`);
             document.getElementById('modalClasses').innerHTML = cHtml || `<span style='font-size:11px;color:gray;'>${t('alert_no_data')}</span>`;
             
             let tHtml = '';
@@ -2890,10 +2949,21 @@
             let sSel = document.getElementById('inSectionSelect');
             let inp = document.getElementById('inClass');
             if (!gSel || !inp) return;
-            let isCustom = gSel.value === 'custom';
-            inp.style.display = isCustom ? 'block' : 'none';
-            if (sSel) sSel.style.display = isCustom ? 'none' : 'block';
-            if (isCustom) inp.focus();
+            let isGradeCustom = gSel.value === 'custom';
+            let isSecCustom = !isGradeCustom && sSel && sSel.value === 'custom';
+            if (sSel) sSel.style.display = isGradeCustom ? 'none' : 'block';
+            if (isGradeCustom || isSecCustom) {
+                inp.style.display = 'block';
+                if (isSecCustom) {
+                    inp.placeholder = currentLang === 'si' ? `උදා: ${gSel.value}-K, ${gSel.value}-විද්‍යා` : (currentLang === 'ta' ? `உ-ம்: ${gSel.value}-K` : `e.g., ${gSel.value}-K`);
+                } else {
+                    inp.placeholder = t('grd_ph');
+                }
+                inp.focus();
+            } else {
+                inp.style.display = 'none';
+                inp.placeholder = t('grd_ph');
+            }
         }
 
         function toggleCustomSubjectInput() {
@@ -2913,7 +2983,14 @@
             if (gSel && gSel.value !== 'custom') {
                 let grd = gSel.value;
                 let sec = sSel ? sSel.value : "";
-                c = sec ? `${grd}-${sec}` : grd;
+                if (sec === 'custom') {
+                    let customVal = inp ? inp.value.trim() : "";
+                    if (customVal) {
+                        c = customVal.startsWith(grd + '-') || customVal === grd ? customVal : `${grd}-${customVal}`;
+                    }
+                } else {
+                    c = sec ? `${grd}-${sec}` : grd;
+                }
             } else if (inp) {
                 c = inp.value.trim();
             }
@@ -2922,9 +2999,9 @@
                 classes.push(c); initEmptyTimetable(); saveData(); initDropdowns(); renderBasicDataLists(); try { renderTable(); }catch(e){} 
             }
             if (inp) inp.value = "";
-            // Auto-advance section A -> B -> C ... -> G for fast multi-class entry
-            if (gSel && gSel.value !== 'custom' && sSel && sSel.value) {
-                const secs = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+            // Auto-advance section A -> B -> C ... -> J for fast multi-class entry
+            if (gSel && gSel.value !== 'custom' && sSel && sSel.value && sSel.value !== 'custom') {
+                const secs = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
                 let idx = secs.indexOf(sSel.value);
                 if (idx >= 0 && idx < secs.length - 1) sSel.value = secs[idx + 1];
             }
@@ -2991,7 +3068,7 @@
             populateStandardSubjectsDropdown();
             let tHtml = `<option value="">-- ${t('lbl_tea').replace(':','')} --</option>` + masterTeachers.map(tea => `<option value="${tea}">${tea}</option>`).join('');
             let sHtml = `<option value="">-- ${t('lbl_sub').replace(':','')} --</option>` + masterSubjects.map(s => `<option value="${s}">${s}</option>`).join('');
-            let cHtml = classes.map(c => `<option value="${c}">${c} ${t('grd_txt')}</option>`).join('');
+            let cHtml = classes.map(c => `<option value="${c}">${formatGradeLabel(c)}</option>`).join('');
             let dHtml = days.map(d => `<option value="${d}">${getDayName(d)}</option>`).join('');
             
             let multiHtml = "";
@@ -4014,13 +4091,13 @@
                 classes.forEach((c, ci) => {
                     let assigned = classLoad[ci];
                     if (assigned > weeklyCapacity) {
-                        reasons.push(`📚 <b>${c} ${t('grd_txt')}</b>: සතියේ උපරිම කාලච්ඡේද ${weeklyCapacity} ඉක්මවා කාලච්ඡේද <b>${assigned}</b>ක් යොදා ඇත (වැඩිපුර ${assigned - weeklyCapacity}ක්).`);
+                        reasons.push(`📚 <b>${formatGradeLabel(c)}</b>: සතියේ උපරිම කාලච්ඡේද ${weeklyCapacity} ඉක්මවා කාලච්ඡේද <b>${assigned}</b>ක් යොදා ඇත (වැඩිපුර ${assigned - weeklyCapacity}ක්).`);
                     }
                 });
 
                 if (audit && audit.fullClassesWithEmpty.length > 0) {
                     audit.fullClassesWithEmpty.forEach(fc => {
-                        reasons.push(`🚨 <b>${fc.cls} ${t('grd_txt')}</b>: කාලච්ඡේද ${fc.expected}ක් යොදා ඇතත් පිරී ඇත්තේ <b>${fc.filled}/${weeklyCapacity}</b> පමණි! හිස් තැන්: ${fc.emptyList.slice(0, 6).join(', ')}`);
+                        reasons.push(`🚨 <b>${formatGradeLabel(fc.cls)}</b>: කාලච්ඡේද ${fc.expected}ක් යොදා ඇතත් පිරී ඇත්තේ <b>${fc.filled}/${weeklyCapacity}</b> පමණි! හිස් තැන්: ${fc.emptyList.slice(0, 6).join(', ')}`);
                     });
                 }
 
@@ -4339,7 +4416,7 @@
                 } else if (audit.underFilledClasses.length > 0) {
                     // Do NOT falsely pretend 40/40 is full when user entered < 40 periods for some classes!
                     let listHtml = audit.underFilledClasses.map(u =>
-                        `📌 <b>${u.cls} ${t('grd_txt')}</b>: ඇතුළත් කර ඇත්තේ <b>${u.expected}/${weeklyCapacity}</b> (හිස් කාලච්ඡේද ${u.missingFrom40}ක් පවතින්නේ එම නීති ඇතුළත් කර නොමැති නිසාය)`
+                        `📌 <b>${formatGradeLabel(u.cls)}</b>: ඇතුළත් කර ඇත්තේ <b>${u.expected}/${weeklyCapacity}</b> (හිස් කාලච්ඡේද ${u.missingFrom40}ක් පවතින්නේ එම නීති ඇතුළත් කර නොමැති නිසාය)`
                     ).join('<br>');
                     customAlert(`ඇතුළත් කළ සියලුම නීති ස්ථාපනය වී ඇත. නමුත් පහත පන්තිවලට සම්පූර්ණ කාලච්ඡේද <b>${weeklyCapacity}</b> ඇතුළත් කර නොමැති බැවින් හිස් කාලච්ඡේද පවතී:<br><div style="max-height:180px; overflow-y:auto; font-size:11.5px; text-align:left; background:#fffbeb; padding:10px; border:1px solid #f59e0b; border-radius:4px; margin-top:8px; color:#92400e; line-height:1.6;">${listHtml}</div>${autoRelaxNote ? `<div style="margin-top:6px; font-size:11px; color:#047857;">(${autoRelaxNote})</div>` : ''}`, "⚠️ පන්ති කාලච්ඡේද අඩුයි (< " + weeklyCapacity + ")");
                 } else {
@@ -5066,7 +5143,7 @@
 
                 classes.forEach(c => {
                     let totalP = 0;
-                    b += `<tr><td class="sum-name-cell" title="${c} ${t('grd_txt')}">${c} ${t('grd_txt')}</td>`;
+                    b += `<tr><td class="sum-name-cell" title="${formatGradeLabel(c)}">${formatGradeLabel(c)}</td>`;
                     days.forEach(d => {
                         let maxPD = getMaxPeriods(d);
                         for (let p = 1; p <= weekMax; p++) {
@@ -5311,7 +5388,7 @@
                     if(p === intervalPos) b += `<tr class="special-row"><td colspan="${colSpan}" class="interval">${t('int_txt')} <span style="font-size:9px; font-weight:normal; letter-spacing:0;">(${periodTimes.int || ""})</span></td></tr>`;
                 }
             } else {
-                title = `${currentSelectedClass} ${t('cls_tt')}`;
+                title = formatClassTimetableTitle(currentSelectedClass);
                 days.forEach(d => h += `<th>${getDayName(d)}</th>`);
                 let colSpan = days.length + 1;
                 
@@ -5468,7 +5545,7 @@
                 if (type === 'classes') {
                     let colSpan = days.length + 1;
                     classes.forEach(c => {
-                        let tbl = `<div class="timetable-box"><h2 class="school-title">${schoolName}</h2>${termHtml}<h3 class="main-title">${c} ${t('cls_tt')}</h3>`;
+                        let tbl = `<div class="timetable-box"><h2 class="school-title">${schoolName}</h2>${termHtml}<h3 class="main-title">${formatClassTimetableTitle(c)}</h3>`;
                         tbl += `<table><thead><tr><th>${t('per_txt')}</th>` + days.map(d=>`<th>${getDayName(d)}</th>`).join('') + `</tr></thead><tbody>`;
                         for(let p=1; p<=weekMax; p++) {
                             tbl += `<tr class="period-row"><td><div style="font-weight:bold;">${t('period_short')} ${p}</div><div style="font-size:8px; font-weight:normal;">${periodTimes[p] || ""}</div></td>`;
@@ -5532,10 +5609,12 @@
 
                                 if(isRelief) {
                                     let relLabel = currentLang === 'si' ? 'සහන කාලච්ඡේදය' : (currentLang === 'ta' ? 'மாற்றுப் பாடம்' : 'Relief Period');
-                                    let subText = assignedSubject ? `${assignedSubject} (${relGrade})` : relGrade;
+                                    let relGradeLabel = formatGradeLabel(relGrade);
+                                    let subText = assignedSubject ? `${assignedSubject} - ${relGradeLabel}` : relGradeLabel;
                                     tbl += `<td data-print-bg="1" style="--print-bg:#fef2f2;"><div class="card relief-card"><span class="card-subj">${relLabel}</span><span class="relief-text">${subText}</span></div></td>`;
                                 } else if(assignedClasses.length > 0) {
-                                    tbl += `<td data-print-bg="1" style="--print-bg:${color};"><div class="card" data-print-bg="1" style="--print-bg:${color};"><span class="card-subj">${assignedSubject}</span><span>(${assignedClasses.join(', ')})</span></div></td>`;
+                                    let formattedGrades = assignedClasses.map(gc => formatGradeLabel(gc)).join(', ');
+                                    tbl += `<td data-print-bg="1" style="--print-bg:${color};"><div class="card" data-print-bg="1" style="--print-bg:${color};"><span class="card-subj">${assignedSubject}</span><span>${formattedGrades}</span></div></td>`;
                                 } else {
                                     tbl += `<td class="cell-empty"></td>`;
                                 }

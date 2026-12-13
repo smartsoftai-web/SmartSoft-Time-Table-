@@ -220,6 +220,90 @@
         .card.card-locked .card-pin-btn { background: #fef3c7; border-color: #d97706; color: #92400e; }
         .card-pin-btn:hover { transform: scale(1.15); }
 
+        /* Master View Matrix Styling (Horizontal 5 Days x Periods, Vertical Grades/Classes) */
+        table.master-matrix-table {
+            width: max-content;
+            min-width: 100%;
+            height: auto !important;
+            border-collapse: collapse !important;
+            border-spacing: 0 !important;
+            table-layout: auto !important;
+            background: #ffffff;
+        }
+        table.master-matrix-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            padding: 4px 3px;
+            font-size: 11px;
+            border: 1px solid #6b7280;
+            white-space: nowrap;
+        }
+        table.master-matrix-table thead tr:nth-child(2) th {
+            top: 25px;
+            z-index: 5;
+            font-size: 10px;
+            background: #f3f4f6;
+            color: #1f2937;
+            min-width: 78px;
+            max-width: 105px;
+        }
+        table.master-matrix-table thead th.master-cls-col {
+            position: sticky;
+            left: 0;
+            top: 0;
+            z-index: 8 !important;
+            width: 95px !important;
+            min-width: 95px !important;
+            max-width: 120px !important;
+            background: linear-gradient(to bottom, #d1d5db, #9ca3af) !important;
+            text-align: center;
+            padding: 5px 6px !important;
+            border-right: 2px solid #334155 !important;
+        }
+        table.master-matrix-table tbody tr { height: auto !important; }
+        table.master-matrix-table tbody td {
+            border: 1px solid #cbd5e1;
+            padding: 2px;
+            min-width: 78px;
+            max-width: 105px;
+            border-radius: 0;
+            vertical-align: middle;
+        }
+        table.master-matrix-table tbody td.master-cls-cell {
+            position: sticky;
+            left: 0;
+            z-index: 4;
+            width: 95px !important;
+            min-width: 95px !important;
+            max-width: 120px !important;
+            background: #f8fafc !important;
+            font-weight: bold;
+            font-size: 11.5px;
+            color: #1e3a8a;
+            text-align: center;
+            padding: 6px 4px !important;
+            border-right: 2px solid #334155 !important;
+            box-shadow: 2px 0 4px rgba(0,0,0,0.08);
+            white-space: nowrap;
+        }
+        table.master-matrix-table tbody tr:nth-child(even) td.master-cls-cell {
+            background: #f1f5f9 !important;
+        }
+        table.master-matrix-table td.master-day-end, table.master-matrix-table th.master-day-end {
+            border-right: 2.5px solid #1e293b !important;
+        }
+        table.master-matrix-table .card {
+            min-height: 36px;
+            padding: 2px 3px;
+            font-size: 10px;
+        }
+        table.master-matrix-table .card span {
+            font-size: 8.5px;
+            margin-top: 1px;
+            padding-top: 1px;
+        }
+
         /* Summary Timetable Compact Matrix Styling */
         table.summary-table {
             width: max-content;
@@ -726,6 +810,69 @@
             .layout-2 .print-footer { font-size: 7.5px !important; margin-top: 1.5px !important; padding-top: 1px !important; }
             .layout-4 .print-footer { font-size: 6.5px !important; margin-top: 1px !important; padding-top: 1px !important; }
             .print-footer span { color: #059669 !important; }
+
+            /* Master Horizontal Print Table (5 days horizontal, grades vertical) */
+            .layout-master-horiz {
+                display: block !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+            .layout-master-horiz .timetable-box {
+                height: auto !important;
+                max-height: none !important;
+                break-inside: auto;
+                page-break-inside: auto;
+            }
+            .layout-master-horiz h2.school-title { font-size: 14px !important; color: #000; margin: 0 0 1px 0 !important; text-align: center; }
+            .layout-master-horiz .print-term-info { text-align: center; font-weight: bold; font-size: 9.5px !important; margin: 0 0 1px 0 !important; color: #000; }
+            .layout-master-horiz h3.main-title { font-size: 11px !important; color: #000; margin: 0 0 3px 0 !important; text-align: center; }
+            .layout-master-horiz table {
+                width: 100% !important;
+                min-width: 100% !important;
+                table-layout: fixed !important;
+                border-collapse: collapse !important;
+                height: auto !important;
+            }
+            .layout-master-horiz th, .layout-master-horiz td {
+                border: 1px solid #000 !important;
+                padding: 1px !important;
+                font-size: 6.5px !important;
+                color: #000 !important;
+                position: static !important;
+                overflow: hidden !important;
+                vertical-align: middle !important;
+            }
+            .layout-master-horiz th.master-cls-col, .layout-master-horiz td.master-cls-cell {
+                width: 44px !important;
+                min-width: 44px !important;
+                max-width: 44px !important;
+                text-align: center !important;
+                padding: 2px 1px !important;
+                font-size: 7.5px !important;
+                font-weight: bold !important;
+                background: #f3f4f6 !important;
+                border-right: 1.5px solid #000 !important;
+                white-space: nowrap !important;
+            }
+            .layout-master-horiz th.master-day-end, .layout-master-horiz td.master-day-end {
+                border-right: 1.5px solid #000 !important;
+            }
+            .layout-master-horiz .card {
+                font-size: 6.2px !important;
+                line-height: 1.03 !important;
+                padding: 0.5px !important;
+                gap: 0 !important;
+            }
+            .layout-master-horiz .card-subj {
+                font-size: 6.4px !important;
+                line-height: 1.03 !important;
+            }
+            .layout-master-horiz .card span {
+                font-size: 5.5px !important;
+                margin-top: 0 !important;
+                line-height: 1.02 !important;
+            }
 
             /* Summary Print Table (fits cleanly in A4 landscape) */
             .layout-summary {
@@ -5505,6 +5652,8 @@
             if (mainTbl) {
                 if (currentViewMode === 'summary_tt') mainTbl.classList.add('summary-table');
                 else mainTbl.classList.remove('summary-table');
+                if (currentViewMode === 'all_master') mainTbl.classList.add('master-matrix-table');
+                else mainTbl.classList.remove('master-matrix-table');
             }
 
             let h = `<tr><th>${t('per_txt')}</th>`;
@@ -5534,40 +5683,40 @@
 
             if (currentViewMode === 'all_master') {
                 title = t('v_all');
-                classes.forEach(c => h += `<th>${c}</th>`);
-                let colSpan = classes.length + 1;
-                
+                let weekMax = getWeekMaxPeriods();
+                h = `<tr><th rowspan="2" class="master-cls-col">${t('lbl_grd').replace(':','')}</th>`;
+                days.forEach((d, dIdx) => {
+                    let dayBg = dIdx % 2 === 0 ? '#dbeafe' : '#e0e7ff';
+                    h += `<th colspan="${weekMax}" class="master-day-end" style="background:${dayBg}; color:#1e3a8a;">${getDayName(d)}</th>`;
+                });
+                h += `</tr><tr>`;
                 days.forEach(d => {
-                    b += `<tr class="special-row"><td colspan="${colSpan}" class="day-header">${getDayName(d)}</td></tr>`;
-                    let weekMax = getWeekMaxPeriods(); 
                     for (let p = 1; p <= weekMax; p++) {
-                        b += `<tr class="period-row"><td><div style="font-size:12px; font-weight:bold;">${t('period_short')} ${p}</div><div style="font-size:9px; color:#4b5563; font-weight:normal;">${periodTimes[p] || ""}</div></td>`;
-                        let maxPD = getMaxPeriods(d); 
-                        if(p > maxPD) { 
-                            classes.forEach(c => { b += `<td class="blocked-cell"></td>`; }); 
-                        } else { 
-                            for(let i=0; i<classes.length; i++) {
-                                let c = classes[i];
-                                let cell = generatedTimetable[d][p][c];
-                                let span = 1;
-                                if (cell && cell.subject) {
-                                    while(i + 1 < classes.length) {
-                                        let nCell = generatedTimetable[d][p][classes[i+1]];
-                                        if (nCell && nCell.subject === cell.subject && nCell.teacher === cell.teacher) {
-                                            span++;
-                                            i++;
-                                        } else {
-                                            break;
-                                        }
-                                    }
-                                }
-                                b += getCellHTML(cell, d, p, c, span);
-                            } 
-                        }
-                        b += `</tr>`;
-                        if(p === 1) b += `<tr class="special-row"><td colspan="${colSpan}" class="attendance-row">${t('att_txt')} <span style="font-size:9px; font-weight:normal; letter-spacing:0; text-transform:none;">(${periodTimes.att || ""})</span></td></tr>`;
-                        if(p === intervalPos) b += `<tr class="special-row"><td colspan="${colSpan}" class="interval">${t('int_txt')} <span style="font-size:9px; font-weight:normal; letter-spacing:0;">(${periodTimes.int || ""})</span></td></tr>`;
+                        let endCls = (p === weekMax) ? ' class="master-day-end"' : '';
+                        h += `<th${endCls}>${t('period_short')}${p}</th>`;
                     }
+                });
+                h += `</tr>`;
+
+                classes.forEach(c => {
+                    b += `<tr><td class="master-cls-cell" title="${formatGradeLabel(c)}">${formatGradeLabel(c)}</td>`;
+                    days.forEach(d => {
+                        let maxPD = getMaxPeriods(d);
+                        for (let p = 1; p <= weekMax; p++) {
+                            let endCls = (p === weekMax) ? ' master-day-end' : '';
+                            if (p > maxPD) {
+                                b += `<td class="blocked-cell${endCls}"></td>`;
+                            } else {
+                                let cell = generatedTimetable[d][p][c];
+                                let cellStr = getCellHTML(cell, d, p, c, 1);
+                                if (endCls) {
+                                    cellStr = cellStr.replace('class="tt-cell"', 'class="tt-cell master-day-end"').replace('class="cell-empty"', 'class="cell-empty master-day-end"');
+                                }
+                                b += cellStr;
+                            }
+                        }
+                    });
+                    b += `</tr>`;
                 });
 
             } else if (currentViewMode === 'day_master') {
@@ -5773,72 +5922,61 @@
                 </div></div>`;
             }
             else if (type === 'all_master') {
-                // Build complete Master Timetable cleanly (1 full day per A4 landscape page so every class and period is crisp and never cut off)
-                let colSpan = classes.length + 1;
+                // Build complete Master Timetable horizontally (5 days across columns, grades/classes down rows)
+                let tbl = `<div class="print-page layout-master-horiz"><div class="timetable-box">`;
+                tbl += `<h2 class="school-title">${schoolName}</h2>${termHtml}<h3 class="main-title">${t('v_all')}</h3>`;
+                tbl += `<table><thead><tr><th rowspan="2" class="master-cls-col">${t('lbl_grd').replace(':','')}</th>`;
+                days.forEach((d, dIdx) => {
+                    let dayBg = dIdx % 2 === 0 ? '#dbeafe' : '#e0e7ff';
+                    tbl += `<th colspan="${weekMax}" class="master-day-end" style="background:${dayBg}; color:#1e3a8a;">${getDayName(d)}</th>`;
+                });
+                tbl += `</tr><tr>`;
                 days.forEach(d => {
-                    let maxPD = getMaxPeriods(d);
-                    let skipMaster = {};
-                    let tbl = `<div class="print-page layout-1"><div class="timetable-box">`;
-                    tbl += `<h2 class="school-title">${schoolName}</h2>${termHtml}<h3 class="main-title">${t('v_all')} - ${getDayName(d)}</h3>`;
-                    tbl += `<table><thead><tr><th>${t('per_txt')}</th>` + classes.map(c => `<th>${c}</th>`).join('') + `</tr></thead><tbody>`;
                     for (let p = 1; p <= weekMax; p++) {
-                        tbl += `<tr class="period-row"><td><div style="font-weight:bold;">${t('period_short')} ${p}</div><div style="font-size:8px; font-weight:normal;">${periodTimes[p] || ""}</div></td>`;
-                        if (p > maxPD) {
-                            classes.forEach(() => { tbl += `<td class="blocked-cell"></td>`; });
-                        } else {
-                            for (let i = 0; i < classes.length; i++) {
-                                let c = classes[i];
-                                if (skipMaster[`${p}_${c}`]) continue;
+                        let endCls = (p === weekMax) ? ' class="master-day-end"' : '';
+                        tbl += `<th${endCls}>${t('period_short')}${p}</th>`;
+                    }
+                });
+                tbl += `</tr></thead><tbody>`;
+
+                classes.forEach(c => {
+                    tbl += `<tr><td class="master-cls-cell">${formatGradeLabel(c)}</td>`;
+                    days.forEach(d => {
+                        let maxPD = getMaxPeriods(d);
+                        for (let p = 1; p <= weekMax; p++) {
+                            let endCls = (p === weekMax) ? ' master-day-end' : '';
+                            if (p > maxPD) {
+                                tbl += `<td class="blocked-cell${endCls}"></td>`;
+                            } else {
                                 let cell = generatedTimetable[d] && generatedTimetable[d][p] ? generatedTimetable[d][p][c] : null;
-                                let span = 1;
-                                if (cell && cell.subject) {
-                                    while (i + 1 < classes.length) {
-                                        let nextC = classes[i + 1];
-                                        if (skipMaster[`${p}_${nextC}`]) break;
-                                        let nCell = generatedTimetable[d][p][nextC];
-                                        if (nCell && nCell.subject === cell.subject && nCell.teacher === cell.teacher) {
-                                            span++;
-                                            i++;
-                                        } else {
-                                            break;
-                                        }
-                                    }
-                                }
-                                // Check if this exact block is a 2-period consecutive double (not crossing registration p===1 or interval p===intervalPos)
-                                let rSpan = 1;
-                                if (cell && cell.subject && p < maxPD && p !== 1 && p !== intervalPos) {
+                                let cSpan = 1;
+                                if (cell && cell.subject && p < maxPD && p !== intervalPos) {
                                     let relNow = reliefAssignments.find(r => r.day === d && r.period === p && r.grade === c);
                                     let relNext = reliefAssignments.find(r => r.day === d && r.period === (p + 1) && r.grade === c);
                                     let isAbsNow = cell.teacher && cell.teacher.split(',').some(tx => isTeacherAbsentOnDay(tx.trim(), d));
-                                    if (!relNow && !relNext && !isAbsNow) {
-                                        let allColsMatchNext = true;
-                                        for (let k = i - span + 1; k <= i; k++) {
-                                            let colC = classes[k];
-                                            let nextRowCell = generatedTimetable[d][p + 1] ? generatedTimetable[d][p + 1][colC] : null;
-                                            let colRelNext = reliefAssignments.find(r => r.day === d && r.period === (p + 1) && r.grade === colC);
-                                            if (!nextRowCell || colRelNext || nextRowCell.subject !== cell.subject || nextRowCell.teacher !== cell.teacher) {
-                                                allColsMatchNext = false;
-                                                break;
-                                            }
-                                        }
-                                        if (allColsMatchNext) {
-                                            rSpan = 2;
-                                            for (let k = i - span + 1; k <= i; k++) {
-                                                skipMaster[`${p + 1}_${classes[k]}`] = true;
-                                            }
-                                        }
+                                    let nextCell = generatedTimetable[d][p + 1] ? generatedTimetable[d][p + 1][c] : null;
+                                    if (!relNow && !relNext && !isAbsNow && nextCell && nextCell.subject === cell.subject && nextCell.teacher === cell.teacher) {
+                                        cSpan = 2;
                                     }
                                 }
-                                tbl += getPrintCellHTML(cell, d, p, c, span, rSpan);
+                                let pHtml = getPrintCellHTML(cell, d, p, c, cSpan, 1);
+                                if (cSpan === 2) {
+                                    if (p + 1 === weekMax) {
+                                        pHtml = pHtml.replace('<td ', '<td class="master-day-end" ').replace('class="cell-empty"', 'class="cell-empty master-day-end"');
+                                    }
+                                    p++;
+                                } else if (endCls) {
+                                    pHtml = pHtml.replace('<td ', '<td class="master-day-end" ').replace('class="cell-empty"', 'class="cell-empty master-day-end"');
+                                }
+                                tbl += pHtml;
                             }
                         }
-                        tbl += `</tr>`;
-                        if (p === 1) tbl += `<tr class="special-row"><td colspan="${colSpan}" class="attendance-row">${t('att_txt')} (${periodTimes.att || ""})</td></tr>`;
-                        if (p === intervalPos) tbl += `<tr class="special-row"><td colspan="${colSpan}" class="interval">${t('int_txt')} (${periodTimes.int || ""})</td></tr>`;
-                    }
-                    tbl += `</tbody></table><div class="print-footer">&copy; 2026 Kelum Konara | SmartSoft | School Timetable V2.0</div></div></div>`;
-                    printHtml += tbl;
+                    });
+                    tbl += `</tr>`;
                 });
+
+                tbl += `</tbody></table><div class="print-footer">&copy; 2026 Kelum Konara | SmartSoft | School Timetable V2.0</div></div></div>`;
+                printHtml += tbl;
             } 
             else {
                 if (type === 'classes') {

@@ -1714,25 +1714,32 @@
         }
 
         
+        function escapeHtmlAttr(val) {
+            return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
         function openTimeModal() {
             document.getElementById('timeModal').style.display = 'flex';
             let html = '';
-            html += `<div class="form-grid"><label>${t('att_time')}:</label><input type="text" id="time_att" value="${periodTimes['att'] || ''}"></div>`;
+            html += `<div class="form-grid"><label>${t('att_time')}:</label><input type="text" id="time_att" value="${escapeHtmlAttr(periodTimes['att'])}"></div>`;
             for(let i=1; i<=9; i++) {
                 if (i===9 && document.getElementById('ttPattern').value !== 'muslim') continue;
-                html += `<div class="form-grid"><label>${t('period_short')} ${i}:</label><input type="text" id="time_p${i}" value="${periodTimes[i] || ''}"></div>`;
+                html += `<div class="form-grid"><label>${t('period_short')} ${i}:</label><input type="text" id="time_p${i}" value="${escapeHtmlAttr(periodTimes[i])}"></div>`;
             }
-            html += `<div class="form-grid"><label>${t('int_txt')}:</label><input type="text" id="time_int" value="${periodTimes['int'] || ''}"></div>`;
+            html += `<div class="form-grid"><label>${t('int_txt')}:</label><input type="text" id="time_int" value="${escapeHtmlAttr(periodTimes['int'])}"></div>`;
             document.getElementById('timeInputs').innerHTML = html;
         }
 
         function saveTimeSettings() {
-            periodTimes['att'] = document.getElementById('time_att').value;
+            let attEl = document.getElementById('time_att');
+            if (attEl) periodTimes['att'] = attEl.value.trim();
             for(let i=1; i<=9; i++) {
                 let el = document.getElementById(`time_p${i}`);
-                if (el) periodTimes[i] = el.value;
+                if (el) periodTimes[String(i)] = el.value.trim();
             }
-            periodTimes['int'] = document.getElementById('time_int').value;
+            let intEl = document.getElementById('time_int');
+            if (intEl) periodTimes['int'] = intEl.value.trim();
+            isCustomPeriodTimes = true;
             saveData();
             closeModals();
             try { renderTable(); } catch(e){}
@@ -1895,6 +1902,7 @@
         let generatedTimetable = {};
         let unassignedPool = [];
         let tempBasketArr = [];
+        let isCustomPeriodTimes = false;
         let periodTimes = { '1': '07:45 - 08:25', 'att': '08:25 - 08:30', '2': '08:30 - 09:10', '3': '09:10 - 09:50', '4': '09:50 - 10:30', '5': '10:50 - 11:30', '6': '11:30 - 12:10', '7': '12:10 - 12:50', '8': '12:50 - 13:30', '9': '13:30 - 14:10', 'int': '10:30 - 10:50' };
 
         function getMaxPeriods(d) {
@@ -1933,7 +1941,7 @@
         function saveData() {
             const data = {
                 classes, masterTeachers, teacherHonorificMap, absentTeachers, absentTeachersByDay, classTeacherMap, masterSubjects,
-                teachingRules, teacherConstraints, reliefAssignments, generatedTimetable, unassignedPool, tempBasketArr, periodTimes,
+                teachingRules, teacherConstraints, reliefAssignments, generatedTimetable, unassignedPool, tempBasketArr, periodTimes, isCustomPeriodTimes,
                 schoolName: document.getElementById('schoolNameInput').value,
                 year: document.getElementById('yearInput').value,
                 term: document.getElementById('termInput').value,
@@ -1982,16 +1990,9 @@
                 generatedTimetable = data.generatedTimetable || {};
                 unassignedPool = Array.isArray(data.unassignedPool) ? data.unassignedPool.filter(x => x && x.subject) : [];
                 tempBasketArr = data.tempBasketArr || [];
-                if(data.periodTimes) {
-                    if (data.periodTimes['1'] === '07:30 - 08:10' || data.periodTimes['1'] === '07:50 - 08:30') {
-                        if (data.interval == 5) {
-                            periodTimes = { '1': '07:45 - 08:25', 'att': '08:25 - 08:30', '2': '08:30 - 09:10', '3': '09:10 - 09:50', '4': '09:50 - 10:30', '5': '10:30 - 11:10', '6': '11:30 - 12:10', '7': '12:10 - 12:50', '8': '12:50 - 13:30', '9': '13:30 - 14:10', 'int': '11:10 - 11:30' };
-                        } else {
-                            periodTimes = { '1': '07:45 - 08:25', 'att': '08:25 - 08:30', '2': '08:30 - 09:10', '3': '09:10 - 09:50', '4': '09:50 - 10:30', '5': '10:50 - 11:30', '6': '11:30 - 12:10', '7': '12:10 - 12:50', '8': '12:50 - 13:30', '9': '13:30 - 14:10', 'int': '10:30 - 10:50' };
-                        }
-                    } else {
-                        periodTimes = data.periodTimes;
-                    }
+                isCustomPeriodTimes = !!data.isCustomPeriodTimes;
+                if(data.periodTimes && typeof data.periodTimes === 'object') {
+                    periodTimes = Object.assign({}, periodTimes, data.periodTimes);
                 }
                 
                 if(data.schoolName) { document.getElementById('schoolNameInput').value = data.schoolName; }
@@ -2120,11 +2121,13 @@
         }
         
         function updateInterval() { 
-            let intv = parseInt(document.getElementById('intervalSetting').value) || 4;
-            if (intv === 4) {
-                periodTimes = { '1': '07:45 - 08:25', 'att': '08:25 - 08:30', '2': '08:30 - 09:10', '3': '09:10 - 09:50', '4': '09:50 - 10:30', '5': '10:50 - 11:30', '6': '11:30 - 12:10', '7': '12:10 - 12:50', '8': '12:50 - 13:30', '9': '13:30 - 14:10', 'int': '10:30 - 10:50' };
-            } else {
-                periodTimes = { '1': '07:45 - 08:25', 'att': '08:25 - 08:30', '2': '08:30 - 09:10', '3': '09:10 - 09:50', '4': '09:50 - 10:30', '5': '10:30 - 11:10', '6': '11:30 - 12:10', '7': '12:10 - 12:50', '8': '12:50 - 13:30', '9': '13:30 - 14:10', 'int': '11:10 - 11:30' };
+            if (!isCustomPeriodTimes) {
+                let intv = parseInt(document.getElementById('intervalSetting').value) || 4;
+                if (intv === 4) {
+                    periodTimes = { '1': '07:45 - 08:25', 'att': '08:25 - 08:30', '2': '08:30 - 09:10', '3': '09:10 - 09:50', '4': '09:50 - 10:30', '5': '10:50 - 11:30', '6': '11:30 - 12:10', '7': '12:10 - 12:50', '8': '12:50 - 13:30', '9': '13:30 - 14:10', 'int': '10:30 - 10:50' };
+                } else {
+                    periodTimes = { '1': '07:45 - 08:25', 'att': '08:25 - 08:30', '2': '08:30 - 09:10', '3': '09:10 - 09:50', '4': '09:50 - 10:30', '5': '10:30 - 11:10', '6': '11:30 - 12:10', '7': '12:10 - 12:50', '8': '12:50 - 13:30', '9': '13:30 - 14:10', 'int': '11:10 - 11:30' };
+                }
             }
             saveData();
             try { renderTable(); }catch(e){} 

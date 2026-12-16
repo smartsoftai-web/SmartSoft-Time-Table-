@@ -4199,17 +4199,31 @@
             closeModals();
         }
 
+        function moveRuleOrder(idx, dir) {
+            let newIdx = idx + dir;
+            if (newIdx < 0 || newIdx >= teachingRules.length) return;
+            let temp = teachingRules[idx];
+            teachingRules[idx] = teachingRules[newIdx];
+            teachingRules[newIdx] = temp;
+            saveData();
+            renderRules();
+        }
+
         function renderRules() {
             let html = "";
-            teachingRules.forEach(r => {
+            teachingRules.forEach((r, idx) => {
                 let rDist = getRuleDistribution(r);
                 let doubleBadge = r.customMode
                     ? `<span style="background:#d97706; color:white; padding:1px 4px; border-radius:3px; font-size:9px; margin-left:4px;" title="Custom Override">⚙️ ${rDist.doubles}D+${rDist.singles}S</span>`
                     : (rDist.doubles > 0 ? `<span style="background:#10b981; color:white; padding:1px 4px; border-radius:3px; font-size:9px; margin-left:4px;" title="Auto Double">⚡${rDist.doubles}D</span>` : "");
+                let upDisabled = idx === 0 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
+                let downDisabled = idx === teachingRules.length - 1 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
                 html += `<div class="rule-item">
                             <div style="flex:1; min-width:0; padding-right:6px;"><b style="color:#1e40af;">${r.grade}</b> | ${r.subject} ${doubleBadge}<br>
                             <span style="color:#6b7280; font-size:10px;">${r.teacher} (${t('period_short')} ${r.periods})</span></div>
-                            <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
+                            <div style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
+                                <button class="btn-small" ${upDisabled} onclick="moveRuleOrder(${idx}, -1)" title="Move Up">▲</button>
+                                <button class="btn-small" ${downDisabled} onclick="moveRuleOrder(${idx}, 1)" title="Move Down">▼</button>
                                 <button class="btn-small" style="background:#f59e0b; border-color:#d97706; width:auto; padding:3px 6px; font-size:10px;" onclick="openEditRuleModal(${r.id})" title="Edit">✏️</button>
                                 <button class="btn-delete" onclick="deleteRule(${r.id})" title="Delete">X</button>
                             </div>

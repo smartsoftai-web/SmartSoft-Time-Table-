@@ -3250,8 +3250,58 @@
             if (document.getElementById('dataModal').style.display === 'flex') renderDataModal();
         }
 
+        let draggedClassIdx = null;
+        function onClassDragStart(e, idx) {
+            draggedClassIdx = idx;
+            if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', String(idx));
+            }
+        }
+        function onClassDragOver(e) {
+            e.preventDefault();
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        }
+        function onClassDrop(e, targetIdx) {
+            e.preventDefault();
+            if (draggedClassIdx === null || draggedClassIdx === targetIdx) return;
+            const [moved] = classes.splice(draggedClassIdx, 1);
+            classes.splice(targetIdx, 0, moved);
+            draggedClassIdx = null;
+            saveData();
+            initDropdowns();
+            renderBasicDataLists();
+            if (document.getElementById('dataModal').style.display === 'flex') renderDataModal();
+            renderClassTeacherList();
+            try { renderTable(); } catch(err) {}
+        }
+
+        let draggedSubjectIdx = null;
+        function onSubjectDragStart(e, idx) {
+            draggedSubjectIdx = idx;
+            if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', String(idx));
+            }
+        }
+        function onSubjectDragOver(e) {
+            e.preventDefault();
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        }
+        function onSubjectDrop(e, targetIdx) {
+            e.preventDefault();
+            if (draggedSubjectIdx === null || draggedSubjectIdx === targetIdx) return;
+            const [moved] = masterSubjects.splice(draggedSubjectIdx, 1);
+            masterSubjects.splice(targetIdx, 0, moved);
+            draggedSubjectIdx = null;
+            saveData();
+            initDropdowns();
+            renderBasicDataLists();
+            if (document.getElementById('dataModal').style.display === 'flex') renderDataModal();
+        }
+
         function renderBasicDataLists() {
-            // Classes list
+            // Classes list (with Drag-and-Drop Reordering + Up/Down)
             let cEl = document.getElementById('basicClassesList');
             if (cEl) {
                 let cHtml = '';
@@ -3260,9 +3310,12 @@
                     let safeC = JSON.stringify(c).replace(/"/g, '&quot;');
                     let upDisabled = idx === 0 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
                     let downDisabled = idx === classes.length - 1 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
-                    cHtml += `<div class="rule-item" style="padding:4px 6px;">
-                        <span><b style="color:#1e40af;">${formatGradeLabel(c)}</b>${ctName}</span>
-                        <div style="display:flex; gap:3px; align-items:center;">
+                    cHtml += `<div class="rule-item" draggable="true" ondragstart="onClassDragStart(event, ${idx})" ondragover="onClassDragOver(event)" ondrop="onClassDrop(event, ${idx})" style="padding:4px 6px; cursor:grab;">
+                        <div style="line-height:1.2; display:flex; align-items:center; gap:4px; min-width:0; flex:1;">
+                            <span style="color:#6b7280; font-size:11px; user-select:none;" title="Drag to reorder">☰</span>
+                            <span><b style="color:#1e40af;">${formatGradeLabel(c)}</b>${ctName}</span>
+                        </div>
+                        <div style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
                             <button class="btn-small" ${upDisabled} onclick="moveClassOrder(${idx}, -1)" title="Move Up">▲</button>
                             <button class="btn-small" ${downDisabled} onclick="moveClassOrder(${idx}, 1)" title="Move Down">▼</button>
                             <button class="btn-small" style="background:#f59e0b; border-color:#d97706; width:auto; padding:2px 6px; font-size:10px;" onclick="editItem('class', ${safeC})" title="Edit">✏️</button>
@@ -3273,7 +3326,7 @@
                 cEl.innerHTML = cHtml || `<span style='font-size:11px;color:gray;'>${t('alert_no_data')}</span>`;
             }
 
-            // Subjects list
+            // Subjects list (with Drag-and-Drop Reordering + Up/Down)
             let sEl = document.getElementById('basicSubjectsList');
             if (sEl) {
                 let sHtml = '';
@@ -3281,9 +3334,12 @@
                     let safeS = JSON.stringify(s).replace(/"/g, '&quot;');
                     let upDisabled = idx === 0 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
                     let downDisabled = idx === masterSubjects.length - 1 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
-                    sHtml += `<div class="rule-item" style="padding:4px 6px;">
-                        <span style="font-weight:bold; color:#047857;">${s}</span>
-                        <div style="display:flex; gap:3px; align-items:center;">
+                    sHtml += `<div class="rule-item" draggable="true" ondragstart="onSubjectDragStart(event, ${idx})" ondragover="onSubjectDragOver(event)" ondrop="onSubjectDrop(event, ${idx})" style="padding:4px 6px; cursor:grab;">
+                        <div style="line-height:1.2; display:flex; align-items:center; gap:4px; min-width:0; flex:1;">
+                            <span style="color:#6b7280; font-size:11px; user-select:none;" title="Drag to reorder">☰</span>
+                            <span style="font-weight:bold; color:#047857;">${s}</span>
+                        </div>
+                        <div style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
                             <button class="btn-small" ${upDisabled} onclick="moveSubjectOrder(${idx}, -1)" title="Move Up">▲</button>
                             <button class="btn-small" ${downDisabled} onclick="moveSubjectOrder(${idx}, 1)" title="Move Down">▼</button>
                             <button class="btn-small" style="background:#f59e0b; border-color:#d97706; width:auto; padding:2px 6px; font-size:10px;" onclick="editItem('subject', ${safeS})" title="Edit">✏️</button>

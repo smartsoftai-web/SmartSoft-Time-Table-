@@ -3224,17 +3224,47 @@
             window.print();
         }
 
+        function moveClassOrder(idx, dir) {
+            let newIdx = idx + dir;
+            if (newIdx < 0 || newIdx >= classes.length) return;
+            let temp = classes[idx];
+            classes[idx] = classes[newIdx];
+            classes[newIdx] = temp;
+            saveData();
+            initDropdowns();
+            renderBasicDataLists();
+            if (document.getElementById('dataModal').style.display === 'flex') renderDataModal();
+            renderClassTeacherList();
+            try { renderTable(); } catch(err) {}
+        }
+
+        function moveSubjectOrder(idx, dir) {
+            let newIdx = idx + dir;
+            if (newIdx < 0 || newIdx >= masterSubjects.length) return;
+            let temp = masterSubjects[idx];
+            masterSubjects[idx] = masterSubjects[newIdx];
+            masterSubjects[newIdx] = temp;
+            saveData();
+            initDropdowns();
+            renderBasicDataLists();
+            if (document.getElementById('dataModal').style.display === 'flex') renderDataModal();
+        }
+
         function renderBasicDataLists() {
             // Classes list
             let cEl = document.getElementById('basicClassesList');
             if (cEl) {
                 let cHtml = '';
-                classes.forEach((c) => {
+                classes.forEach((c, idx) => {
                     let ctName = classTeacherMap[c] ? ` <span style="font-size:9px; color:#be185d;">(👑 ${classTeacherMap[c]})</span>` : '';
                     let safeC = JSON.stringify(c).replace(/"/g, '&quot;');
+                    let upDisabled = idx === 0 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
+                    let downDisabled = idx === classes.length - 1 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
                     cHtml += `<div class="rule-item" style="padding:4px 6px;">
                         <span><b style="color:#1e40af;">${formatGradeLabel(c)}</b>${ctName}</span>
-                        <div style="display:flex; gap:4px;">
+                        <div style="display:flex; gap:3px; align-items:center;">
+                            <button class="btn-small" ${upDisabled} onclick="moveClassOrder(${idx}, -1)" title="Move Up">▲</button>
+                            <button class="btn-small" ${downDisabled} onclick="moveClassOrder(${idx}, 1)" title="Move Down">▼</button>
                             <button class="btn-small" style="background:#f59e0b; border-color:#d97706; width:auto; padding:2px 6px; font-size:10px;" onclick="editItem('class', ${safeC})" title="Edit">✏️</button>
                             <button class="btn-delete" style="padding:2px 6px;" onclick="deleteItem('class', ${safeC})" title="Delete">❌</button>
                         </div>
@@ -3247,11 +3277,15 @@
             let sEl = document.getElementById('basicSubjectsList');
             if (sEl) {
                 let sHtml = '';
-                masterSubjects.forEach((s) => {
+                masterSubjects.forEach((s, idx) => {
                     let safeS = JSON.stringify(s).replace(/"/g, '&quot;');
+                    let upDisabled = idx === 0 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
+                    let downDisabled = idx === masterSubjects.length - 1 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
                     sHtml += `<div class="rule-item" style="padding:4px 6px;">
                         <span style="font-weight:bold; color:#047857;">${s}</span>
-                        <div style="display:flex; gap:4px;">
+                        <div style="display:flex; gap:3px; align-items:center;">
+                            <button class="btn-small" ${upDisabled} onclick="moveSubjectOrder(${idx}, -1)" title="Move Up">▲</button>
+                            <button class="btn-small" ${downDisabled} onclick="moveSubjectOrder(${idx}, 1)" title="Move Down">▼</button>
                             <button class="btn-small" style="background:#f59e0b; border-color:#d97706; width:auto; padding:2px 6px; font-size:10px;" onclick="editItem('subject', ${safeS})" title="Edit">✏️</button>
                             <button class="btn-delete" style="padding:2px 6px;" onclick="deleteItem('subject', ${safeS})" title="Delete">❌</button>
                         </div>

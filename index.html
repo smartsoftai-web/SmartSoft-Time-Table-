@@ -1480,7 +1480,19 @@
                 <legend data-i18n="teach_const">🛑 ගුරු නිදහස්/අවහිර කාල සීමාවන්</legend>
                 <div class="form-grid">
                     <label data-i18n="lbl_tea">ගුරුවරයා:</label><select id="cTeacher"></select>
-                    <label data-i18n="lbl_day">දවස:</label><select id="cDay"></select>
+                    <label data-i18n="lbl_day">දවස:</label>
+                    <div class="custom-select-wrapper">
+                        <div class="custom-select-display" onclick="toggleMultiSelect('cDayOptions')">
+                            <span id="cDayText" data-i18n="sel_default">-- තෝරන්න --</span> ⏷
+                        </div>
+                        <div id="cDayOptions" class="custom-select-options">
+                            <label><input type="checkbox" value="Monday" onchange="updateCDayDisplay()"> <span data-i18n="mon">සඳුදා</span></label>
+                            <label><input type="checkbox" value="Tuesday" onchange="updateCDayDisplay()"> <span data-i18n="tue">අඟහරුවාදා</span></label>
+                            <label><input type="checkbox" value="Wednesday" onchange="updateCDayDisplay()"> <span data-i18n="wed">බදාදා</span></label>
+                            <label><input type="checkbox" value="Thursday" onchange="updateCDayDisplay()"> <span data-i18n="thu">බ්‍රහස්පතින්දා</span></label>
+                            <label><input type="checkbox" value="Friday" onchange="updateCDayDisplay()"> <span data-i18n="fri">සිකුරාදා</span></label>
+                        </div>
+                    </div>
                     <label data-i18n="lbl_per">කාලච්ඡේදය:</label>
                     <div class="custom-select-wrapper">
                         <div class="custom-select-display" onclick="toggleMultiSelect('cPeriodOptions')">
@@ -2186,7 +2198,7 @@
                 if(langDict[currentLang][key]) el.placeholder = langDict[currentLang][key];
             });
 
-            updateSchoolInfo(); initDropdowns(); renderBasicDataLists(); renderRules(); renderConstraints(); updateCPeriodDisplay();
+            updateSchoolInfo(); initDropdowns(); renderBasicDataLists(); renderRules(); renderConstraints(); updateCDayDisplay(); updateCPeriodDisplay();
             try { updateAutoDistHint('Core'); updateAutoDistHint('Basket'); updateAutoDistHint('Edit'); } catch(e) {}
             
             try { renderTable(); } catch(e) { console.error(e); }
@@ -2204,6 +2216,8 @@
             if(!e.target.closest('.custom-select-wrapper')) {
                 let opts = document.getElementById('cPeriodOptions');
                 if(opts) opts.style.display = 'none';
+                let dOpts = document.getElementById('cDayOptions');
+                if(dOpts) dOpts.style.display = 'none';
             }
         });
 
@@ -3948,7 +3962,12 @@
             document.getElementById('daySelector').innerHTML = dHtml;
             document.getElementById('relDay').innerHTML = dHtml;
             document.getElementById('relFilterDay').innerHTML = dHtml;
-            document.getElementById('cDay').innerHTML = dHtml;
+            let cDayOptsEl = document.getElementById('cDayOptions');
+            if (cDayOptsEl) {
+                let checkedDays = Array.from(cDayOptsEl.querySelectorAll('input:checked')).map(cb => cb.value);
+                cDayOptsEl.innerHTML = days.map(d => `<label><input type="checkbox" value="${d}" ${checkedDays.includes(d) ? 'checked' : ''} onchange="updateCDayDisplay()"> <span>${getDayName(d)}</span></label>`).join('');
+                updateCDayDisplay();
+            }
             let attDaySel = document.getElementById('attDaySelector');
             if (attDaySel) {
                 let prevAttDay = attDaySel.value || currentDay || 'Monday';
@@ -3968,24 +3987,36 @@
             document.getElementById('cPeriodText').innerText = vals.length ? vals.join(', ') : t('sel_default');
         }
 
+        function updateCDayDisplay() {
+            let checked = document.querySelectorAll('#cDayOptions input:checked');
+            let vals = Array.from(checked).map(c => getDayName(c.value));
+            let el = document.getElementById('cDayText');
+            if (el) el.innerText = vals.length ? vals.join(', ') : t('sel_default');
+        }
+
         async function addConstraint() {
             const tea = document.getElementById('cTeacher').value;
-            const d = document.getElementById('cDay').value;
+            let checkedDays = document.querySelectorAll('#cDayOptions input:checked');
+            let selectedDays = Array.from(checkedDays).map(c => c.value);
             
             let checked = document.querySelectorAll('#cPeriodOptions input:checked');
             let periods = Array.from(checked).map(c => c.value);
             
-            if(!tea || !d || periods.length === 0) return await customAlert(t('err_fill'));
+            if(!tea || selectedDays.length === 0 || periods.length === 0) return await customAlert(t('err_fill'));
             
-            periods.forEach(p => {
-                let isExist = teacherConstraints.some(tc => tc.teacher === tea && tc.day === d && tc.period === p);
-                if(!isExist) {
-                    teacherConstraints.push({ id: Date.now() + Math.random(), teacher: tea, day: d, period: p });
-                }
+            selectedDays.forEach(d => {
+                periods.forEach(p => {
+                    let isExist = teacherConstraints.some(tc => tc.teacher === tea && tc.day === d && tc.period === p);
+                    if(!isExist) {
+                        teacherConstraints.push({ id: Date.now() + Math.random(), teacher: tea, day: d, period: p });
+                    }
+                });
             });
             saveData(); renderConstraints();
             
+            document.querySelectorAll('#cDayOptions input').forEach(cb => cb.checked = false);
             document.querySelectorAll('#cPeriodOptions input').forEach(cb => cb.checked = false);
+            updateCDayDisplay();
             updateCPeriodDisplay();
         }
 
@@ -4299,6 +4330,28 @@
             renderRules();
         }
 
+        let draggedRuleIdx = null;
+        function onRuleDragStart(e, idx) {
+            draggedRuleIdx = idx;
+            if (e.dataTransfer) {
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', String(idx));
+            }
+        }
+        function onRuleDragOver(e) {
+            e.preventDefault();
+            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        }
+        function onRuleDrop(e, targetIdx) {
+            e.preventDefault();
+            if (draggedRuleIdx === null || draggedRuleIdx === targetIdx) return;
+            const [moved] = teachingRules.splice(draggedRuleIdx, 1);
+            teachingRules.splice(targetIdx, 0, moved);
+            draggedRuleIdx = null;
+            saveData();
+            renderRules();
+        }
+
         function renderRules() {
             let html = "";
             teachingRules.forEach((r, idx) => {
@@ -4308,9 +4361,12 @@
                     : (rDist.doubles > 0 ? `<span style="background:#10b981; color:white; padding:1px 4px; border-radius:3px; font-size:9px; margin-left:4px;" title="Auto Double">⚡${rDist.doubles}D</span>` : "");
                 let upDisabled = idx === 0 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
                 let downDisabled = idx === teachingRules.length - 1 ? 'disabled style="background:#9ca3af; border-color:#6b7280; width:auto; padding:2px 5px; font-size:9px; cursor:not-allowed;"' : 'style="background:#3b82f6; border-color:#2563eb; width:auto; padding:2px 5px; font-size:9px;"';
-                html += `<div class="rule-item">
-                            <div style="flex:1; min-width:0; padding-right:6px;"><b style="color:#1e40af;">${r.grade}</b> | ${r.subject} ${doubleBadge}<br>
-                            <span style="color:#6b7280; font-size:10px;">${r.teacher} (${t('period_short')} ${r.periods})</span></div>
+                html += `<div class="rule-item" draggable="true" ondragstart="onRuleDragStart(event, ${idx})" ondragover="onRuleDragOver(event)" ondrop="onRuleDrop(event, ${idx})" style="cursor:grab;">
+                            <div style="display:flex; align-items:center; gap:5px; flex:1; min-width:0; padding-right:6px;">
+                                <span style="color:#6b7280; font-size:12px; user-select:none;" title="Drag to reorder">☰</span>
+                                <div style="min-width:0; flex:1;"><b style="color:#1e40af;">${r.grade}</b> | ${r.subject} ${doubleBadge}<br>
+                                <span style="color:#6b7280; font-size:10px;">${r.teacher} (${t('period_short')} ${r.periods})</span></div>
+                            </div>
                             <div style="display:flex; gap:3px; align-items:center; flex-shrink:0;">
                                 <button class="btn-small" ${upDisabled} onclick="moveRuleOrder(${idx}, -1)" title="Move Up">▲</button>
                                 <button class="btn-small" ${downDisabled} onclick="moveRuleOrder(${idx}, 1)" title="Move Down">▼</button>
